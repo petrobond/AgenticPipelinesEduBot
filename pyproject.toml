@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "litrag"
-version = "0.1.0"
+version = "0.1.1"
 description = "RAG over arXiv papers on LLM agents for data-pipeline diagnosis and recovery"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"

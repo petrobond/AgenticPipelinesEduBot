@@ -8,7 +8,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
-from aiogram import Router
+from aiogram import F, Router
 from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.types import BufferedInputFile, Message
 
@@ -25,11 +25,13 @@ day_limiter = SlidingWindowLimiter(settings.daily_questions_per_user, 86400)
 LAST_ANSWERS: dict[int, dict] = {}
 REBUILD_LOCK = asyncio.Lock()
 DOC_ID_RE = re.compile(r"^\d{4}\.\d{4,5}$")
+MAX_QUESTION_CHARS = 2000
 
 HELP_TEXT = (
     "<b>litrag</b> — ответы по 55 статьям arXiv о LLM-агентах для диагностики "
     "и восстановления конвейеров данных.\n\n"
     "<b>Вопросы</b>\n"
+    "Просто напишите вопрос текстом — отвечу так же, как по команде /ask.\n"
     "/ask вопрос — ответ строго по статьям, с цитатами [arXiv:ID p.N]\n"
     "/search запрос — только поиск фрагментов\n\n"
     "<b>Источники</b>\n"
@@ -39,7 +41,7 @@ HELP_TEXT = (
     "<b>Служебное</b>\n"
     "/stats — статистика индекса и запросов\n"
     "Администратору: /rebuild, /logs\n\n"
-    "Пример: <i>/ask какие работы проверяют, что ремонт пайплайна действительно сработал?</i>"
+    "Пример: <i>какие работы проверяют, что ремонт пайплайна действительно сработал?</i>"
 )
 
 
@@ -84,13 +86,23 @@ async def cmd_help(message: Message) -> None:
     await message.answer(HELP_TEXT)
 
 
-@router.message(Command("ask"))
-async def cmd_ask(message: Message, command: CommandObject) -> None:
-    if not await _guard(message, spend=True):
-        return
-    question = (command.args or "").strip()
+def is_question_text(text: str | None) -> bool:
+    """Plain text is a question; slash commands are handled by their own routers."""
+    value = (text or "").strip()
+    return bool(value) and not value.startswith("/")
+
+
+async def run_ask(message: Message, question: str) -> None:
+    question = question.strip()
     if not question:
-        await message.answer("Использование: <code>/ask вопрос</code>")
+        await message.answer("Напишите вопрос текстом или после /ask.")
+        return
+    if len(question) > MAX_QUESTION_CHARS:
+        await message.answer(
+            f"Слишком длинный вопрос: максимум {MAX_QUESTION_CHARS} символов."
+        )
+        return
+    if not await _guard(message, spend=True):
         return
     await _typing(message)
     try:
@@ -103,6 +115,11 @@ async def cmd_ask(message: Message, command: CommandObject) -> None:
         return
     LAST_ANSWERS[message.from_user.id] = {"question": question, **data}
     await _send_long(message, format_answer(data))
+
+
+@router.message(Command("ask"))
+async def cmd_ask(message: Message, command: CommandObject) -> None:
+    await run_ask(message, command.args or "")
 
 
 @router.message(Command("search"))
@@ -264,8 +281,19 @@ async def cmd_logs(message: Message) -> None:
     await message.answer(f"<pre>{esc(chr(10).join(lines))[-3500:]}</pre>")
 
 
-@router.message()
-async def cmd_fallback(message: Message) -> None:
+@router.message(F.text)
+async def on_text(message: Message) -> None:
+    text = (message.text or "").strip()
+    if is_question_text(text):
+        await run_ask(message, text)
+        return
     if not await _guard(message):
         return
-    await message.answer("Не понял. Используйте /ask вопрос или /help.")
+    await message.answer("Неизвестная команда. /help — список команд.")
+
+
+@router.message()
+async def on_unsupported(message: Message) -> None:
+    if not await _guard(message):
+        return
+    await message.answer("Пришлите вопрос текстом — отвечу так же, как по команде /ask.")

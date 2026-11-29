@@ -6,7 +6,11 @@ from app.config import Settings
 
 
 class S3Store:
-    """Presigned links to source PDFs with page anchors (adapted from gostrag)."""
+    """Presigned links to source PDFs that open inline at the cited page.
+
+    Adapted from gostrag; the presigned request overrides Content-Type and
+    Content-Disposition so browsers render the PDF instead of downloading it.
+    """
 
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
@@ -39,7 +43,15 @@ class S3Store:
 
     def upload_file(self, path: Path, doc_id: str) -> str:
         key = self.key_for(doc_id)
-        self.client.upload_file(str(path), self.settings.s3_bucket, key)
+        self.client.upload_file(
+            str(path),
+            self.settings.s3_bucket,
+            key,
+            ExtraArgs={
+                "ContentType": "application/pdf",
+                "ContentDisposition": f'inline; filename="{doc_id}.pdf"',
+            },
+        )
         return key
 
     def url_for(self, doc_id: str, page: int = 0, expires: int | None = None) -> str:
@@ -47,7 +59,12 @@ class S3Store:
             return ""
         url = self.client.generate_presigned_url(
             "get_object",
-            Params={"Bucket": self.settings.s3_bucket, "Key": self.key_for(doc_id)},
+            Params={
+                "Bucket": self.settings.s3_bucket,
+                "Key": self.key_for(doc_id),
+                "ResponseContentType": "application/pdf",
+                "ResponseContentDisposition": f'inline; filename="{doc_id}.pdf"',
+            },
             ExpiresIn=expires or self.settings.s3_presign_ttl_sec,
         )
         return f"{url}#page={page}" if page else url

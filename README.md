@@ -74,8 +74,9 @@ cp deploy/.env.example deploy/.env && chmod 600 deploy/.env   # вписать �
 
 ## Telegram-бот
 
-`/ask`, `/search`, `/paper`, `/sources`, `/export`, `/stats`, `/help`; администратору —
-`/rebuild` и `/logs`. Бот отвечает только ID из `TELEGRAM_USER_IDS`.
+Любой текст без команды обрабатывается как `/ask` — достаточно написать вопрос.
+Команды: `/ask`, `/search`, `/paper`, `/sources`, `/export`, `/stats`, `/help`;
+администратору — `/rebuild` и `/logs`. Бот отвечает только ID из `TELEGRAM_USER_IDS`.
 
 ## Качество поиска
 
