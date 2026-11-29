@@ -68,6 +68,7 @@ curl -fsS http://localhost:8001/health
 | `/api/ask` 502 | GigaChat недоступен или лимит | проверить `/api/stats`, логи `llm_error`, повторить позже |
 | Пустые `hits` | BM25-only и русский запрос | проверить `EMBEDDING_PROVIDER=cloudru` и `CLOUDRU_API_KEY` |
 | PDF-ссылка пустая | S3 не настроен | заполнить `S3_*` и пересобрать образ/перезапустить |
+| PDF скачивается вместо открытия | S3 отдаёт `application/octet-stream` | presigned URL должен содержать `ResponseContentType=application/pdf` и `ResponseContentDisposition=inline` (см. `app/storage/s3.py`) |
 | Бот молчит | не ваш ID в `TELEGRAM_USER_IDS` | проверить whitelist, перезапустить bot |
 | `Conflict: terminated by other getUpdates` | тот же токен уже используется | остановить второй экземпляр бота (локальный или на сервере) |
 | `CERTIFICATE_VERIFY_FAILED` | нет российского корневого CA | проверить `GIGACHAT_CA_BUNDLE=deploy/certs/russian_trusted_root_ca.crt` |
