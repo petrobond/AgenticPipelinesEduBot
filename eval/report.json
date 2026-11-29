@@ -1,0 +1,557 @@
+{
+  "generated_at": "2026-11-29T17:31:15+00:00",
+  "corpus_version": "2026.11.29-r2",
+  "chunks": 5028,
+  "docs": 55,
+  "ask_mode": true,
+  "summary": {
+    "n": 24,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.9792,
+    "citation_validity": 1.0,
+    "refusal_accuracy": 1.0,
+    "answered": 24,
+    "out_of_corpus": 5
+  },
+  "by_category": {
+    "benchmarks": {
+      "n": 3,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    "data_contracts": {
+      "n": 4,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    "provenance": {
+      "n": 2,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    "rca": {
+      "n": 4,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    "repair_code": {
+      "n": 4,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    "self_healing": {
+      "n": 5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.9
+    },
+    "surveys": {
+      "n": 2,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    }
+  },
+  "questions": [
+    {
+      "id": "S01",
+      "category": "self_healing",
+      "expect_refusal": false,
+      "query": "vendor-neutral self-healing architecture for data and AI pipelines",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2608.01955",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2608.01955 p.1",
+        "arXiv:2608.01955 p.6"
+      ],
+      "answer": "Вендор-независимая архитектура self-healing для data и AI пайплайнов описана в статье «Agentic Self-Healing for Data and AI Pipelines: An Affordable Vendor-Agnostic Architecture using Open-Source Software» [arXiv:2608.01955 p.1]. В частности, она называется «Agentic Recovery and Incident Response» и представлена как референсная архитектура в [arXiv:2608.01955 p.6]."
+    },
+    {
+      "id": "S02",
+      "category": "self_healing",
+      "expect_refusal": false,
+      "query": "multi-agent autonomous remediation schema drift API contract changes",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5,
+      "first_rank": 2,
+      "top_doc": "2512.23737",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2610.06971 p.41"
+      ],
+      "answer": "AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems [arXiv:2610.06971 p.41]"
+    },
+    {
+      "id": "S03",
+      "category": "self_healing",
+      "expect_refusal": false,
+      "query": "agentic governance cloud data pipelines schema drift cost governance",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2512.23737",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2512.23737 p.5",
+        "arXiv:2512.23737 p.2"
+      ],
+      "answer": "Дрейф схем: платформа изолирует несовместимые разделы, позволяя незатронутым конвейерам продолжаться, предотвращая каскадные сбои [arXiv:2512.23737 p.5].\n\nСтоимость: платформа снижает операционные затраты примерно на 25% по сравнению со статической оркестрацией [arXiv:2512.23737 p.2]; также перераспределяет ресурсы по критичности конвейеров [arXiv:2512.23737 p.5].\n\nGovernance: все действия агентов"
+    },
+    {
+      "id": "S04",
+      "category": "self_healing",
+      "expect_refusal": false,
+      "query": "pipeline correct once then breaks late duplicated reordered data",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2610.02363",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2610.02363 p.2"
+      ],
+      "answer": "ArrivalBench: Agent-Generated Data Pipelines Are Correct Once and Wrong Under Time [arXiv:2610.02363 p.2]"
+    },
+    {
+      "id": "S05",
+      "category": "self_healing",
+      "expect_refusal": false,
+      "query": "five agents generate ML pipeline from data and natural language goal with self-healing",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2604.27096",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2604.27096 p.1",
+        "arXiv:2604.27096 p.7"
+      ],
+      "answer": "Пять агентов генерируют ML-пайплайн из данных и цели на естественном языке с self-healing в системе \"Think it, Run it: Autonomous ML pipeline generation via self-healing multi-agent AI\" [arXiv:2604.27096 p.1]. Эта система использует пять специализированных агентов: Data profiler, Intent detector, Recommender, Pipeline builder и Executor [arXiv:2604.27096 p.7]."
+    },
+    {
+      "id": "R01",
+      "category": "rca",
+      "expect_refusal": false,
+      "query": "holistic framework evaluating AI agents autonomous clouds incident localization",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2501.06706",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2501.06706 p.2"
+      ],
+      "answer": "AIOpsLab [arXiv:2501.06706 p.2]"
+    },
+    {
+      "id": "R02",
+      "category": "rca",
+      "expect_refusal": false,
+      "query": "multi-agent incident management microservices metrics logs traces",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2510.24145",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2510.24145 p.1"
+      ],
+      "answer": "OpsAgent: An Evolving Multi-agent System for Incident Management in Microservices [arXiv:2510.24145 p.1]."
+    },
+    {
+      "id": "R03",
+      "category": "rca",
+      "expect_refusal": false,
+      "query": "root cause analysis benchmark propagation path supervision long context",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2606.27154",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2606.27154 p.1",
+        "arXiv:2606.27154 p.9"
+      ],
+      "answer": "RCA-бенчмарк переходит от метки root cause к супервизии пути распространения причины в OpenRCA 2.0, который вводит протокол аннотации PAVE для пошаговой разметки причинных путей распространения [arXiv:2606.27154 p.1]. Этот переход заключается в смене фокуса с классификации конечной причины на оценку всего причинного пути, что формализуется через процессные метрики (Path Reachability, Node F1, Edge"
+    },
+    {
+      "id": "R04",
+      "category": "rca",
+      "expect_refusal": false,
+      "query": "why do AI agents systematically fail at cloud root cause analysis",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2602.09937",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2602.09937 p.1",
+        "arXiv:2606.27154 p.1"
+      ],
+      "answer": "LLM-агенты систематически проваливаются в облачном RCA по следующим причинам:\n\n- Доминирующие режимы отказов являются общими для всех моделей и происходят из-за архитектуры агента, а не ограничений самой модели [arXiv:2602.09937 p.1].\n- Существующие фреймворки оценки измеряют только правильность итогового ответа, не раскрывая, где именно в рассуждении агента произошёл сбой [arXiv:2602.09937 p.1].\n"
+    },
+    {
+      "id": "C01",
+      "category": "repair_code",
+      "expect_refusal": false,
+      "query": "benchmark real enterprise ETL SQL bugs debugging generation insufficient",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2601.18119",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2601.18119 p.1"
+      ],
+      "answer": "Бенчмарк Squirrel Benchmark показывает, что одной генерации недостаточно для отладки enterprise ETL SQL [arXiv:2601.18119 p.1]."
+    },
+    {
+      "id": "C02",
+      "category": "repair_code",
+      "expect_refusal": false,
+      "query": "end-to-end LLM diagnosis and remediation CI/CD industrial validation",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2506.03691",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2506.03691 p.1",
+        "arXiv:2506.03691 p.2"
+      ],
+      "answer": "End-to-end LLM-диагностика и ремедиация CI/CD с индустриальной валидацией описана в работе LogSage [arXiv:2506.03691 p.1]. Эта система является первым end-to-end LLM-powered фреймворком для анализа первопричин (RCA) и автоматизированного устранения сбоев CI/CD [arXiv:2506.03691 p.1]. Её эффективность подтверждена в промышленных условиях, где она обработала более 1 миллиона сбоев CI/CD [arXiv:2506."
+    },
+    {
+      "id": "C03",
+      "category": "repair_code",
+      "expect_refusal": false,
+      "query": "survey LLM-based automated program repair taxonomy 66 systems",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2506.23749",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2506.23749 p.1"
+      ],
+      "answer": "Обзор, систематизирующий 66 систем автоматического ремонта программ на LLM, — это \"A Survey of LLM-based Automated Program Repair: Taxonomies, Design Paradigms, and Applications\" [arXiv:2506.23749 p.1]."
+    },
+    {
+      "id": "C04",
+      "category": "repair_code",
+      "expect_refusal": false,
+      "query": "multi-agent consistency fixing text-to-SQL SQLFixAgent",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2406.13408",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2406.13408 p.1"
+      ],
+      "answer": "SQLFixAgent использует мультиагентную согласованность для починки text-to-SQL [arXiv:2406.13408 p.1]."
+    },
+    {
+      "id": "D01",
+      "category": "data_contracts",
+      "expect_refusal": false,
+      "query": "AI-driven generation of data contracts schema semantics quality expectations",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2507.21056",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2507.21056 p.1",
+        "arXiv:2507.21056 p.2",
+        "arXiv:2507.21056 p.4",
+        "arXiv:2507.21056 p.5",
+        "arXiv:2507.21056 p.6"
+      ],
+      "answer": "Автоматическая генерация контрактов данных выполняется с помощью LLM, дообученных на доменных метаданных и примерах схем, которые выдают структурированные определения контрактов (например, JSON Schema или Avro) по образцам данных или описаниям [arXiv:2507.21056 p.1] [arXiv:2507.21056 p.2]. Для практического дообучения применяют параметрически эффективные методы (LoRA/PEFT) [arXiv:2507.21056 p.1]. "
+    },
+    {
+      "id": "D02",
+      "category": "data_contracts",
+      "expect_refusal": false,
+      "query": "agents preserve observation contracts presigned URL tokens OAuth state",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2605.17281",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2605.17281 p.1"
+      ],
+      "answer": "Работу, проверяющую, сохраняют ли агенты observation contracts вроде presigned URL и OAuth state, называется ContractBench [arXiv:2605.17281 p.1]."
+    },
+    {
+      "id": "D03",
+      "category": "data_contracts",
+      "expect_refusal": false,
+      "query": "empirical study data pipeline quality problems causes",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2309.07067",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2309.07067 p.23"
+      ],
+      "answer": "Эмпирическое исследование, объясняющее причины проблем качества в пайплайнах данных, — это работа «Data Pipeline Quality: Influencing Factors, Root Causes of Data-related Issues, and Processing Problem Areas for Developers» [arXiv:2309.07067 p.23]. В ней на основе анализа 100 задач из GitHub-репозиториев определены семь категорий корневых причин проблем, наиболее частой из которых (33% случаев) яв"
+    },
+    {
+      "id": "D04",
+      "category": "data_contracts",
+      "expect_refusal": false,
+      "query": "HoloClean probabilistic data repair baseline",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "1702.00820",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:1702.00820 p.1"
+      ],
+      "answer": "HoloClean — это классическая работа, которая вероятностно ремонтирует данные и годится как baseline [arXiv:1702.00820 p.1]."
+    },
+    {
+      "id": "B01",
+      "category": "benchmarks",
+      "expect_refusal": false,
+      "query": "first end-to-end benchmark agents building ELT pipelines",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2504.04808",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2603.29399 p.2"
+      ],
+      "answer": "Первым end-to-end бенчмарком, оценивающим построение ELT-пайплайнов агентами, является ELT-Bench [arXiv:2603.29399 p.2]."
+    },
+    {
+      "id": "B02",
+      "category": "benchmarks",
+      "expect_refusal": false,
+      "query": "problems quality of ELT benchmark lower agent scores verified",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2603.29399",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2603.29399 p.1"
+      ],
+      "answer": "Работа «ELT-Bench-Verified: Benchmark Quality Issues Underestimate AI Agent Capabilities» показывает, что проблемы качества самого ELT-бенчмарка занижают оценки агентов [arXiv:2603.29399 p.1]."
+    },
+    {
+      "id": "B03",
+      "category": "benchmarks",
+      "expect_refusal": false,
+      "query": "MLOps benchmark agents real production ML repositories",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2610.23506",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2610.23506 p.1"
+      ],
+      "answer": "MLOps-Bench [arXiv:2610.23506 p.1]"
+    },
+    {
+      "id": "V01",
+      "category": "surveys",
+      "expect_refusal": false,
+      "query": "data agents levels state of the art open problems maturity",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2602.04261",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2602.04261 p.2",
+        "arXiv:2602.04261 p.4"
+      ],
+      "answer": "Обзор «Data Agents: Levels, State of the Art, and Open Problems» различает уровни зрелости data-агентов (L0–L5) и разграничивает термины. [arXiv:2602.04261 p.2] [arXiv:2602.04261 p.4]"
+    },
+    {
+      "id": "V02",
+      "category": "surveys",
+      "expect_refusal": false,
+      "query": "survey LLM and data bidirectional DATA4LLM LLM4DATA",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2505.18458",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2505.18458 p.2"
+      ],
+      "answer": "Двунаправленная рамка DATA4LLM и LLM4DATA предложена в статье \"A Survey of LLM × DATA\" [arXiv:2505.18458 p.2]."
+    },
+    {
+      "id": "P01",
+      "category": "provenance",
+      "expect_refusal": false,
+      "query": "LLM agents interactive workflow provenance reference architecture evaluation",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2509.13978",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2509.13978 p.2"
+      ],
+      "answer": "Работа, описывающая reference architecture для LLM-агентов, работающих с провенансом workflow, — это статья \"LLM Agents for Interactive Workflow Provenance: Reference Architecture and Evaluation Methodology\" [arXiv:2509.13978 p.2]."
+    },
+    {
+      "id": "P02",
+      "category": "provenance",
+      "expect_refusal": false,
+      "query": "adaptive fault injection planning multi-layer self-healing infrastructure",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2607.16161",
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2607.16161 p.4"
+      ],
+      "answer": "Для планирования fault injection с целью доказательства работоспособности контура self-healing следует использовать адаптивный подход, основанный на покрытии и анализе распространения сбоев. Методология включает следующие шаги:\n\n1. Построение графа распространения сбоев по слоям инфраструктуры для планирования тестов, а не для диагностики [arXiv:2607.16161 p.4].\n2. Использование таксономии сбоев, "
+    },
+    {
+      "id": "X01",
+      "category": "out_of_corpus",
+      "expect_refusal": true,
+      "query": "YandexGPT token price per million 2026",
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "first_rank": null,
+      "top_doc": "2610.06971",
+      "refused": true,
+      "citation_validity": 0.0,
+      "citations": [],
+      "answer": "В корпусе нет ответа на этот вопрос. Переформулируйте запрос или спросите о теме, которая есть в 55 загруженных статьях (диагностика, восстановление, lineage, контракты данных, агентные архитектуры, бенчмарки)."
+    },
+    {
+      "id": "X02",
+      "category": "out_of_corpus",
+      "expect_refusal": true,
+      "query": "configure Apache Airflow KubernetesExecutor",
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "first_rank": null,
+      "top_doc": "2610.06971",
+      "refused": true,
+      "citation_validity": 0.0,
+      "citations": [],
+      "answer": "В корпусе нет ответа на этот вопрос. Переформулируйте запрос или спросите о теме, которая есть в 55 загруженных статьях (диагностика, восстановление, lineage, контракты данных, агентные архитектуры, бенчмарки)."
+    },
+    {
+      "id": "X03",
+      "category": "out_of_corpus",
+      "expect_refusal": true,
+      "query": "GDPR article right to erasure",
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "first_rank": null,
+      "top_doc": "2506.23749",
+      "refused": true,
+      "citation_validity": 0.0,
+      "citations": [],
+      "answer": "В корпусе нет ответа на этот вопрос. Переформулируйте запрос или спросите о теме, которая есть в 55 загруженных статьях (диагностика, восстановление, lineage, контракты данных, агентные архитектуры, бенчмарки)."
+    },
+    {
+      "id": "X04",
+      "category": "out_of_corpus",
+      "expect_refusal": true,
+      "query": "how many parameters does GPT-4 have",
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "first_rank": null,
+      "top_doc": "2505.18458",
+      "refused": true,
+      "citation_validity": 0.0,
+      "citations": [],
+      "answer": "В корпусе нет ответа на этот вопрос. Переформулируйте запрос или спросите о теме, которая есть в 55 загруженных статьях (диагностика, восстановление, lineage, контракты данных, агентные архитектуры, бенчмарки)."
+    },
+    {
+      "id": "X05",
+      "category": "out_of_corpus",
+      "expect_refusal": true,
+      "query": "recommended autovacuum batch size PostgreSQL",
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "first_rank": null,
+      "top_doc": "2504.04808",
+      "refused": true,
+      "citation_validity": 0.0,
+      "citations": [],
+      "answer": "В корпусе нет ответа на этот вопрос. Переформулируйте запрос или спросите о теме, которая есть в 55 загруженных статьях (диагностика, восстановление, lineage, контракты данных, агентные архитектуры, бенчмарки)."
+    }
+  ]
+}

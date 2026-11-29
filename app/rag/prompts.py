@@ -1,0 +1,100 @@
+from __future__ import annotations
+
+from app.models import Hit
+
+NO_ANSWER_MARKER = "НЕТ_ОТВЕТА"
+
+SYSTEM_PROMPT = (
+    "Ты — научный ассистент по литературе об LLM-агентах для диагностики и восстановления "
+    "конвейеров данных. Отвечай ТОЛЬКО по предоставленным фрагментам статей. "
+    "Каждое содержательное утверждение сопровождай ссылкой строго в формате "
+    "[arXiv:ID p.N], где ID и N берутся из заголовка фрагмента. "
+    f"Если во фрагментах нет прямого ответа — ответь ровно одним словом {NO_ANSWER_MARKER} "
+    "и не добавляй знания извне. Не подтверждай факты, которых нет в тексте, даже если они "
+    "кажутся общеизвестными (цены, конфигурации, число параметров моделей). "
+    "Пиши по-русски, кратко и по делу, без вводных фраз."
+)
+
+TRANSLATE_PROMPT = (
+    "You translate a research question into a SHORT English keyword query for full-text search.\n"
+    "Rules:\n"
+    "- output ONLY English words in Latin letters, 6-15 words;\n"
+    "- keep technical terms (ETL, data pipeline, LLM agent, lineage, schema drift, rollback);\n"
+    "- drop question words (what, which, how, why) and generic phrasing;\n"
+    "- do not answer the question, do not add quotes or explanations.\n"
+    "Example: 'Какие работы проверяют, что ремонт сработал?' -> "
+    "'verification repair effectiveness data pipeline benchmark'."
+)
+
+TRANSLATE_STRICT_REMINDER = (
+    "REMINDER: the answer must contain only English words in Latin letters. "
+    "Translate the question; do not answer it."
+)
+
+REFUSAL_TEXT = (
+    "В корпусе нет ответа на этот вопрос. Переформулируйте запрос или спросите о теме, "
+    "которая есть в 55 загруженных статьях (диагностика, восстановление, lineage, "
+    "контракты данных, агентные архитектуры, бенчмарки)."
+)
+
+CONTRAST_MARKERS = ("однако", "но ", "при этом", "тем не менее", "с другой стороны")
+REFUSAL_MARKERS = (
+    "нет информации",
+    "нет ответа",
+    "не содержится",
+    "не содержат",
+    "не упоминается",
+    "отсутствует информация",
+    "no information",
+)
+
+
+def looks_like_refusal(answer: str) -> bool:
+    """Detect an explicit or implicit refusal without discarding nuanced answers."""
+    text = answer.strip()
+    if NO_ANSWER_MARKER in text:
+        return True
+    head = text[:240].lower()
+    if any(marker in head for marker in CONTRAST_MARKERS):
+        return False
+    return any(marker in head for marker in REFUSAL_MARKERS)
+
+
+def build_context(hits: list[Hit], max_chars: int = 24000) -> str:
+    parts: list[str] = []
+    used = 0
+    for number, hit in enumerate(hits, start=1):
+        header = f"[{number}] arXiv:{hit.doc_id} p.{hit.page} — {hit.title}"
+        if hit.section:
+            header += f" (раздел: {hit.section})"
+        block = f"{header}\n{hit.text}"
+        if used + len(block) > max_chars:
+            break
+        parts.append(block)
+        used += len(block)
+    return "\n\n".join(parts)
+
+
+def build_answer_messages(question: str, context: str) -> list[dict]:
+    return [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {
+            "role": "user",
+            "content": (
+                f"Вопрос: {question}\n\n"
+                f"Фрагменты статей:\n{context}\n\n"
+                "Ответь по-русски, каждое утверждение подкрепи ссылкой [arXiv:ID p.N]. "
+                f"Если ответа нет — ответь ровно {NO_ANSWER_MARKER}."
+            ),
+        },
+    ]
+
+
+def build_translate_messages(question: str, strict: bool = False) -> list[dict]:
+    messages = [
+        {"role": "system", "content": TRANSLATE_PROMPT},
+        {"role": "user", "content": question},
+    ]
+    if strict:
+        messages.append({"role": "user", "content": TRANSLATE_STRICT_REMINDER})
+    return messages

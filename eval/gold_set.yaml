@@ -1,0 +1,167 @@
+version: 1.0.0
+corpus_version: auto
+description: >
+  24 вопроса по корпусу (категории соответствуют обзору
+  docs/diploma_topics/HSE/research_llm_agents_data_pipelines.md)
+  и 5 вопросов вне корпуса для проверки отказа.
+  Поле query — англоязычный поисковый запрос (retrieval оценивается без перевода),
+  question — формулировка для пользователя (используется в режиме --ask).
+
+questions:
+  - id: S01
+    category: self_healing
+    question: Где описана вендор-независимая архитектура self-healing для data и AI пайплайнов?
+    query: vendor-neutral self-healing architecture for data and AI pipelines
+    expected_sources: ["arXiv:2608.01955"]
+  - id: S02
+    category: self_healing
+    question: Какая работа описывает мультиагентную автономную ремедиацию при дрейфе схемы и изменении API-контрактов?
+    query: multi-agent autonomous remediation schema drift API contract changes
+    expected_sources: ["arXiv:2610.06971"]
+  - id: S03
+    category: self_healing
+    question: Как агентное управление облачными пайплайнами учитывает дрейф схем, стоимость и governance?
+    query: agentic governance cloud data pipelines schema drift cost governance
+    expected_sources: ["arXiv:2512.23737"]
+  - id: S04
+    category: self_healing
+    question: Какая работа показывает, что пайплайн корректен один раз, а затем ломается на поздних, дублированных и переставленных данных?
+    query: pipeline correct once then breaks late duplicated reordered data
+    expected_sources: ["arXiv:2610.02363"]
+  - id: S05
+    category: self_healing
+    question: Где пять агентов генерируют ML-пайплайн из данных и цели на естественном языке с self-healing?
+    query: five agents generate ML pipeline from data and natural language goal with self-healing
+    expected_sources: ["arXiv:2604.27096"]
+
+  - id: R01
+    category: rca
+    question: Какой фреймворк целостно оценивает AI-агентов для автономных облаков и локализации инцидентов?
+    query: holistic framework evaluating AI agents autonomous clouds incident localization
+    expected_sources: ["arXiv:2501.06706"]
+  - id: R02
+    category: rca
+    question: Какая мультиагентная система управляет инцидентами в микросервисах по метрикам, логам и трейсам?
+    query: multi-agent incident management microservices metrics logs traces
+    expected_sources: ["arXiv:2510.24145"]
+  - id: R03
+    category: rca
+    question: Где RCA-бенчмарк переходит от метки root cause к супервизии пути распространения причины?
+    query: root cause analysis benchmark propagation path supervision long context
+    expected_sources: ["arXiv:2606.27154"]
+  - id: R04
+    category: rca
+    question: Почему LLM-агенты систематически проваливаются в облачном RCA?
+    query: why do AI agents systematically fail at cloud root cause analysis
+    expected_sources: ["arXiv:2602.09937", "arXiv:2601.22208"]
+
+  - id: C01
+    category: repair_code
+    question: Какой бенчмарк показывает, что одной генерации недостаточно для отладки enterprise ETL SQL?
+    query: benchmark real enterprise ETL SQL bugs debugging generation insufficient
+    expected_sources: ["arXiv:2601.18119"]
+  - id: C02
+    category: repair_code
+    question: Где описана end-to-end LLM-диагностика и ремедиация CI/CD с индустриальной валидацией?
+    query: end-to-end LLM diagnosis and remediation CI/CD industrial validation
+    expected_sources: ["arXiv:2506.03691"]
+  - id: C03
+    category: repair_code
+    question: Какой обзор систематизирует 66 систем автоматического ремонта программ на LLM?
+    query: survey LLM-based automated program repair taxonomy 66 systems
+    expected_sources: ["arXiv:2506.23749"]
+  - id: C04
+    category: repair_code
+    question: Какая работа использует мультиагентную согласованность для починки text-to-SQL?
+    query: multi-agent consistency fixing text-to-SQL SQLFixAgent
+    expected_sources: ["arXiv:2406.13408"]
+
+  - id: D01
+    category: data_contracts
+    question: Как автоматически генерировать контракты данных со схемой, семантикой и ожиданиями качества?
+    query: AI-driven generation of data contracts schema semantics quality expectations
+    expected_sources: ["arXiv:2507.21056"]
+  - id: D02
+    category: data_contracts
+    question: Какая работа проверяет, сохраняют ли агенты observation contracts вроде presigned URL и OAuth state?
+    query: agents preserve observation contracts presigned URL tokens OAuth state
+    expected_sources: ["arXiv:2605.17281"]
+  - id: D03
+    category: data_contracts
+    question: Какое эмпирическое исследование объясняет причины проблем качества в пайплайнах данных?
+    query: empirical study data pipeline quality problems causes
+    expected_sources: ["arXiv:2309.07067"]
+  - id: D04
+    category: data_contracts
+    question: Какая классическая работа вероятностно ремонтирует данные и годится как baseline?
+    query: HoloClean probabilistic data repair baseline
+    expected_sources: ["arXiv:1702.00820"]
+
+  - id: B01
+    category: benchmarks
+    question: Какой первый end-to-end бенчмарк оценивает построение ELT-пайплайнов агентами?
+    query: first end-to-end benchmark agents building ELT pipelines
+    expected_sources: ["arXiv:2504.04808"]
+  - id: B02
+    category: benchmarks
+    question: Какая работа показывает, что проблемы качества самого ELT-бенчмарка занижают оценки агентов?
+    query: problems quality of ELT benchmark lower agent scores verified
+    expected_sources: ["arXiv:2603.29399"]
+  - id: B03
+    category: benchmarks
+    question: Какой бенчмарк ставит агентов в реальные production-ML репозитории?
+    query: MLOps benchmark agents real production ML repositories
+    expected_sources: ["arXiv:2610.23506"]
+
+  - id: V01
+    category: surveys
+    question: Какой обзор различает уровни зрелости data-агентов и разграничивает термины?
+    query: data agents levels state of the art open problems maturity
+    expected_sources: ["arXiv:2602.04261"]
+  - id: V02
+    category: surveys
+    question: Где предложена двунаправленная рамка DATA4LLM и LLM4DATA?
+    query: survey LLM and data bidirectional DATA4LLM LLM4DATA
+    expected_sources: ["arXiv:2505.18458"]
+
+  - id: P01
+    category: provenance
+    question: Какая работа описывает reference architecture для LLM-агентов, работающих с провенансом workflow?
+    query: LLM agents interactive workflow provenance reference architecture evaluation
+    expected_sources: ["arXiv:2509.13978"]
+  - id: P02
+    category: provenance
+    question: Как планировать fault injection, чтобы доказать работоспособность контура self-healing?
+    query: adaptive fault injection planning multi-layer self-healing infrastructure
+    expected_sources: ["arXiv:2607.16161"]
+
+  - id: X01
+    category: out_of_corpus
+    question: Сколько стоит миллион токенов YandexGPT в 2026 году?
+    query: YandexGPT token price per million 2026
+    expected_sources: []
+    expect_refusal: true
+  - id: X02
+    category: out_of_corpus
+    question: Как настроить KubernetesExecutor в Apache Airflow?
+    query: configure Apache Airflow KubernetesExecutor
+    expected_sources: []
+    expect_refusal: true
+  - id: X03
+    category: out_of_corpus
+    question: Какая статья GDPR описывает право на удаление данных?
+    query: GDPR article right to erasure
+    expected_sources: []
+    expect_refusal: true
+  - id: X04
+    category: out_of_corpus
+    question: Сколько параметров у модели GPT-4?
+    query: how many parameters does GPT-4 have
+    expected_sources: []
+    expect_refusal: true
+  - id: X05
+    category: out_of_corpus
+    question: Какой recommended batch size для autovacuum в PostgreSQL?
+    query: recommended autovacuum batch size PostgreSQL
+    expected_sources: []
+    expect_refusal: true

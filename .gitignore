@@ -1,0 +1,29 @@
+# секреты
+secrets*
+.env
+.env.*
+!.env.example
+
+# данные и индексы
+data/
+*.pdf
+*.npz
+*.faiss
+*.sqlite3
+reports/*.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+
+# ide / os
+.DS_Store
+.idea/
+.vscode/
+
+# планы и рабочие заметки не публикуются
+plans/

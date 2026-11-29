@@ -1,0 +1,271 @@
+from __future__ import annotations
+
+import asyncio
+import contextlib
+import re
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+
+import httpx
+from aiogram import Router
+from aiogram.filters import Command, CommandObject, CommandStart
+from aiogram.types import BufferedInputFile, Message
+
+from app.config import get_settings
+from app.guard.rate_limit import SlidingWindowLimiter
+from bot.client import APIClient, APIError
+from bot.formatting import esc, format_answer, format_hits, split_message
+
+settings = get_settings()
+router = Router()
+client = APIClient(settings.ask_api_url, settings.internal_api_token, settings.bot_request_timeout_sec)
+hour_limiter = SlidingWindowLimiter(settings.hourly_questions_per_user, 3600)
+day_limiter = SlidingWindowLimiter(settings.daily_questions_per_user, 86400)
+LAST_ANSWERS: dict[int, dict] = {}
+REBUILD_LOCK = asyncio.Lock()
+DOC_ID_RE = re.compile(r"^\d{4}\.\d{4,5}$")
+
+HELP_TEXT = (
+    "<b>litrag</b> — ответы по 55 статьям arXiv о LLM-агентах для диагностики "
+    "и восстановления конвейеров данных.\n\n"
+    "<b>Вопросы</b>\n"
+    "/ask вопрос — ответ строго по статьям, с цитатами [arXiv:ID p.N]\n"
+    "/search запрос — только поиск фрагментов\n\n"
+    "<b>Источники</b>\n"
+    "/paper ID [страница] — ссылка на PDF (откроется на нужной странице)\n"
+    "/sources — источники последнего ответа\n"
+    "/export — markdown с вопросом, ответом и ссылками\n\n"
+    "<b>Служебное</b>\n"
+    "/stats — статистика индекса и запросов\n"
+    "Администратору: /rebuild, /logs\n\n"
+    "Пример: <i>/ask какие работы проверяют, что ремонт пайплайна действительно сработал?</i>"
+)
+
+
+async def _guard(message: Message, spend: bool = False) -> bool:
+    user = message.from_user
+    if user is None or user.id not in settings.allowed_user_ids:
+        await message.answer("Доступ закрыт. Бот работает только для авторизованных пользователей.")
+        return False
+    if spend and not hour_limiter.allow(user.id):
+        await message.answer(
+            f"Лимит {settings.hourly_questions_per_user} запросов в час исчерпан. "
+            f"Повторите через {hour_limiter.retry_after(user.id)} с."
+        )
+        return False
+    if spend and not day_limiter.allow(user.id):
+        await message.answer(f"Дневной лимит {settings.daily_questions_per_user} запросов исчерпан.")
+        return False
+    return True
+
+
+async def _typing(message: Message) -> None:
+    with contextlib.suppress(Exception):
+        await message.bot.send_chat_action(message.chat.id, "typing")
+
+
+async def _send_long(message: Message, text: str) -> None:
+    for part in split_message(text):
+        await message.answer(part)
+
+
+@router.message(CommandStart())
+async def cmd_start(message: Message) -> None:
+    if not await _guard(message):
+        return
+    await message.answer(HELP_TEXT)
+
+
+@router.message(Command("help"))
+async def cmd_help(message: Message) -> None:
+    if not await _guard(message):
+        return
+    await message.answer(HELP_TEXT)
+
+
+@router.message(Command("ask"))
+async def cmd_ask(message: Message, command: CommandObject) -> None:
+    if not await _guard(message, spend=True):
+        return
+    question = (command.args or "").strip()
+    if not question:
+        await message.answer("Использование: <code>/ask вопрос</code>")
+        return
+    await _typing(message)
+    try:
+        data = await client.ask(question, message.from_user.id)
+    except APIError as exc:
+        await message.answer(f"Ошибка API ({exc.status}): {esc(exc.detail[:200])}")
+        return
+    except httpx.HTTPError:
+        await message.answer("API недоступен. Проверьте, что контейнер app запущен.")
+        return
+    LAST_ANSWERS[message.from_user.id] = {"question": question, **data}
+    await _send_long(message, format_answer(data))
+
+
+@router.message(Command("search"))
+async def cmd_search(message: Message, command: CommandObject) -> None:
+    if not await _guard(message, spend=True):
+        return
+    query = (command.args or "").strip()
+    if not query:
+        await message.answer("Использование: <code>/search запрос</code>")
+        return
+    await _typing(message)
+    try:
+        data = await client.search(query, message.from_user.id, top_k=8)
+    except APIError as exc:
+        await message.answer(f"Ошибка API ({exc.status}): {esc(exc.detail[:200])}")
+        return
+    except httpx.HTTPError:
+        await message.answer("API недоступен.")
+        return
+    await _send_long(message, format_hits(data))
+
+
+@router.message(Command("paper"))
+async def cmd_paper(message: Message, command: CommandObject) -> None:
+    if not await _guard(message):
+        return
+    parts = (command.args or "").split()
+    if not parts or not DOC_ID_RE.match(parts[0]):
+        await message.answer("Использование: <code>/paper 2608.01955 [страница]</code>")
+        return
+    page = int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else 0
+    try:
+        data = await client.paper(parts[0], page)
+    except (APIError, httpx.HTTPError) as exc:
+        await message.answer(f"Не удалось получить ссылку: {esc(str(exc)[:200])}")
+        return
+    if not data.get("url"):
+        await message.answer("S3 не настроен, ссылка на PDF недоступна.")
+        return
+    title = esc(str(data.get("title", "")))
+    url = esc(str(data["url"]))
+    await message.answer(f'<b>arXiv:{esc(parts[0])}</b> {title}\n<a href="{url}">Открыть PDF</a>')
+
+
+@router.message(Command("sources"))
+async def cmd_sources(message: Message) -> None:
+    if not await _guard(message):
+        return
+    data = LAST_ANSWERS.get(message.from_user.id)
+    if not data:
+        await message.answer("Сначала задайте вопрос через /ask.")
+        return
+    sources = data.get("sources") or []
+    if not sources:
+        await message.answer("В последнем ответе нет источников.")
+        return
+    await _send_long(message, format_answer({"answer": "", "sources": sources}))
+
+
+@router.message(Command("export"))
+async def cmd_export(message: Message) -> None:
+    if not await _guard(message):
+        return
+    data = LAST_ANSWERS.get(message.from_user.id)
+    if not data:
+        await message.answer("Сначала задайте вопрос через /ask.")
+        return
+    stamp = datetime.now(UTC).strftime("%Y%m%d-%H%M%S")
+    lines = [
+        "# litrag export",
+        "",
+        f"**Вопрос:** {data['question']}",
+        "",
+        "## Ответ",
+        "",
+        data.get("answer", ""),
+        "",
+        "## Источники",
+        "",
+    ]
+    for number, source in enumerate(data.get("sources") or [], start=1):
+        url = source.get("url") or ""
+        label = source.get("label", "")
+        title = source.get("title", "")
+        link = f"[{label}]({url})" if url else label
+        lines.append(f"{number}. {link} — {title}")
+    content = "\n".join(lines).encode("utf-8")
+    await message.answer_document(
+        BufferedInputFile(content, filename=f"litrag-{stamp}.md"),
+        caption="Экспорт ответа и источников",
+    )
+
+
+@router.message(Command("stats"))
+async def cmd_stats(message: Message) -> None:
+    if not await _guard(message):
+        return
+    try:
+        data = await client.stats()
+    except (APIError, httpx.HTTPError) as exc:
+        await message.answer(f"Статистика недоступна: {esc(str(exc)[:200])}")
+        return
+    usage = data.get("usage", {})
+    text = (
+        f"<b>Индекс</b>: {esc(str(data.get('corpus_version', '')))}\n"
+        f"статей: {data.get('docs', 0)}, чанков: {data.get('chunks', 0)}, "
+        f"векторов: {data.get('dense_vectors', 0)}\n\n"
+        f"<b>Запросы за {usage.get('days', 0)} дн.</b>\n"
+        f"вопросов: {usage.get('asks', 0)}, отказов: {usage.get('refusals', 0)}\n"
+        f"латентность p50/p95: {usage.get('latency_p50_ms', 0)}/{usage.get('latency_p95_ms', 0)} мс\n"
+        f"токены: {usage.get('tokens_in', 0)}/{usage.get('tokens_out', 0)}"
+    )
+    await message.answer(text)
+
+
+@router.message(Command("rebuild"))
+async def cmd_rebuild(message: Message) -> None:
+    if not await _guard(message):
+        return
+    if message.from_user.id not in settings.admin_user_ids:
+        await message.answer("Команда доступна только администратору.")
+        return
+    if REBUILD_LOCK.locked():
+        await message.answer("Пересборка уже идёт.")
+        return
+    async with REBUILD_LOCK:
+        await message.answer("Пересобираю индекс из data/source. Это может занять несколько минут.")
+        root = Path(__file__).resolve().parents[1]
+        proc = await asyncio.create_subprocess_exec(
+            sys.executable,
+            "litrag_cli.py",
+            "build",
+            cwd=str(root),
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.STDOUT,
+        )
+        try:
+            out, _ = await asyncio.wait_for(proc.communicate(), timeout=1800)
+        except TimeoutError:
+            proc.kill()
+            await message.answer("Таймаут сборки (30 мин).")
+            return
+        tail = out.decode("utf-8", "replace")[-1500:]
+        await message.answer(f"<pre>{esc(tail)}</pre>")
+
+
+@router.message(Command("logs"))
+async def cmd_logs(message: Message) -> None:
+    if not await _guard(message):
+        return
+    if message.from_user.id not in settings.admin_user_ids:
+        await message.answer("Команда доступна только администратору.")
+        return
+    path = Path(settings.log_file) if settings.log_file else None
+    if path is None or not path.exists():
+        await message.answer("Файл логов не настроен (LOG_FILE).")
+        return
+    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()[-50:]
+    await message.answer(f"<pre>{esc(chr(10).join(lines))[-3500:]}</pre>")
+
+
+@router.message()
+async def cmd_fallback(message: Message) -> None:
+    if not await _guard(message):
+        return
+    await message.answer("Не понял. Используйте /ask вопрос или /help.")

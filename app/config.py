@@ -1,0 +1,138 @@
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import AliasChoices, Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+def _parse_ids(raw: str) -> set[int]:
+    return {int(item) for item in raw.replace(" ", "").split(",") if item.strip().isdigit()}
+
+
+class Settings(BaseSettings):
+    """Application settings (env vars, then .env / deploy/.env)."""
+
+    model_config = SettingsConfigDict(
+        env_file=(".env", "deploy/.env"),
+        env_file_encoding="utf-8",
+        extra="ignore",
+        populate_by_name=True,
+    )
+
+    # Application
+    app_version: str = Field(default="0.1.0", alias="APP_VERSION")
+    log_level: str = Field(default="INFO", alias="LOG_LEVEL")
+    log_file: str = Field(default="", alias="LOG_FILE")
+    api_host: str = Field(default="127.0.0.1", alias="API_HOST")
+    api_port: int = Field(default=8001, alias="API_PORT")
+    api_version: str = Field(default="1", alias="API_VERSION")
+    internal_api_token: str = Field(default="", alias="INTERNAL_API_TOKEN")
+    ask_api_url: str = Field(default="http://127.0.0.1:8001", alias="ASK_API_URL")
+    bot_request_timeout_sec: int = Field(default=150, alias="BOT_REQUEST_TIMEOUT_SEC")
+
+    # Corpus / index
+    data_source_dir: str = Field(default="data/source", alias="DATA_SOURCE_DIR")
+    data_index_dir: str = Field(default="data/index", alias="DATA_INDEX_DIR")
+    corpus_ids_path: str = Field(default="corpus/ids.txt", alias="CORPUS_IDS_PATH")
+    corpus_version: str = Field(default="", alias="CORPUS_VERSION")
+    translation_cache_path: str = Field(default="", alias="TRANSLATION_CACHE_PATH")
+
+    # Retrieval
+    chunk_size: int = Field(default=1200, ge=300, le=4000, alias="CHUNK_SIZE")
+    chunk_overlap: int = Field(default=150, ge=0, le=1000, alias="CHUNK_OVERLAP")
+    bm25_top_k: int = Field(default=40, ge=1, le=200, alias="BM25_TOP_K")
+    dense_top_k: int = Field(default=40, ge=1, le=200, alias="DENSE_TOP_K")
+    retrieval_top_k: int = Field(default=8, ge=1, le=50, alias="RETRIEVAL_TOP_K")
+    max_top_k: int = Field(default=20, ge=1, le=50, alias="MAX_TOP_K")
+    rrf_k: int = Field(default=60, ge=1, alias="RRF_K")
+    min_rrf_score: float = Field(default=0.0, alias="MIN_RRF_SCORE")
+    context_max_chunks: int = Field(default=8, ge=1, le=20, alias="CONTEXT_MAX_CHUNKS")
+    context_max_chars: int = Field(default=24000, ge=2000, alias="CONTEXT_MAX_CHARS")
+
+    # Embeddings
+    embedding_provider: str = Field(default="cloudru", alias="EMBEDDING_PROVIDER")
+    cloudru_api_key: str = Field(default="", alias="CLOUDRU_API_KEY")
+    cloudru_base_url: str = Field(
+        default="https://foundation-models.api.cloud.ru/v1", alias="CLOUDRU_BASE_URL"
+    )
+    cloudru_embedding_model: str = Field(default="BAAI/bge-m3", alias="CLOUDRU_EMBEDDING_MODEL")
+    cloudru_embedding_dim: int = Field(default=1024, alias="CLOUDRU_EMBEDDING_DIM")
+    cloudru_batch_size: int = Field(default=16, alias="CLOUDRU_BATCH_SIZE")
+    cloudru_timeout_sec: int = Field(default=60, alias="CLOUDRU_TIMEOUT_SEC")
+    cloudru_max_retries: int = Field(default=3, alias="CLOUDRU_MAX_RETRIES")
+
+    # GigaChat
+    gigachat_credentials: str = Field(
+        default="",
+        validation_alias=AliasChoices("GIGACHAT_CREDENTIALS", "GIGACHAT_API_KEY"),
+    )
+    gigachat_scope: str = Field(default="GIGACHAT_API_PERS", alias="GIGACHAT_SCOPE")
+    gigachat_base_url: str = Field(default="https://api.giga.chat/v1", alias="GIGACHAT_BASE_URL")
+    gigachat_auth_url: str = Field(
+        default="https://ngw.devices.sberbank.ru:9443/api/v2/oauth",
+        alias="GIGACHAT_AUTH_URL",
+    )
+    gigachat_ca_bundle: str = Field(default="", alias="GIGACHAT_CA_BUNDLE")
+    gigachat_model_ultra: str = Field(default="GigaChat-3-Ultra", alias="GIGACHAT_MODEL_ULTRA")
+    gigachat_model_pro: str = Field(default="GigaChat-2-Pro", alias="GIGACHAT_MODEL_PRO")
+    gigachat_model_lite: str = Field(default="GigaChat-2", alias="GIGACHAT_MODEL_LITE")
+    llm_timeout_sec: int = Field(default=90, alias="LLM_TIMEOUT_SEC")
+    llm_max_attempts: int = Field(default=2, ge=1, le=5, alias="LLM_MAX_ATTEMPTS")
+    llm_temperature: float = Field(default=0.2, ge=0.0, le=1.0, alias="LLM_TEMPERATURE")
+    answer_max_tokens: int = Field(default=1600, ge=256, le=8192, alias="ANSWER_MAX_TOKENS")
+    translate_max_tokens: int = Field(default=200, ge=32, le=1024, alias="TRANSLATE_MAX_TOKENS")
+
+    # Telegram
+    telegram_bot_token: str = Field(default="", alias="TELEGRAM_BOT_TOKEN")
+    telegram_user_ids: str = Field(default="", alias="TELEGRAM_USER_IDS")
+    telegram_admin_ids: str = Field(default="", alias="TELEGRAM_ADMIN_IDS")
+
+    # S3 / Object Storage
+    s3_endpoint: str = Field(default="https://storage.yandexcloud.net", alias="S3_ENDPOINT")
+    s3_bucket: str = Field(default="", alias="S3_BUCKET")
+    s3_access_key: str = Field(default="", alias="S3_ACCESS_KEY")
+    s3_secret_key: str = Field(default="", alias="S3_SECRET_KEY")
+    s3_region: str = Field(default="ru-central1", alias="S3_REGION")
+    s3_prefix: str = Field(default="papers/", alias="S3_PREFIX")
+    s3_presign_ttl_sec: int = Field(default=604800, alias="S3_PRESIGN_TTL_SEC")
+
+    # Limits
+    hourly_questions_per_user: int = Field(default=30, alias="HOURLY_QUESTIONS_PER_USER")
+    daily_questions_per_user: int = Field(default=200, alias="DAILY_QUESTIONS_PER_USER")
+
+    @property
+    def source_path(self) -> Path:
+        return Path(self.data_source_dir)
+
+    @property
+    def index_path(self) -> Path:
+        return Path(self.data_index_dir)
+
+    @property
+    def ids_path(self) -> Path:
+        return Path(self.corpus_ids_path)
+
+    @property
+    def allowed_user_ids(self) -> set[int]:
+        return _parse_ids(self.telegram_user_ids)
+
+    @property
+    def admin_user_ids(self) -> set[int]:
+        return _parse_ids(self.telegram_admin_ids) or self.allowed_user_ids
+
+    @property
+    def s3_enabled(self) -> bool:
+        return bool(self.s3_bucket and self.s3_access_key and self.s3_secret_key)
+
+    @property
+    def translation_cache_file(self) -> Path:
+        if self.translation_cache_path:
+            return Path(self.translation_cache_path)
+        return self.index_path / "translation_cache.json"
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    return Settings()

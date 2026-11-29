@@ -1,0 +1,108 @@
+# litrag — RAG по статьям об LLM-агентах для data pipelines
+
+Telegram-бот и HTTP API, которые отвечают на вопросы по корпусу из **55 статей arXiv**
+об агентах для диагностики и восстановления конвейеров данных. Ответ строится только
+по найденным фрагментам, каждое утверждение сопровождается цитатой `[arXiv:ID p.N]`,
+а PDF открывается на нужной странице.
+
+Проект — инструментальная часть ВКР НИУ ВШЭ (тема: LLM-based agents for automated
+diagnosis and recovery of data pipelines). Публикуется только этот каталог.
+
+## Что умеет
+
+- гибридный поиск: BM25 + dense-эмбеддинги (Cloud.ru BGE-M3) + reciprocal rank fusion;
+- перевод запроса RU→EN с кэшем (GigaChat), ответ по-русски по англоязычным статьям;
+- строгая проверка цитат: несуществующие пары `(ID, страница)` вырезаются из ответа;
+- отказ, если в корпусе нет ответа (порог RRF и пустая выдача);
+- PDF по запросу: presigned S3 URL с `#page=N`;
+- whitelist в Telegram, лимиты запросов, внутренний токен между ботом и API;
+- индекс пересобирается одной командой; версия корпуса фиксируется в `meta.json`.
+
+## Корпус
+
+`corpus/ids.txt` — 55 arXiv ID. PDF скачиваются командой `fetch` в `data/source`
+и никогда не коммитятся. Темы: self-healing пайплайны, RCA/AIOps, ремонт ETL/SQL,
+контракты данных, бенчмарки агентов, провенанс, основополагающие работы.
+
+## Архитектура
+
+```
+Telegram (whitelist) ── bot (aiogram 3) ──HTTP── app (FastAPI, 127.0.0.1:8001)
+                                                │
+        вопрос ── перевод RU→EN (GigaChat, кэш) ─┤
+                                                ├─ BM25 top-40 ─┐
+                                                ├─ dense top-40 ─┴─ RRF(k=60) → top-8
+                                                ├─ GigaChat Ultra→Pro→Lite
+                                                └─ проверка цитат → ответ + источники
+
+data/source/*.pdf     data/index/{chunks.jsonl,bm25.json,dense.npz,meta.json}
+```
+
+## Быстрый старт
+
+```bash
+python3.12 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+cp deploy/.env.example deploy/.env && chmod 600 deploy/.env   # вписать секреты
+.venv/bin/python litrag_cli.py fetch          # 55 PDF + titles + manifest
+.venv/bin/python litrag_cli.py build          # chunks + BM25 + dense
+.venv/bin/python litrag_cli.py eval           # recall@5/10, MRR
+.venv/bin/uvicorn app.main:app --port 8001
+.venv/bin/python -m bot.main                  # отдельный терминал
+```
+
+Минимально нужны `TELEGRAM_BOT_TOKEN`, `TELEGRAM_USER_IDS`, `GIGACHAT_CREDENTIALS`.
+Без `CLOUDRU_API_KEY` работает BM25-only режим (`EMBEDDING_PROVIDER=none`).
+
+## CLI
+
+| Команда | Назначение |
+|---|---|
+| `fetch [--force] [--only ID] [--upload-s3]` | скачать PDF, титулы, манифест sha256 |
+| `build [--no-dense] [--version V]` | собрать чанки, BM25 и dense-индекс |
+| `search "query" [--no-translate] [--json]` | только поиск |
+| `ask "вопрос" [--json]` | полный ответ с цитатами |
+| `paper ID [--page N]` | presigned ссылка на PDF |
+| `stats` | размер индекса и статистика запросов |
+| `eval [--ask]` | gold set: recall@5/10, MRR, citation validity |
+| `check-citations FILE` | проверить все цитаты в markdown по индексу |
+
+## API
+
+`GET /health`, `POST /api/search`, `POST /api/ask`, `GET /api/paper/{id}`, `GET /api/stats`.
+Все `/api/*` требуют заголовок `X-Internal-Token` (если задан `INTERNAL_API_TOKEN`).
+Схемы — в `/docs` (OpenAPI).
+
+## Telegram-бот
+
+`/ask`, `/search`, `/paper`, `/sources`, `/export`, `/stats`, `/help`; администратору —
+`/rebuild` и `/logs`. Бот отвечает только ID из `TELEGRAM_USER_IDS`.
+
+## Качество поиска
+
+<!-- EVAL:START -->
+Gold set: 24 вопроса по 7 категориям + 5 вопросов вне корпуса (`eval/gold_set.yaml`).
+
+| Режим | recall@5 | recall@10 | MRR |
+|---|---|---|---|
+| EN-запросы (gold `query`) | 1.00 | 1.00 | 0.979 |
+| RU→EN перевод (как в боте) | 1.00 | 1.00 | 0.859 |
+
+Ответы (`litrag_cli.py eval --ask`, 24 вопроса): **citation_validity = 1.00**,
+**refusal_accuracy = 1.00** (5/5 вопросов вне корпуса), answered = 24/24.
+Отчёты: `eval/report.json`, `eval/report_translate.json`.
+<!-- EVAL:END -->
+
+## Деплой
+
+Docker Compose (`deploy/`), CI (ruff + pytest + gitleaks + сборка linux/amd64) и релиз
+по тегу: GHCR → SSH → `/opt/agentic-pipelines-edu` → healthcheck → откат при ошибке.
+Подробности и типовые проблемы — `docs/runbook.md`, решения — `docs/adr/`.
+
+## Безопасность
+
+Секреты только в `deploy/.env` (600), PDF и индексы — в `.gitignore`/`.dockerignore`,
+`gitleaks` в CI, whitelist в боте, API на localhost. См. `docs/runbook.md`.
+
+## Лицензия
+
+MIT. Адаптированные модули gostrag перечислены в `NOTICE`.

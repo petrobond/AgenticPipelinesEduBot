@@ -1,0 +1,13 @@
+litrag — RAG assistant over arXiv papers (HSE master's thesis project).
+
+Parts of this codebase are adapted from gostrag (MIT License),
+https://github.com/petrobond/gostrag:
+  - app/retrieval/bm25.py    (BM25 index API, rewritten tokenizer and JSON persistence)
+  - app/retrieval/fusion.py  (reciprocal rank fusion, unchanged)
+  - app/embeddings/*         (Cloud.ru embeddings client, adapted)
+  - app/llm/gigachat.py      (GigaChat REST client, adapted)
+  - app/storage/s3.py        (presigned PDF links, adapted)
+  - app/guard/rate_limit.py  (sliding window limiter, unchanged)
+  - deploy/*, scripts/remote_deploy.sh, .github/workflows/*  (adapted for this project)
+
+Original gostrag copyright (c) 2026 Petr Bondarev, MIT License.

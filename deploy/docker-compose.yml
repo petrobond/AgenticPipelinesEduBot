@@ -1,0 +1,77 @@
+name: litrag
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  app:
+    image: ${APP_IMAGE:-litrag:local}
+    env_file:
+      - .env
+    environment:
+      API_HOST: 0.0.0.0
+      DATA_SOURCE_DIR: /data/source
+      DATA_INDEX_DIR: /data/index
+      LOG_FILE: /data/index/litrag.log
+    ports:
+      - "127.0.0.1:8001:8001"
+    volumes:
+      - ../data/source:/data/source:ro
+      - ../data/index:/data/index
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    mem_limit: 700m
+    logging: *default-logging
+    restart: unless-stopped
+
+  bot:
+    image: ${APP_IMAGE:-litrag:local}
+    command: ["python", "-m", "bot.main"]
+    env_file:
+      - .env
+    environment:
+      ASK_API_URL: http://app:8001
+      DATA_SOURCE_DIR: /data/source
+      DATA_INDEX_DIR: /data/index
+      LOG_FILE: /data/index/litrag.log
+    volumes:
+      - ../data/source:/data/source:ro
+      - ../data/index:/data/index
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    mem_limit: 400m
+    logging: *default-logging
+    restart: unless-stopped
+
+  data:
+    image: ${APP_IMAGE:-litrag:local}
+    profiles: ["data"]
+    env_file:
+      - .env
+    environment:
+      DATA_SOURCE_DIR: /data/source
+      DATA_INDEX_DIR: /data/index
+      LOG_FILE: /data/index/litrag.log
+    volumes:
+      - ../data/source:/data/source
+      - ../data/index:/data/index
+    healthcheck:
+      disable: true
+    mem_limit: 700m
+    logging: *default-logging

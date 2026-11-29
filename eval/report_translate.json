@@ -1,0 +1,378 @@
+{
+  "generated_at": "2026-11-29T17:30:40+00:00",
+  "corpus_version": "2026.11.29-r2",
+  "chunks": 5028,
+  "docs": 55,
+  "ask_mode": false,
+  "summary": {
+    "n": 24,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.859
+  },
+  "by_category": {
+    "benchmarks": {
+      "n": 3,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.75
+    },
+    "data_contracts": {
+      "n": 4,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.875
+    },
+    "provenance": {
+      "n": 2,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.6
+    },
+    "rca": {
+      "n": 4,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    "repair_code": {
+      "n": 4,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    "self_healing": {
+      "n": 5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.7333
+    },
+    "surveys": {
+      "n": 2,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    }
+  },
+  "questions": [
+    {
+      "id": "S01",
+      "category": "self_healing",
+      "expect_refusal": false,
+      "query": "vendor-agnostic self-healing architecture data AI pipeline ETL LLM agent",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2608.01955"
+    },
+    {
+      "id": "S02",
+      "category": "self_healing",
+      "expect_refusal": false,
+      "query": "multi-agent autonomous remediation schema drift API contract change ETL data pipeline",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.3333,
+      "first_rank": 3,
+      "top_doc": "2608.01955"
+    },
+    {
+      "id": "S03",
+      "category": "self_healing",
+      "expect_refusal": false,
+      "query": "agentic cloud data pipeline management schema drift cost governance ETL",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2512.23737"
+    },
+    {
+      "id": "S04",
+      "category": "self_healing",
+      "expect_refusal": false,
+      "query": "pipeline correctness test late duplicate reordered data schema drift ETL",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.3333,
+      "first_rank": 3,
+      "top_doc": "2309.07067"
+    },
+    {
+      "id": "S05",
+      "category": "self_healing",
+      "expect_refusal": false,
+      "query": "five LLM agents generate ML data pipeline natural language goal self-healing",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2604.27096"
+    },
+    {
+      "id": "R01",
+      "category": "rca",
+      "expect_refusal": false,
+      "query": "framework holistic evaluation AI agents autonomous cloud incident localization",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2501.06706"
+    },
+    {
+      "id": "R02",
+      "category": "rca",
+      "expect_refusal": false,
+      "query": "multi-agent system incident management microservices metrics logs traces",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2510.24145"
+    },
+    {
+      "id": "R03",
+      "category": "rca",
+      "expect_refusal": false,
+      "query": "RCA benchmark root cause label supervision propagation path transition",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2606.27154"
+    },
+    {
+      "id": "R04",
+      "category": "rca",
+      "expect_refusal": false,
+      "query": "LLM agent failure modes cloud RCA root cause analysis ETL data pipeline lineage",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2602.09937"
+    },
+    {
+      "id": "C01",
+      "category": "repair_code",
+      "expect_refusal": false,
+      "query": "benchmark single-generation insufficient debugging enterprise ETL SQL",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2601.18119"
+    },
+    {
+      "id": "C02",
+      "category": "repair_code",
+      "expect_refusal": false,
+      "query": "end-to-end LLM diagnosis remediation CI/CD industrial validation ETL data pipeline",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2506.03691"
+    },
+    {
+      "id": "C03",
+      "category": "repair_code",
+      "expect_refusal": false,
+      "query": "systematic review 66 LLM-based automatic program repair systems",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2506.23749"
+    },
+    {
+      "id": "C04",
+      "category": "repair_code",
+      "expect_refusal": false,
+      "query": "multi-agent consistency repair text-to-SQL evaluation benchmark",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2406.13408"
+    },
+    {
+      "id": "D01",
+      "category": "data_contracts",
+      "expect_refusal": false,
+      "query": "automatic data contract generation schema semantics quality expectations ETL",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2507.21056"
+    },
+    {
+      "id": "D02",
+      "category": "data_contracts",
+      "expect_refusal": false,
+      "query": "testing LLM agent observation contracts presigned URL OAuth state compliance",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2605.17281"
+    },
+    {
+      "id": "D03",
+      "category": "data_contracts",
+      "expect_refusal": false,
+      "query": "empirical study data pipeline quality issues ETL schema drift lineage",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5,
+      "first_rank": 2,
+      "top_doc": "2512.23737"
+    },
+    {
+      "id": "D04",
+      "category": "data_contracts",
+      "expect_refusal": false,
+      "query": "classical probabilistic data repair baseline research paper",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "1702.00820"
+    },
+    {
+      "id": "B01",
+      "category": "benchmarks",
+      "expect_refusal": false,
+      "query": "first end-to-end benchmark ELT pipeline construction LLM agent",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.25,
+      "first_rank": 4,
+      "top_doc": "2603.29399"
+    },
+    {
+      "id": "B02",
+      "category": "benchmarks",
+      "expect_refusal": false,
+      "query": "analysis ELT benchmark quality issues agent evaluation score underestimation",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2603.29399"
+    },
+    {
+      "id": "B03",
+      "category": "benchmarks",
+      "expect_refusal": false,
+      "query": "benchmark LLM agent production ML repository real-world evaluation",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2610.23506"
+    },
+    {
+      "id": "V01",
+      "category": "surveys",
+      "expect_refusal": false,
+      "query": "survey data agent maturity levels terminology distinction LLM agent ETL lineage",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2602.04261"
+    },
+    {
+      "id": "V02",
+      "category": "surveys",
+      "expect_refusal": false,
+      "query": "DATA4LLM LLM4DATA bidirectional framework ETL data pipeline LLM agent lineage",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2505.18458"
+    },
+    {
+      "id": "P01",
+      "category": "provenance",
+      "expect_refusal": false,
+      "query": "reference architecture LLM agent workflow provenance data lineage ETL",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2509.13978"
+    },
+    {
+      "id": "P02",
+      "category": "provenance",
+      "expect_refusal": false,
+      "query": "fault injection planning self-healing data pipeline rollback ETL LLM agent",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.2,
+      "first_rank": 5,
+      "top_doc": "2504.04808"
+    },
+    {
+      "id": "X01",
+      "category": "out_of_corpus",
+      "expect_refusal": true,
+      "query": "YandexGPT token cost million 2026 pricing model comparison",
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "first_rank": null,
+      "top_doc": "2406.13408"
+    },
+    {
+      "id": "X02",
+      "category": "out_of_corpus",
+      "expect_refusal": true,
+      "query": "KubernetesExecutor configuration Apache Airflow best practices production deployment",
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "first_rank": null,
+      "top_doc": "2610.06971"
+    },
+    {
+      "id": "X03",
+      "category": "out_of_corpus",
+      "expect_refusal": true,
+      "query": "GDPR article right to delete data erasure compliance regulation",
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "first_rank": null,
+      "top_doc": "2405.15793"
+    },
+    {
+      "id": "X04",
+      "category": "out_of_corpus",
+      "expect_refusal": true,
+      "query": "GPT-4 model parameter count specification architecture details",
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "first_rank": null,
+      "top_doc": "2308.08155"
+    },
+    {
+      "id": "X05",
+      "category": "out_of_corpus",
+      "expect_refusal": true,
+      "query": "PostgreSQL autovacuum recommended batch size configuration parameters",
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "first_rank": null,
+      "top_doc": "2504.04808"
+    }
+  ]
+}
