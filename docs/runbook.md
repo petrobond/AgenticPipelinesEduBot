@@ -39,9 +39,10 @@ ssh ultra
 sudo mkdir -p /opt/agentic-pipelines-edu && sudo chown "$USER" /opt/agentic-pipelines-edu
 git clone git@github.com:petrobond/AgenticPipelinesEduBot.git /opt/agentic-pipelines-edu
 cd /opt/agentic-pipelines-edu
-cp deploy/.env.example deploy/.env && chmod 600 deploy/.env   # вписать секреты
+cp deploy/.env.example deploy/.env && chmod 600 deploy/.env   # вписать секреты и APP_IMAGE=ghcr.io/...
 sudo chown -R 1000:1000 data
 COMPOSE="sudo -n docker compose -p litrag --env-file deploy/.env -f deploy/docker-compose.yml"
+$COMPOSE pull                      # образ уже собран релизом по тегу
 $COMPOSE run --rm data python litrag_cli.py fetch --upload-s3
 $COMPOSE run --rm data python litrag_cli.py build
 $COMPOSE up -d
