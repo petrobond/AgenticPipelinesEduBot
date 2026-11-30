@@ -153,7 +153,9 @@ async def run_eval(
                 query, _ = await service.translator.to_english(item["question"])
             else:
                 query = item.get("query") or item["question"]
-            result = await service.search(query, top_k=10, translate=False)
+            result = await service.search(
+                query, top_k=10, translate=False, plan_question=item["question"]
+            )
             ranks = [
                 rank
                 for rank, hit in enumerate(result.hits, start=1)

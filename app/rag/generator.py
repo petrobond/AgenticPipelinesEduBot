@@ -104,6 +104,7 @@ class RAGService:
         top_k: int | None = None,
         doc_id: str | None = None,
         translate: bool = True,
+        plan_question: str | None = None,
     ) -> SearchResult:
         query = query.strip()
         if not query:
@@ -112,7 +113,7 @@ class RAGService:
         query_en, translated = (query, False)
         if translate:
             query_en, translated = await self.translator.to_english(query)
-        plan = await self.planner.plan(query, query_en)
+        plan = await self.planner.plan(plan_question or query, query_en)
         vectors = await self._embed_queries(plan.queries)
         limit = min(top_k or self.settings.retrieval_top_k, self.settings.max_top_k)
         hits = self.index.search_many(

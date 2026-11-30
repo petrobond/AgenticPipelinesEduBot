@@ -87,3 +87,8 @@ async def test_plan_disabled_or_narrow(tmp_path) -> None:
     plan = await planner.plan("short question", "primary query")
     assert plan.queries == ["primary query"]
     assert llm.calls == 0
+
+
+def test_broad_markers_cover_meetings_and_lineage() -> None:
+    assert is_broad_question("Как в литературе проверяют, что ремонт сработал?", 120)
+    assert is_broad_question("Как lineage и провенанс используются для диагностики?", 120)

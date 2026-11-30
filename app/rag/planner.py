@@ -31,6 +31,9 @@ BROAD_MARKERS = (
     "how do",
     "how is",
     "which approaches",
+    "как в литературе",
+    "lineage",
+    "провенанс",
 )
 QUERY_TOKEN_RE = re.compile(r"[A-Za-z][A-Za-z0-9\-]{3,}")
 
