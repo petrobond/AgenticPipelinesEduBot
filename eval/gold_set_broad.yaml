@@ -1,0 +1,59 @@
+version: 1.0.0
+corpus_version: auto
+description: >
+  Широкие вопросы для проверки полноты ответов и покрытия кластеров.
+  recall@k здесь вторичен; основные метрики — cluster_coverage и diversity.
+
+clusters:
+  verification: ["2607.02882", "2610.06971", "2610.02363", "2607.16161", "2501.06706", "2605.17281", "2504.20093", "2506.03691"]
+  autonomy: ["2608.01955", "2512.23737", "2605.17281", "2501.06706"]
+  economics: ["2511.08042", "2512.23737", "2608.01955", "2610.06971"]
+  contracts: ["2507.21056", "2608.01955", "2512.23737", "2610.06971", "2605.17281"]
+  lineage: ["2509.13978", "2506.10770", "2606.27154", "2501.06706"]
+  benchmarks: ["2504.04808", "2603.29399", "2610.23506", "2607.01647", "2502.13897", "2501.06706", "2605.07161", "2609.33023", "2610.00648"]
+  metrics: ["2610.06971", "2512.23737", "2604.27096", "2607.02882", "2504.20093", "2501.06706"]
+  reliability: ["2503.13657", "2601.22208", "2602.09937", "2504.20093", "2610.02363"]
+
+questions:
+  - id: B01
+    category: broad_verification
+    question: Какие подходы к верификации восстановления пайплайнов описаны в литературе?
+    query: verification approaches for data pipeline repair sandbox oracle tests
+    expected_sources: ["arXiv:2607.02882 p.7", "arXiv:2610.06971 p.9"]
+    expected_clusters: [verification, benchmarks]
+    must_cover: [dynamic verification, sandbox replay, oracle, tests, fault injection]
+  - id: B02
+    category: broad_autonomy
+    question: Какие политики автономности и участия человека предлагаются для агентов восстановления?
+    query: autonomy policy human approval risk tiers escalation remediation agents
+    expected_sources: ["arXiv:2608.01955 p.10", "arXiv:2512.23737 p.2"]
+    expected_clusters: [autonomy]
+    must_cover: [risk tiers, approval, audit, escalation, action budgets]
+  - id: B03
+    category: broad_economics
+    question: Что известно про экономику применения агентов и стоимость инцидентов?
+    query: agent economics cost per incident token cost evaluation budget
+    expected_sources: ["arXiv:2511.08042 p.1", "arXiv:2512.23737 p.2"]
+    expected_clusters: [economics]
+    must_cover: [cost constraints, evaluation cost, budgets, ROI]
+  - id: B04
+    category: broad_lineage
+    question: Как lineage и провенанс используются для диагностики и проверки восстановления?
+    query: lineage provenance diagnosis workflow agents reference architecture
+    expected_sources: ["arXiv:2509.13978 p.1", "arXiv:2506.10770 p.1"]
+    expected_clusters: [lineage]
+    must_cover: [provenance graph, lineage-native diagnosis, evaluation methodology]
+  - id: B05
+    category: broad_benchmarks
+    question: Какие бенчмарки оценивают агентов в data и ML engineering?
+    query: benchmarks agents ELT MLOps data engineering evaluation
+    expected_sources: ["arXiv:2504.04808 p.1", "arXiv:2610.23506 p.1"]
+    expected_clusters: [benchmarks]
+    must_cover: [ELT benchmark, MLOps benchmark, benchmark quality, realistic environments]
+  - id: B06
+    category: broad_reliability
+    question: Почему LLM-агенты ломаются и какие режимы отказов известны?
+    query: why multi-agent LLM systems fail failure modes reliability
+    expected_sources: ["arXiv:2503.13657 p.1", "arXiv:2602.09937 p.1"]
+    expected_clusters: [reliability]
+    must_cover: [failure taxonomy, stalled agents, context loss, verification]

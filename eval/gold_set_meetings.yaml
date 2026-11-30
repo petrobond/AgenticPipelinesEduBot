@@ -1,0 +1,92 @@
+version: 1.0.0
+corpus_version: auto
+description: >
+  Шесть вопросов из встречи с научным руководителем (docs/meetings/2612-kotenev-sources.md).
+  Проверяют полноту ответа по кластерам статей, а не только recall одного документа.
+source_document: docs/meetings/2612-kotenev-sources.md
+
+clusters:
+  verification: ["2607.02882", "2610.06971", "2610.02363", "2607.16161", "2501.06706", "2605.17281", "2504.20093", "2506.03691"]
+  autonomy: ["2608.01955", "2512.23737", "2605.17281", "2501.06706"]
+  economics: ["2511.08042", "2512.23737", "2608.01955", "2610.06971"]
+  contracts: ["2507.21056", "2608.01955", "2512.23737", "2610.06971", "2605.17281"]
+  lineage: ["2509.13978", "2506.10770", "2606.27154", "2501.06706"]
+  benchmarks: ["2504.04808", "2603.29399", "2610.23506", "2607.01647", "2502.13897", "2501.06706", "2605.07161", "2609.33023", "2610.00648"]
+  metrics: ["2610.06971", "2512.23737", "2604.27096", "2607.02882", "2504.20093", "2501.06706"]
+
+questions:
+  - id: M01
+    category: verification
+    question: "Как в литературе проверяют, что автоматический ремонт пайплайна действительно сработал?"
+    query: verification of automated pipeline repair dynamic verification repair success rate
+    expected_sources:
+      - "arXiv:2607.02882 p.7"
+      - "arXiv:2610.06971 p.9"
+      - "arXiv:2610.02363 p.1"
+      - "arXiv:2607.16161 p.1"
+      - "arXiv:2504.20093 p.10"
+    expected_clusters: [verification]
+    must_cover: [dynamic verification, Repair Success Rate, sandbox replay, oracle equivalence, fault injection]
+
+  - id: M02
+    category: verification
+    question: "Какие работы используют sandbox и инъекции отказов для проверки контура self-healing?"
+    query: sandbox fault injection self-healing Shadow Sandbox Shadow Stream
+    expected_sources:
+      - "arXiv:2610.06971 p.9"
+      - "arXiv:2610.06971 p.18"
+      - "arXiv:2607.16161 p.1"
+      - "arXiv:2501.06706 p.2"
+    expected_clusters: [verification, benchmarks]
+    must_cover: [Shadow Sandbox, Shadow Stream, adaptive fault injection, reproducible incidents]
+
+  - id: M03
+    category: contracts
+    question: "Что известно про контракты данных и дрейф схемы как объект автоматического ремонта?"
+    query: data contracts schema drift automatic repair playbook
+    expected_sources:
+      - "arXiv:2507.21056 p.2"
+      - "arXiv:2507.21056 p.4"
+      - "arXiv:2608.01955 p.13"
+      - "arXiv:2512.23737 p.4"
+      - "arXiv:2610.06971 p.17"
+    expected_clusters: [contracts]
+    must_cover: [contract as schema and semantics, drift detection, playbook and PR, streaming drift, repair trigger]
+
+  - id: M04
+    category: risk
+    question: "Где обсуждаются blast radius, ложный ремонт и цена ошибки агента?"
+    query: blast radius false repair regression rate cost of agent error
+    expected_sources:
+      - "arXiv:2608.01955 p.9"
+      - "arXiv:2610.06971 p.21"
+      - "arXiv:2610.02363 p.1"
+      - "arXiv:2608.21602 p.1"
+      - "arXiv:2512.23737 p.2"
+    expected_clusters: [autonomy, verification, economics]
+    must_cover: [blast radius, regression rate, correctness over time, silent failures, cost governance]
+
+  - id: M05
+    category: autonomy
+    question: "Какие политики автономности и участия человека предлагаются для агентов восстановления?"
+    query: autonomy policy human approval risk tier escalation remediation agents
+    expected_sources:
+      - "arXiv:2608.01955 p.10"
+      - "arXiv:2608.01955 p.14"
+      - "arXiv:2512.23737 p.2"
+      - "arXiv:2605.17281 p.2"
+    expected_clusters: [autonomy]
+    must_cover: [controlled autonomy, risk tiers, approval, audit, escalation, observation contracts]
+
+  - id: M06
+    category: metrics
+    question: "Как измеряют MTTR и другие метрики восстановления пайплайнов?"
+    query: MTTR recovery metrics success rate regression rate engineer time savings
+    expected_sources:
+      - "arXiv:2512.23737 p.4"
+      - "arXiv:2610.06971 p.7"
+      - "arXiv:2610.06971 p.21"
+      - "arXiv:2604.27096 p.16"
+      - "arXiv:2607.02882 p.7"
+    expected_clusters: [metrics, verification]
+    must_cover: [MTTR definitions, Repair Success Rate, recovery rate, success and regression rate, engineer time savings]

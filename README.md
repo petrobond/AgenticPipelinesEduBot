@@ -11,6 +11,9 @@ diagnosis and recovery of data pipelines). Публикуется только �
 ## Что умеет
 
 - гибридный поиск: BM25 + dense-эмбеддинги (Cloud.ru BGE-M3) + reciprocal rank fusion;
+- multi-query для широких вопросов: 2–3 подзапроса, взвешенный RRF, кэш планов;
+- диверсификация выдачи: не более 3 чанков с одной статьи, контекст 14 чанков;
+- проверка утверждений об отсутствии целевым probe-поиском (порог dense-cosine 0.52);
 - перевод запроса RU→EN с кэшем (GigaChat), ответ по-русски по англоязычным статьям;
 - строгая проверка цитат: несуществующие пары `(ID, страница)` вырезаются из ответа;
 - отказ, если в корпусе нет ответа (порог RRF и пустая выдача);
@@ -91,6 +94,12 @@ Gold set: 24 вопроса по 7 категориям + 5 вопросов в�
 Ответы (`litrag_cli.py eval --ask`, 24 вопроса): **citation_validity = 1.00**,
 **refusal_accuracy = 1.00** (5/5 вопросов вне корпуса), answered = 24/24.
 Отчёты: `eval/report.json`, `eval/report_translate.json`.
+
+Широкие вопросы: `eval/gold_set_broad.yaml` (6), вопросы встречи с руководителем: `eval/gold_set_meetings.yaml` (6). Метрики: `cluster_coverage@5/10`, `diversity@10`, `answer_cluster_coverage`, `absence_false_positive`.
+
+<!-- BROAD:START -->
+Результаты по широким наборам появятся после прогона.
+<!-- BROAD:END -->
 <!-- EVAL:END -->
 
 ## Деплой

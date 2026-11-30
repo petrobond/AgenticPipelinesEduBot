@@ -30,7 +30,14 @@ class FakeService:
             text="text about pipelines",
             score=0.5,
         )
-        return SearchResult(hits=[hit], query_en=query, translated=False, took_ms=1)
+        return SearchResult(
+            hits=[hit],
+            query_en=query,
+            translated=False,
+            took_ms=1,
+            queries=["query one", "query two"],
+            plan_source="llm",
+        )
 
     async def ask(self, question: str, top_k=None, user_id=None) -> Answer:
         citation = Citation(doc_id="2401.12345", page=1)
@@ -54,6 +61,10 @@ class FakeService:
             latency_ms=2,
             query_en=question,
             citation_invalid=0,
+            queries=["query one", "query two"],
+            plan_source="llm",
+            absence_retried=True,
+            context_docs=2,
         )
 
     def paper(self, doc_id: str, page: int = 0) -> dict:
@@ -95,9 +106,13 @@ def test_search_and_ask() -> None:
     search = test_client.post("/api/search", json={"query": "pipelines", "top_k": 3})
     assert search.status_code == 200
     assert search.json()["hits"][0]["doc_id"] == "2401.12345"
+    assert search.json()["queries"] == ["query one", "query two"]
+    assert search.json()["plan_source"] == "llm"
     ask = test_client.post("/api/ask", json={"question": "what works?"})
     assert ask.status_code == 200
     assert ask.json()["citations"][0]["label"] == "arXiv:2401.12345 p.1"
+    assert ask.json()["absence_retried"] is True
+    assert ask.json()["context_docs"] == 2
 
 
 def test_internal_token_is_required() -> None:

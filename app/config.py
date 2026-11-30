@@ -48,8 +48,24 @@ class Settings(BaseSettings):
     max_top_k: int = Field(default=20, ge=1, le=50, alias="MAX_TOP_K")
     rrf_k: int = Field(default=60, ge=1, alias="RRF_K")
     min_rrf_score: float = Field(default=0.0, alias="MIN_RRF_SCORE")
-    context_max_chunks: int = Field(default=8, ge=1, le=20, alias="CONTEXT_MAX_CHUNKS")
-    context_max_chars: int = Field(default=24000, ge=2000, alias="CONTEXT_MAX_CHARS")
+    context_max_chunks: int = Field(default=14, ge=1, le=24, alias="CONTEXT_MAX_CHUNKS")
+    context_max_chars: int = Field(default=30000, ge=2000, alias="CONTEXT_MAX_CHARS")
+    max_chunks_per_doc: int = Field(default=3, ge=1, le=10, alias="MAX_CHUNKS_PER_DOC")
+
+    # Multi-query retrieval for broad questions
+    multi_query_enabled: bool = Field(default=True, alias="MULTI_QUERY_ENABLED")
+    multi_query_max: int = Field(default=3, ge=2, le=4, alias="MULTI_QUERY_MAX")
+    multi_query_min_chars: int = Field(default=120, ge=0, alias="MULTI_QUERY_MIN_CHARS")
+    multi_query_weights: str = Field(default="1.0,0.8,0.8", alias="MULTI_QUERY_WEIGHTS")
+    multi_query_cache_path: str = Field(default="", alias="MULTI_QUERY_CACHE_PATH")
+
+    # Absence claims must be verified by a targeted probe before being trusted
+    absence_check_enabled: bool = Field(default=True, alias="ABSENCE_CHECK_ENABLED")
+    absence_probe_top_k: int = Field(default=24, ge=5, le=100, alias="ABSENCE_PROBE_TOP_K")
+    absence_probe_min_dense_score: float = Field(
+        default=0.52, ge=0.0, le=1.0, alias="ABSENCE_PROBE_MIN_DENSE_SCORE"
+    )
+    absence_retry_max: int = Field(default=1, ge=0, le=2, alias="ABSENCE_RETRY_MAX")
 
     # Embeddings
     embedding_provider: str = Field(default="cloudru", alias="EMBEDDING_PROVIDER")
@@ -131,6 +147,22 @@ class Settings(BaseSettings):
         if self.translation_cache_path:
             return Path(self.translation_cache_path)
         return self.index_path / "translation_cache.json"
+
+    @property
+    def multi_query_weights_list(self) -> list[float]:
+        values: list[float] = []
+        for raw in self.multi_query_weights.split(","):
+            try:
+                values.append(float(raw.strip()))
+            except ValueError:
+                continue
+        return values or [1.0]
+
+    @property
+    def multi_query_cache_file(self) -> Path:
+        if self.multi_query_cache_path:
+            return Path(self.multi_query_cache_path)
+        return self.index_path / "query_plan_cache.json"
 
 
 @lru_cache(maxsize=1)

@@ -117,6 +117,106 @@ class SearchIndex:
         results = self.dense.search(vector, top_k=top_k)
         return self._to_hits([(hit.chunk_id, hit.score) for hit in results], "dense")
 
+    def _filter_ids(self, chunk_ids: list[str], doc_id: str | None) -> list[str]:
+        if not doc_id:
+            return chunk_ids
+        return [
+            chunk_id
+            for chunk_id in chunk_ids
+            if self._by_id.get(chunk_id) is not None
+            and self._by_id[chunk_id].doc_id == doc_id
+        ]
+
+    def _diversify(
+        self,
+        pairs: list[tuple[str, float]],
+        limit: int,
+        max_per_doc: int,
+    ) -> list[tuple[str, float]]:
+        """Greedy selection with a cap per paper; relaxes the cap to fill the limit."""
+        if limit <= 0:
+            return []
+        if max_per_doc <= 0:
+            return pairs[:limit]
+        selected: list[tuple[str, float]] = []
+        selected_ids: set[str] = set()
+        per_doc: dict[str, int] = {}
+        for chunk_id, score in pairs:
+            chunk = self._by_id.get(chunk_id)
+            if chunk is None or chunk_id in selected_ids:
+                continue
+            if per_doc.get(chunk.doc_id, 0) >= max_per_doc:
+                continue
+            selected.append((chunk_id, score))
+            selected_ids.add(chunk_id)
+            per_doc[chunk.doc_id] = per_doc.get(chunk.doc_id, 0) + 1
+            if len(selected) >= limit:
+                return selected
+        for chunk_id, score in pairs:
+            if len(selected) >= limit:
+                break
+            if chunk_id in selected_ids:
+                continue
+            selected.append((chunk_id, score))
+            selected_ids.add(chunk_id)
+        return selected
+
+    def search_many(
+        self,
+        queries: list[str],
+        vectors: list[list[float] | None] | None = None,
+        top_k: int = 14,
+        bm25_top_k: int = 40,
+        dense_top_k: int = 40,
+        rrf_k: int = 60,
+        weights: list[float] | None = None,
+        doc_id: str | None = None,
+        max_per_doc: int = 3,
+    ) -> list[Hit]:
+        """BM25+dense for every query, weighted RRF across all rankings, diversification."""
+        cleaned = [query.strip() for query in queries if query and query.strip()]
+        if not cleaned:
+            return []
+        rankings: list[list[str]] = []
+        ranking_weights: list[float] = []
+        used_dense = False
+        used_bm25 = False
+        for index, query in enumerate(cleaned):
+            weight = weights[index] if weights and index < len(weights) else 1.0
+            bm25_ids = self._filter_ids(
+                [hit.chunk_id for hit in self.bm25.search(query, top_k=bm25_top_k)], doc_id
+            )
+            if bm25_ids:
+                rankings.append(bm25_ids)
+                ranking_weights.append(weight)
+                used_bm25 = True
+            vector = vectors[index] if vectors and index < len(vectors) else None
+            if self.dense is not None and vector:
+                dense_ids = self._filter_ids(
+                    [hit.chunk_id for hit in self.dense.search(vector, top_k=dense_top_k)],
+                    doc_id,
+                )
+                if dense_ids:
+                    rankings.append(dense_ids)
+                    ranking_weights.append(weight)
+                    used_dense = True
+        if not rankings:
+            return []
+        fused = rrf(
+            rankings,
+            k=rrf_k,
+            top_n=max(top_k * 3, 30),
+            weights=ranking_weights,
+        )
+        selected = self._diversify(fused, top_k, max_per_doc)
+        if used_dense and used_bm25:
+            source = "hybrid"
+        elif used_dense:
+            source = "dense"
+        else:
+            source = "bm25"
+        return self._to_hits(selected, source)
+
     def hybrid(
         self,
         query_en: str,
@@ -127,17 +227,14 @@ class SearchIndex:
         rrf_k: int = 60,
         doc_id: str | None = None,
     ) -> list[Hit]:
-        bm25_ids = [hit.chunk_id for hit in self.bm25.search(query_en, top_k=bm25_top_k)]
-        dense_ids = (
-            [hit.chunk_id for hit in self.dense.search(query_vector, top_k=dense_top_k)]
-            if self.dense is not None and query_vector
-            else []
+        """Single-query compatibility wrapper (no per-document cap)."""
+        return self.search_many(
+            [query_en],
+            [query_vector],
+            top_k=top_k,
+            bm25_top_k=bm25_top_k,
+            dense_top_k=dense_top_k,
+            rrf_k=rrf_k,
+            doc_id=doc_id,
+            max_per_doc=0,
         )
-        if doc_id:
-            bm25_ids = [cid for cid in bm25_ids if self._by_id[cid].doc_id == doc_id]
-            dense_ids = [cid for cid in dense_ids if self._by_id[cid].doc_id == doc_id]
-        rankings = [ranking for ranking in (bm25_ids, dense_ids) if ranking]
-        if not rankings:
-            return []
-        source = "hybrid" if len(rankings) > 1 else ("dense" if dense_ids else "bm25")
-        return self._to_hits(rrf(rankings, k=rrf_k, top_n=top_k), source)

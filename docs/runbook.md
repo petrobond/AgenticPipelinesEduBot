@@ -8,6 +8,10 @@ cp deploy/.env.example deploy/.env      # вписать секреты, chmod 6
 .venv/bin/python litrag_cli.py fetch    # 55 PDF + titles -> data/source, manifest.json
 .venv/bin/python litrag_cli.py build    # chunks + BM25 + dense -> data/index
 .venv/bin/python litrag_cli.py eval     # recall@5/10, MRR -> eval/report.json
+.venv/bin/python litrag_cli.py eval --gold eval/gold_set_broad.yaml --planner \
+  --report eval/report_broad.json          # покрытие кластеров на широких вопросах
+.venv/bin/python litrag_cli.py eval --gold eval/gold_set_meetings.yaml --planner --ask \
+  --report eval/report_meetings.json       # 6 вопросов встречи с руководителем
 .venv/bin/uvicorn app.main:app --port 8001
 .venv/bin/python -m bot.main            # в отдельном терминале
 ```
@@ -67,6 +71,8 @@ curl -fsS http://localhost:8001/health
 | 401 на `/api/*` | не совпал `X-Internal-Token` | проверить `INTERNAL_API_TOKEN` в `.env` у app и bot |
 | `/api/ask` 502 | GigaChat недоступен или лимит | проверить `/api/stats`, логи `llm_error`, повторить позже |
 | Пустые `hits` | BM25-only и русский запрос | проверить `EMBEDDING_PROVIDER=cloudru` и `CLOUDRU_API_KEY` |
+| Низкий `cluster_coverage` | planner не включён или запрос узкий | `--planner` в eval, проверить `MULTI_QUERY_ENABLED` и план запросов в отчёте |
+| Ложное «не обсуждается» | слабый probe или порог | проверить `ABSENCE_PROBE_MIN_DENSE_SCORE` (0.52) и `absence_retried` в ответе |
 | PDF-ссылка пустая | S3 не настроен | заполнить `S3_*` и пересобрать образ/перезапустить |
 | PDF скачивается вместо открытия | S3 отдаёт `application/octet-stream` | presigned URL должен содержать `ResponseContentType=application/pdf` и `ResponseContentDisposition=inline` (см. `app/storage/s3.py`) |
 | Бот молчит | не ваш ID в `TELEGRAM_USER_IDS` | проверить whitelist, перезапустить bot |

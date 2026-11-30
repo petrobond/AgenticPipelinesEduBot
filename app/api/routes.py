@@ -72,6 +72,8 @@ async def search(payload: SearchRequest, service: ServiceDep) -> SearchResponse:
         translated=result.translated,
         took_ms=result.took_ms,
         hits=[HitModel(**hit.to_dict()) for hit in result.hits],
+        queries=result.queries,
+        plan_source=result.plan_source,
     )
 
 
@@ -97,6 +99,10 @@ async def ask(
         latency_ms=answer.latency_ms,
         query_en=answer.query_en,
         api_version=request.app.state.settings.api_version,
+        queries=answer.queries,
+        plan_source=answer.plan_source,
+        absence_retried=answer.absence_retried,
+        context_docs=answer.context_docs,
     )
 
 

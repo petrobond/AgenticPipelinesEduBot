@@ -27,6 +27,8 @@ class SearchResponse(BaseModel):
     translated: bool
     took_ms: int
     hits: list[HitModel]
+    queries: list[str] = []
+    plan_source: str = "single"
 
 
 class AskRequest(BaseModel):
@@ -67,6 +69,10 @@ class AskResponse(BaseModel):
     latency_ms: int
     query_en: str
     api_version: str
+    queries: list[str] = []
+    plan_source: str = "single"
+    absence_retried: bool = False
+    context_docs: int = 0
 
 
 class PaperResponse(BaseModel):

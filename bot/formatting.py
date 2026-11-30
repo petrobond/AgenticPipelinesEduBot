@@ -48,6 +48,8 @@ def format_answer(data: dict) -> str:
     footer: list[str] = []
     if data.get("citation_validity") is not None and not data.get("refused"):
         footer.append(f"цитаты: {int(float(data['citation_validity']) * 100)}% валидны")
+    if data.get("absence_retried"):
+        footer.append("проверка: повторный поиск")
     if data.get("latency_ms"):
         footer.append(f"{int(data['latency_ms'])} мс")
     if footer:
@@ -59,7 +61,9 @@ def format_hits(data: dict) -> str:
     hits = data.get("hits") or []
     if not hits:
         return "Ничего не найдено."
-    lines = [f"<b>Поиск</b>: {esc(str(data.get('query_en', '')))}"]
+    queries = data.get("queries") or []
+    suffix = f" (запросов: {len(queries)})" if len(queries) > 1 else ""
+    lines = [f"<b>Поиск</b>: {esc(str(data.get('query_en', '')))}{suffix}"]
     for number, hit in enumerate(hits, start=1):
         title = esc(str(hit.get("title", "")))[:90]
         section = f" · {esc(str(hit['section']))}" if hit.get("section") else ""

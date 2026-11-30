@@ -150,6 +150,8 @@ def cmd_eval(args: argparse.Namespace, settings: Settings) -> int:
             gold_path=Path(args.gold),
             ask=args.ask,
             translate=args.translate,
+            planner=args.planner,
+            absence=not args.no_absence,
             limit=args.limit,
             report_path=Path(args.report),
         )
@@ -209,6 +211,8 @@ def main() -> int:
     evaluate.add_argument("--report", default="eval/report.json")
     evaluate.add_argument("--ask", action="store_true")
     evaluate.add_argument("--translate", action="store_true")
+    evaluate.add_argument("--planner", action="store_true")
+    evaluate.add_argument("--no-absence", action="store_true")
     evaluate.add_argument("--limit", type=int, default=None)
 
     check = sub.add_parser("check-citations", help="verify citations of a markdown file")
