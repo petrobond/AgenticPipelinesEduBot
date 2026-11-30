@@ -91,14 +91,21 @@ Gold set: 24 вопроса по 7 категориям + 5 вопросов в�
 | EN-запросы (gold `query`) | 1.00 | 1.00 | 0.979 |
 | RU→EN перевод (как в боте) | 1.00 | 1.00 | 0.859 |
 
-Ответы (`litrag_cli.py eval --ask`, 24 вопроса): **citation_validity = 1.00**,
+Ответы (`litrag_cli.py eval --ask`, 24 вопроса): **citation_validity = 0.97**,
 **refusal_accuracy = 1.00** (5/5 вопросов вне корпуса), answered = 24/24.
 Отчёты: `eval/report.json`, `eval/report_translate.json`.
 
 Широкие вопросы: `eval/gold_set_broad.yaml` (6), вопросы встречи с руководителем: `eval/gold_set_meetings.yaml` (6). Метрики: `cluster_coverage@5/10`, `diversity@10`, `answer_cluster_coverage`, `absence_false_positive`.
 
 <!-- BROAD:START -->
-Результаты по широким наборам появятся после прогона.
+| Набор | cluster_coverage@5 | cluster_coverage@10 | diversity@10 |
+|---|---|---|---|
+| `gold_set_broad.yaml` (6) | 1.00 | 1.00 | 0.53 |
+| `gold_set_meetings.yaml` (6) | 0.86 | 0.92 | 0.55 |
+
+Ответы на вопросах встречи (6): `answer_cluster_coverage` = **1.00** (baseline 0.92),
+`citation_validity` = 1.00, `absence_false_positive` = 0.00.
+Латентность: p50 1.6 с, p95 4.0 с (последние 80 ответов).
 <!-- BROAD:END -->
 <!-- EVAL:END -->
 

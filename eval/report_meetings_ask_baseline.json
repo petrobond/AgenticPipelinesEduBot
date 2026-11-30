@@ -1,0 +1,342 @@
+{
+  "generated_at": "2026-11-30T09:16:07+00:00",
+  "corpus_version": "2026.11.29-r2",
+  "chunks": 5028,
+  "docs": 55,
+  "ask_mode": true,
+  "planner": false,
+  "absence_check": false,
+  "clusters": {
+    "verification": [
+      "2607.02882",
+      "2610.06971",
+      "2610.02363",
+      "2607.16161",
+      "2501.06706",
+      "2605.17281",
+      "2504.20093",
+      "2506.03691"
+    ],
+    "autonomy": [
+      "2608.01955",
+      "2512.23737",
+      "2605.17281",
+      "2501.06706"
+    ],
+    "economics": [
+      "2511.08042",
+      "2512.23737",
+      "2608.01955",
+      "2610.06971"
+    ],
+    "contracts": [
+      "2507.21056",
+      "2608.01955",
+      "2512.23737",
+      "2610.06971",
+      "2605.17281"
+    ],
+    "lineage": [
+      "2509.13978",
+      "2506.10770",
+      "2606.27154",
+      "2501.06706"
+    ],
+    "benchmarks": [
+      "2504.04808",
+      "2603.29399",
+      "2610.23506",
+      "2607.01647",
+      "2502.13897",
+      "2501.06706",
+      "2605.07161",
+      "2609.33023",
+      "2610.00648"
+    ],
+    "metrics": [
+      "2610.06971",
+      "2512.23737",
+      "2604.27096",
+      "2607.02882",
+      "2504.20093",
+      "2501.06706"
+    ]
+  },
+  "summary": {
+    "n": 6,
+    "recall@5": 0.8333,
+    "recall@10": 0.8333,
+    "mrr": 0.75,
+    "cluster_coverage@5": 0.8611,
+    "cluster_coverage@10": 0.9167,
+    "diversity@10": 0.55,
+    "answer_cluster_coverage": 0.9167,
+    "absence_false_positive": 0.0,
+    "citation_validity": 1.0,
+    "refusal_accuracy": 0.0,
+    "answered": 6,
+    "out_of_corpus": 0
+  },
+  "by_category": {
+    "autonomy": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.7,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    "contracts": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.5,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    "metrics": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    "risk": {
+      "n": 1,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "cluster_coverage@5": 0.6667,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    "verification": {
+      "n": 2,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.75,
+      "cluster_coverage@5": 0.75,
+      "cluster_coverage@10": 0.75,
+      "diversity@10": 0.45,
+      "answer_cluster_coverage": 0.75,
+      "absence_false_positive": 0.0
+    }
+  },
+  "questions": [
+    {
+      "id": "M01",
+      "category": "verification",
+      "expect_refusal": false,
+      "query": "verification of automated pipeline repair dynamic verification repair success rate",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5,
+      "first_rank": 2,
+      "top_doc": "2607.02882",
+      "queries": [
+        "literature automatic data pipeline repair verification effectiveness benchmark"
+      ],
+      "plan_source": "single",
+      "expected_clusters": [
+        "verification"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2607.02882 p.7",
+        "arXiv:2506.03691 p.9",
+        "arXiv:2604.27096 p.16"
+      ],
+      "answer": "Проверка успешности автоматического ремонта пайплайна в литературе проводится через динамическую верификацию: изменённый пайплайн запускают повторно, и успех засчитывается, если он проходит проверку [arXiv:2607.02882 p.7]. Для количественной оценки используют метрику Repair Success Rate (RSR) — долю случаев, когда модифицированный пайплайн проходит динамическую верификацию [arXiv:2607.02882 p.7]. ",
+      "absence_retried": false,
+      "context_docs": 8,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "M02",
+      "category": "verification",
+      "expect_refusal": false,
+      "query": "sandbox fault injection self-healing Shadow Sandbox Shadow Stream",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2610.06971",
+      "queries": [
+        "sandbox fault injection self-healing loop testing data pipeline ETL LLM agent"
+      ],
+      "plan_source": "single",
+      "expected_clusters": [
+        "verification",
+        "benchmarks"
+      ],
+      "cluster_coverage@5": 0.5,
+      "cluster_coverage@10": 0.5,
+      "diversity@10": 0.3,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2610.06971 p.9"
+      ],
+      "answer": "AegisFlow использует Shadow Sandbox для проверки патчей на снапшотах данных и инъекции событий отказов в Shadow Stream для диагностики и восстановления [arXiv:2610.06971 p.9]. Adaptive Fault Injection Planning предлагает методологию планирования кампаний с адаптивной инъекцией отказов по слоям для валидации контура самовосстановления [arXiv:2607.16161 p.3, p.4].",
+      "absence_retried": false,
+      "context_docs": 10,
+      "answer_cluster_coverage": 0.5,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "M03",
+      "category": "contracts",
+      "expect_refusal": false,
+      "query": "data contracts schema drift automatic repair playbook",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2610.06971",
+      "queries": [
+        "data contracts schema drift automated repair rollback ETL data pipeline"
+      ],
+      "plan_source": "single",
+      "expected_clusters": [
+        "contracts"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.5,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2507.21056 p.4",
+        "arXiv:2608.01955 p.13",
+        "arXiv:2610.06971 p.17"
+      ],
+      "answer": "Контракты данных — это соглашения о схеме, которые используются потребителями для проверки входящих данных; при несоответствии генерируются оповещения до возникновения сбоев, что реализует превентивный контроль [arXiv:2507.21056 p.4]. Системы на базе LLM автоматизируют создание таких контрактов (например, генерацию JSON-схем из метаданных) и их валидацию, формируя замкнутый контур с обратной связь",
+      "absence_retried": false,
+      "context_docs": 8,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "M04",
+      "category": "risk",
+      "expect_refusal": false,
+      "query": "blast radius false repair regression rate cost of agent error",
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "first_rank": null,
+      "top_doc": "2603.29399",
+      "queries": [
+        "blast radius false repair agent error cost LLM agent data pipeline analysis"
+      ],
+      "plan_source": "single",
+      "expected_clusters": [
+        "autonomy",
+        "verification",
+        "economics"
+      ],
+      "cluster_coverage@5": 0.6667,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2608.01955 p.9",
+        "arXiv:2608.01955 p.8",
+        "arXiv:2610.06971 p.37",
+        "arXiv:2607.16161 p.5",
+        "arXiv:2512.23737 p.4",
+        "arXiv:2501.06706 p.6"
+      ],
+      "answer": "Blast radius обсуждается в контексте оценки влияния инцидента на downstream-активы и приоритизации сценариев:\n- Тройка агент оценивает blast radius по lineage (какие downstream-активы и потребители затронуты) и назначает серьёзность [arXiv:2608.01955 p.9].\n- В архитектуре предусмотрен Rate & blast-radius caps на действия [arXiv:2608.01955 p.8].\n- При планировании внедрения пилот выбирают так, чтоб",
+      "absence_retried": false,
+      "context_docs": 9,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "M05",
+      "category": "autonomy",
+      "expect_refusal": false,
+      "query": "autonomy policy human approval risk tier escalation remediation agents",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2608.01955",
+      "queries": [
+        "autonomy policies human-in-the-loop LLM agent recovery strategies design"
+      ],
+      "plan_source": "single",
+      "expected_clusters": [
+        "autonomy"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.7,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2608.01955 p.14",
+        "arXiv:2602.04261 p.5"
+      ],
+      "answer": "Предлагаются политики «контролируемой автономности», где агенты сжимают расследование и механику исполнения, но необратимые, высокорисковые или чувствительные для бизнеса решения остаются под контролем человека [arXiv:2608.01955 p.14]. Конкретно для восстановления конвейеров это реализуется через обязательное подтверждение человеком перед выполнением действий (например, утверждение вывода модели в",
+      "absence_retried": false,
+      "context_docs": 8,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "M06",
+      "category": "metrics",
+      "expect_refusal": false,
+      "query": "MTTR recovery metrics success rate regression rate engineer time savings",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2610.06971",
+      "queries": [
+        "measuring MTTR recovery metrics data pipeline ETL rollback failure"
+      ],
+      "plan_source": "single",
+      "expected_clusters": [
+        "metrics",
+        "verification"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2512.23737 p.4",
+        "arXiv:2610.06971 p.7",
+        "arXiv:2604.27096 p.16",
+        "arXiv:2610.06971 p.21"
+      ],
+      "answer": "MTTR (среднее время восстановления) измеряют как время между обнаружением сбоя и успешным возобновлением работы конвейера [arXiv:2512.23737 p.4]. В другом определении это разница между временем развертывания исправления и временем обнаружения сбоя: MTTR = tau_fix - tau_detect [arXiv:2610.06971 p.7].\n\nПомимо MTTR, для оценки восстановления используют следующие метрики:\n- **Успешность восстановления",
+      "absence_retried": false,
+      "context_docs": 8,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    }
+  ]
+}

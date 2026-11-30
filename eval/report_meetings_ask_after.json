@@ -1,0 +1,364 @@
+{
+  "generated_at": "2026-11-30T09:21:34+00:00",
+  "corpus_version": "2026.11.29-r2",
+  "chunks": 5028,
+  "docs": 55,
+  "ask_mode": true,
+  "planner": true,
+  "absence_check": true,
+  "clusters": {
+    "verification": [
+      "2607.02882",
+      "2610.06971",
+      "2610.02363",
+      "2607.16161",
+      "2501.06706",
+      "2605.17281",
+      "2504.20093",
+      "2506.03691"
+    ],
+    "autonomy": [
+      "2608.01955",
+      "2512.23737",
+      "2605.17281",
+      "2501.06706"
+    ],
+    "economics": [
+      "2511.08042",
+      "2512.23737",
+      "2608.01955",
+      "2610.06971"
+    ],
+    "contracts": [
+      "2507.21056",
+      "2608.01955",
+      "2512.23737",
+      "2610.06971",
+      "2605.17281"
+    ],
+    "lineage": [
+      "2509.13978",
+      "2506.10770",
+      "2606.27154",
+      "2501.06706"
+    ],
+    "benchmarks": [
+      "2504.04808",
+      "2603.29399",
+      "2610.23506",
+      "2607.01647",
+      "2502.13897",
+      "2501.06706",
+      "2605.07161",
+      "2609.33023",
+      "2610.00648"
+    ],
+    "metrics": [
+      "2610.06971",
+      "2512.23737",
+      "2604.27096",
+      "2607.02882",
+      "2504.20093",
+      "2501.06706"
+    ]
+  },
+  "summary": {
+    "n": 6,
+    "recall@5": 0.8333,
+    "recall@10": 0.8333,
+    "mrr": 0.75,
+    "cluster_coverage@5": 0.8611,
+    "cluster_coverage@10": 0.9167,
+    "diversity@10": 0.55,
+    "answer_cluster_coverage": 1.0,
+    "absence_false_positive": 0.0,
+    "citation_validity": 1.0,
+    "refusal_accuracy": 0.0,
+    "answered": 6,
+    "out_of_corpus": 0
+  },
+  "by_category": {
+    "autonomy": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    "contracts": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.5,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    "metrics": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    "risk": {
+      "n": 1,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "cluster_coverage@5": 0.6667,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.7,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    "verification": {
+      "n": 2,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.75,
+      "cluster_coverage@5": 0.75,
+      "cluster_coverage@10": 0.75,
+      "diversity@10": 0.45,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    }
+  },
+  "questions": [
+    {
+      "id": "M01",
+      "category": "verification",
+      "expect_refusal": false,
+      "query": "verification of automated pipeline repair dynamic verification repair success rate",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5,
+      "first_rank": 2,
+      "top_doc": "2607.02882",
+      "queries": [
+        "literature automatic data pipeline repair verification effectiveness benchmark",
+        "automatic data pipeline repair verification methods literature",
+        "metrics for validating successful autonomous pipeline repair"
+      ],
+      "plan_source": "cache",
+      "expected_clusters": [
+        "verification"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.5,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2607.02882 p.7",
+        "arXiv:2604.27096 p.16",
+        "arXiv:2610.06971 p.10",
+        "arXiv:2610.06971 p.40"
+      ],
+      "answer": "В литературе автоматический ремонт пайплайна проверяют, запуская изменённый пайплайн в динамической верификации (например, в «песочнице»/теневом окружении) и оценивая, проходит ли он тесты; успешность ремонта измеряют метрикой Repair Success Rate (RSR) — долей случаев, когда модифицированный пайплайн проходит динамическую верификацию [arXiv:2607.02882 p.7]. Дополнительно применяют сквозное выполне",
+      "absence_retried": false,
+      "context_docs": 7,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "M02",
+      "category": "verification",
+      "expect_refusal": false,
+      "query": "sandbox fault injection self-healing Shadow Sandbox Shadow Stream",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2610.06971",
+      "queries": [
+        "sandbox fault injection self-healing loop testing data pipeline ETL LLM agent",
+        "sandbox fault injection self-healing data pipeline verification",
+        "autonomous repair MTTR metrics fault injection tests"
+      ],
+      "plan_source": "cache",
+      "expected_clusters": [
+        "verification",
+        "benchmarks"
+      ],
+      "cluster_coverage@5": 0.5,
+      "cluster_coverage@10": 0.5,
+      "diversity@10": 0.4,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2610.06971 p.9",
+        "arXiv:2610.06971 p.35",
+        "arXiv:2607.16161 p.4",
+        "arXiv:2604.27096 p.16",
+        "arXiv:2609.33023 p.4"
+      ],
+      "answer": "AegisFlow использует Shadow Sandbox для проверки патчей на снимках данных и применяет контролируемые сбои как входные события для диагностики, что проверяет контур самовосстановления [arXiv:2610.06971 p.9]. В обсуждении AegisFlow подчёркивается, что Shadow Sandbox выявляет опасные ошибки до развёртывания, подтверждая его роль в проверке self-healing [arXiv:2610.06971 p.35].\n\nAdaptive Fault Injecti",
+      "absence_retried": false,
+      "context_docs": 9,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "M03",
+      "category": "contracts",
+      "expect_refusal": false,
+      "query": "data contracts schema drift automatic repair playbook",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2610.06971",
+      "queries": [
+        "data contracts schema drift automated repair rollback ETL data pipeline",
+        "data contracts schema drift autonomous repair techniques",
+        "automated data contract verification and schema evolution"
+      ],
+      "plan_source": "cache",
+      "expected_clusters": [
+        "contracts"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.5,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2507.21056 p.4",
+        "arXiv:2608.01955 p.13",
+        "arXiv:2512.23737 p.4",
+        "arXiv:2610.06971 p.17",
+        "arXiv:2610.06971 p.11"
+      ],
+      "answer": "Контракты данных — это формальные соглашения о схеме и ожиданиях, которые проверяются при поступлении данных; при несоответствии генерируются оповещения до возникновения сбоев в downstream-процессах [arXiv:2507.21056 p.4]. Их автоматическая генерация и валидация реализуются через AI Contract Engine с извлечением метаданных, генерацией JSON-схем LLM, проверкой синтаксиса и реестром версий [arXiv:25",
+      "absence_retried": false,
+      "context_docs": 8,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "M04",
+      "category": "risk",
+      "expect_refusal": false,
+      "query": "blast radius false repair regression rate cost of agent error",
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "first_rank": null,
+      "top_doc": "2603.29399",
+      "queries": [
+        "blast radius false repair agent error cost LLM agent data pipeline analysis",
+        "blast radius false repair agent error cost discussion",
+        "agent autonomy repair risk impact analysis forums"
+      ],
+      "plan_source": "cache",
+      "expected_clusters": [
+        "autonomy",
+        "verification",
+        "economics"
+      ],
+      "cluster_coverage@5": 0.6667,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.7,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2608.01955 p.9",
+        "arXiv:2610.06971 p.37",
+        "arXiv:2607.16161 p.5",
+        "arXiv:2608.01955 p.8",
+        "arXiv:2607.02882 p.10",
+        "arXiv:2512.23737 p.4"
+      ],
+      "answer": "Все три понятия обсуждаются в следующих фрагментах:\n\n* **Blast radius** (радиус поражения) обсуждается в контексте оценки влияния инцидента на последующие компоненты и потребителей. Треаж-агент оценивает его по данным о происхождении данных (lineage) [arXiv:2608.01955 p.9]. Этот же термин используется при выборе пилотных конвейеров, чтобы избежать рисков для критически важных систем [arXiv:2610.06",
+      "absence_retried": false,
+      "context_docs": 8,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "M05",
+      "category": "autonomy",
+      "expect_refusal": false,
+      "query": "autonomy policy human approval risk tier escalation remediation agents",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2608.01955",
+      "queries": [
+        "autonomy policies human-in-the-loop LLM agent recovery strategies design",
+        "autonomy policies human participation repair agents",
+        "human in the loop repair agent frameworks"
+      ],
+      "plan_source": "cache",
+      "expected_clusters": [
+        "autonomy"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2608.01955 p.14",
+        "arXiv:2602.04261 p.4",
+        "arXiv:2602.04261 p.5",
+        "arXiv:2510.09721 p.9"
+      ],
+      "answer": "Предлагаются следующие политики автономности и участия человека:\n\n- Контролируемая автономность: агенты сжимают расследование и механику исполнения, но необратимые, высокорисковые или бизнес-чувствительные решения остаются под контролем человека. Например, инженер одобряет ретренинг в стейджинг, а финальное продвижение решает человек после сравнения метрик [arXiv:2608.01955 p.14].\n- Уровни автоном",
+      "absence_retried": false,
+      "context_docs": 9,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "M06",
+      "category": "metrics",
+      "expect_refusal": false,
+      "query": "MTTR recovery metrics success rate regression rate engineer time savings",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2610.06971",
+      "queries": [
+        "measuring MTTR recovery metrics data pipeline ETL rollback failure",
+        "measuring MTTR for data pipeline repair incidents",
+        "data pipeline repair success rate metrics"
+      ],
+      "plan_source": "cache",
+      "expected_clusters": [
+        "metrics",
+        "verification"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2512.23737 p.4",
+        "arXiv:2610.06971 p.7",
+        "arXiv:2610.06971 p.8",
+        "arXiv:2604.27096 p.16",
+        "arXiv:2610.06971 p.21"
+      ],
+      "answer": "MTTR измеряют как время между обнаружением сбоя и успешным возобновлением работы конвейера [arXiv:2512.23737 p.4], либо как разницу между временем обнаружения и временем развёртывания исправления в production: MTTR = tau_fix − tau_detect [arXiv:2610.06971 p.7]. В одном из исследований ручной MTTR в среднем составил 170 минут [arXiv:2610.06971 p.8].\n\nДругие метрики восстановления включают:\n- Recove",
+      "absence_retried": false,
+      "context_docs": 9,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    }
+  ]
+}

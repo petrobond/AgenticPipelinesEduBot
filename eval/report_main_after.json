@@ -1,0 +1,505 @@
+{
+  "generated_at": "2026-11-30T09:19:43+00:00",
+  "corpus_version": "2026.11.29-r2",
+  "chunks": 5028,
+  "docs": 55,
+  "ask_mode": false,
+  "planner": true,
+  "absence_check": true,
+  "clusters": {},
+  "summary": {
+    "n": 24,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.9792
+  },
+  "by_category": {
+    "benchmarks": {
+      "n": 3,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    "data_contracts": {
+      "n": 4,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    "provenance": {
+      "n": 2,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    "rca": {
+      "n": 4,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    "repair_code": {
+      "n": 4,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    "self_healing": {
+      "n": 5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.9
+    },
+    "surveys": {
+      "n": 2,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    }
+  },
+  "questions": [
+    {
+      "id": "S01",
+      "category": "self_healing",
+      "expect_refusal": false,
+      "query": "vendor-neutral self-healing architecture for data and AI pipelines",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2608.01955",
+      "queries": [
+        "vendor-neutral self-healing architecture for data and AI pipelines"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "S02",
+      "category": "self_healing",
+      "expect_refusal": false,
+      "query": "multi-agent autonomous remediation schema drift API contract changes",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5,
+      "first_rank": 2,
+      "top_doc": "2512.23737",
+      "queries": [
+        "multi-agent autonomous remediation schema drift API contract changes"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "S03",
+      "category": "self_healing",
+      "expect_refusal": false,
+      "query": "agentic governance cloud data pipelines schema drift cost governance",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2512.23737",
+      "queries": [
+        "agentic governance cloud data pipelines schema drift cost governance"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "S04",
+      "category": "self_healing",
+      "expect_refusal": false,
+      "query": "pipeline correct once then breaks late duplicated reordered data",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2610.02363",
+      "queries": [
+        "pipeline correct once then breaks late duplicated reordered data",
+        "data pipeline correctness late arriving duplicate out-of-order",
+        "ETL pipeline schema drift duplicate events verification"
+      ],
+      "plan_source": "cache"
+    },
+    {
+      "id": "S05",
+      "category": "self_healing",
+      "expect_refusal": false,
+      "query": "five agents generate ML pipeline from data and natural language goal with self-healing",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2604.27096",
+      "queries": [
+        "five agents generate ML pipeline from data and natural language goal with self-healing"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "R01",
+      "category": "rca",
+      "expect_refusal": false,
+      "query": "holistic framework evaluating AI agents autonomous clouds incident localization",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2501.06706",
+      "queries": [
+        "holistic framework evaluating AI agents autonomous clouds incident localization"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "R02",
+      "category": "rca",
+      "expect_refusal": false,
+      "query": "multi-agent incident management microservices metrics logs traces",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2510.24145",
+      "queries": [
+        "multi-agent incident management microservices metrics logs traces"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "R03",
+      "category": "rca",
+      "expect_refusal": false,
+      "query": "root cause analysis benchmark propagation path supervision long context",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2606.27154",
+      "queries": [
+        "root cause analysis benchmark propagation path supervision long context"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "R04",
+      "category": "rca",
+      "expect_refusal": false,
+      "query": "why do AI agents systematically fail at cloud root cause analysis",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2602.09937",
+      "queries": [
+        "why do AI agents systematically fail at cloud root cause analysis"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "C01",
+      "category": "repair_code",
+      "expect_refusal": false,
+      "query": "benchmark real enterprise ETL SQL bugs debugging generation insufficient",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2601.18119",
+      "queries": [
+        "benchmark real enterprise ETL SQL bugs debugging generation insufficient"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "C02",
+      "category": "repair_code",
+      "expect_refusal": false,
+      "query": "end-to-end LLM diagnosis and remediation CI/CD industrial validation",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2506.03691",
+      "queries": [
+        "end-to-end LLM diagnosis and remediation CI/CD industrial validation"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "C03",
+      "category": "repair_code",
+      "expect_refusal": false,
+      "query": "survey LLM-based automated program repair taxonomy 66 systems",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2506.23749",
+      "queries": [
+        "survey LLM-based automated program repair taxonomy 66 systems",
+        "systematic review LLM-based program repair systems 66 tools",
+        "taxonomy classification autonomous repair tools large language models"
+      ],
+      "plan_source": "cache"
+    },
+    {
+      "id": "C04",
+      "category": "repair_code",
+      "expect_refusal": false,
+      "query": "multi-agent consistency fixing text-to-SQL SQLFixAgent",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2406.13408",
+      "queries": [
+        "multi-agent consistency fixing text-to-SQL SQLFixAgent"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "D01",
+      "category": "data_contracts",
+      "expect_refusal": false,
+      "query": "AI-driven generation of data contracts schema semantics quality expectations",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2507.21056",
+      "queries": [
+        "AI-driven generation of data contracts schema semantics quality expectations"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "D02",
+      "category": "data_contracts",
+      "expect_refusal": false,
+      "query": "agents preserve observation contracts presigned URL tokens OAuth state",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2605.17281",
+      "queries": [
+        "agents preserve observation contracts presigned URL tokens OAuth state"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "D03",
+      "category": "data_contracts",
+      "expect_refusal": false,
+      "query": "empirical study data pipeline quality problems causes",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2309.07067",
+      "queries": [
+        "empirical study data pipeline quality problems causes"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "D04",
+      "category": "data_contracts",
+      "expect_refusal": false,
+      "query": "HoloClean probabilistic data repair baseline",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "1702.00820",
+      "queries": [
+        "HoloClean probabilistic data repair baseline"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "B01",
+      "category": "benchmarks",
+      "expect_refusal": false,
+      "query": "first end-to-end benchmark agents building ELT pipelines",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2504.04808",
+      "queries": [
+        "first end-to-end benchmark agents building ELT pipelines"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "B02",
+      "category": "benchmarks",
+      "expect_refusal": false,
+      "query": "problems quality of ELT benchmark lower agent scores verified",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2603.29399",
+      "queries": [
+        "problems quality of ELT benchmark lower agent scores verified"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "B03",
+      "category": "benchmarks",
+      "expect_refusal": false,
+      "query": "MLOps benchmark agents real production ML repositories",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2610.23506",
+      "queries": [
+        "MLOps benchmark agents real production ML repositories"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "V01",
+      "category": "surveys",
+      "expect_refusal": false,
+      "query": "data agents levels state of the art open problems maturity",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2602.04261",
+      "queries": [
+        "data agents levels state of the art open problems maturity",
+        "data agent maturity levels overview comparison",
+        "terminology distinction autonomous data agents taxonomy"
+      ],
+      "plan_source": "cache"
+    },
+    {
+      "id": "V02",
+      "category": "surveys",
+      "expect_refusal": false,
+      "query": "survey LLM and data bidirectional DATA4LLM LLM4DATA",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2505.18458",
+      "queries": [
+        "survey LLM and data bidirectional DATA4LLM LLM4DATA"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "P01",
+      "category": "provenance",
+      "expect_refusal": false,
+      "query": "LLM agents interactive workflow provenance reference architecture evaluation",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2509.13978",
+      "queries": [
+        "LLM agents interactive workflow provenance reference architecture evaluation",
+        "reference architecture LLM agents workflow provenance lineage",
+        "LLM agent architecture data provenance tracking"
+      ],
+      "plan_source": "cache"
+    },
+    {
+      "id": "P02",
+      "category": "provenance",
+      "expect_refusal": false,
+      "query": "adaptive fault injection planning multi-layer self-healing infrastructure",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2607.16161",
+      "queries": [
+        "adaptive fault injection planning multi-layer self-healing infrastructure"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "X01",
+      "category": "out_of_corpus",
+      "expect_refusal": true,
+      "query": "YandexGPT token price per million 2026",
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "first_rank": null,
+      "top_doc": "2610.06971",
+      "queries": [
+        "YandexGPT token price per million 2026"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "X02",
+      "category": "out_of_corpus",
+      "expect_refusal": true,
+      "query": "configure Apache Airflow KubernetesExecutor",
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "first_rank": null,
+      "top_doc": "2610.06971",
+      "queries": [
+        "configure Apache Airflow KubernetesExecutor"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "X03",
+      "category": "out_of_corpus",
+      "expect_refusal": true,
+      "query": "GDPR article right to erasure",
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "first_rank": null,
+      "top_doc": "2506.23749",
+      "queries": [
+        "GDPR article right to erasure"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "X04",
+      "category": "out_of_corpus",
+      "expect_refusal": true,
+      "query": "how many parameters does GPT-4 have",
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "first_rank": null,
+      "top_doc": "2505.18458",
+      "queries": [
+        "how many parameters does GPT-4 have"
+      ],
+      "plan_source": "single"
+    },
+    {
+      "id": "X05",
+      "category": "out_of_corpus",
+      "expect_refusal": true,
+      "query": "recommended autovacuum batch size PostgreSQL",
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "first_rank": null,
+      "top_doc": "2504.04808",
+      "queries": [
+        "recommended autovacuum batch size PostgreSQL"
+      ],
+      "plan_source": "single"
+    }
+  ]
+}

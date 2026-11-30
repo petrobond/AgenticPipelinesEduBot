@@ -1,0 +1,253 @@
+{
+  "generated_at": "2026-11-30T09:15:47+00:00",
+  "corpus_version": "2026.11.29-r2",
+  "chunks": 5028,
+  "docs": 55,
+  "ask_mode": false,
+  "planner": false,
+  "absence_check": true,
+  "clusters": {
+    "verification": [
+      "2607.02882",
+      "2610.06971",
+      "2610.02363",
+      "2607.16161",
+      "2501.06706",
+      "2605.17281",
+      "2504.20093",
+      "2506.03691"
+    ],
+    "autonomy": [
+      "2608.01955",
+      "2512.23737",
+      "2605.17281",
+      "2501.06706"
+    ],
+    "economics": [
+      "2511.08042",
+      "2512.23737",
+      "2608.01955",
+      "2610.06971"
+    ],
+    "contracts": [
+      "2507.21056",
+      "2608.01955",
+      "2512.23737",
+      "2610.06971",
+      "2605.17281"
+    ],
+    "lineage": [
+      "2509.13978",
+      "2506.10770",
+      "2606.27154",
+      "2501.06706"
+    ],
+    "benchmarks": [
+      "2504.04808",
+      "2603.29399",
+      "2610.23506",
+      "2607.01647",
+      "2502.13897",
+      "2501.06706",
+      "2605.07161",
+      "2609.33023",
+      "2610.00648"
+    ],
+    "metrics": [
+      "2610.06971",
+      "2512.23737",
+      "2604.27096",
+      "2607.02882",
+      "2504.20093",
+      "2501.06706"
+    ]
+  },
+  "summary": {
+    "n": 6,
+    "recall@5": 0.8333,
+    "recall@10": 0.8333,
+    "mrr": 0.75,
+    "cluster_coverage@5": 0.8611,
+    "cluster_coverage@10": 0.9167,
+    "diversity@10": 0.55
+  },
+  "by_category": {
+    "autonomy": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.7
+    },
+    "contracts": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.5
+    },
+    "metrics": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6
+    },
+    "risk": {
+      "n": 1,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "cluster_coverage@5": 0.6667,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6
+    },
+    "verification": {
+      "n": 2,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.75,
+      "cluster_coverage@5": 0.75,
+      "cluster_coverage@10": 0.75,
+      "diversity@10": 0.45
+    }
+  },
+  "questions": [
+    {
+      "id": "M01",
+      "category": "verification",
+      "expect_refusal": false,
+      "query": "verification of automated pipeline repair dynamic verification repair success rate",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5,
+      "first_rank": 2,
+      "top_doc": "2607.02882",
+      "queries": [
+        "verification of automated pipeline repair dynamic verification repair success rate"
+      ],
+      "plan_source": "single",
+      "expected_clusters": [
+        "verification"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6
+    },
+    {
+      "id": "M02",
+      "category": "verification",
+      "expect_refusal": false,
+      "query": "sandbox fault injection self-healing Shadow Sandbox Shadow Stream",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2610.06971",
+      "queries": [
+        "sandbox fault injection self-healing Shadow Sandbox Shadow Stream"
+      ],
+      "plan_source": "single",
+      "expected_clusters": [
+        "verification",
+        "benchmarks"
+      ],
+      "cluster_coverage@5": 0.5,
+      "cluster_coverage@10": 0.5,
+      "diversity@10": 0.3
+    },
+    {
+      "id": "M03",
+      "category": "contracts",
+      "expect_refusal": false,
+      "query": "data contracts schema drift automatic repair playbook",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2610.06971",
+      "queries": [
+        "data contracts schema drift automatic repair playbook"
+      ],
+      "plan_source": "single",
+      "expected_clusters": [
+        "contracts"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.5
+    },
+    {
+      "id": "M04",
+      "category": "risk",
+      "expect_refusal": false,
+      "query": "blast radius false repair regression rate cost of agent error",
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "first_rank": null,
+      "top_doc": "2603.29399",
+      "queries": [
+        "blast radius false repair regression rate cost of agent error"
+      ],
+      "plan_source": "single",
+      "expected_clusters": [
+        "autonomy",
+        "verification",
+        "economics"
+      ],
+      "cluster_coverage@5": 0.6667,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6
+    },
+    {
+      "id": "M05",
+      "category": "autonomy",
+      "expect_refusal": false,
+      "query": "autonomy policy human approval risk tier escalation remediation agents",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2608.01955",
+      "queries": [
+        "autonomy policy human approval risk tier escalation remediation agents"
+      ],
+      "plan_source": "single",
+      "expected_clusters": [
+        "autonomy"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.7
+    },
+    {
+      "id": "M06",
+      "category": "metrics",
+      "expect_refusal": false,
+      "query": "MTTR recovery metrics success rate regression rate engineer time savings",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2610.06971",
+      "queries": [
+        "MTTR recovery metrics success rate regression rate engineer time savings"
+      ],
+      "plan_source": "single",
+      "expected_clusters": [
+        "metrics",
+        "verification"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6
+    }
+  ]
+}

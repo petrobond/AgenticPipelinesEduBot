@@ -1,0 +1,266 @@
+{
+  "generated_at": "2026-11-30T09:15:45+00:00",
+  "corpus_version": "2026.11.29-r2",
+  "chunks": 5028,
+  "docs": 55,
+  "ask_mode": false,
+  "planner": false,
+  "absence_check": true,
+  "clusters": {
+    "verification": [
+      "2607.02882",
+      "2610.06971",
+      "2610.02363",
+      "2607.16161",
+      "2501.06706",
+      "2605.17281",
+      "2504.20093",
+      "2506.03691"
+    ],
+    "autonomy": [
+      "2608.01955",
+      "2512.23737",
+      "2605.17281",
+      "2501.06706"
+    ],
+    "economics": [
+      "2511.08042",
+      "2512.23737",
+      "2608.01955",
+      "2610.06971"
+    ],
+    "contracts": [
+      "2507.21056",
+      "2608.01955",
+      "2512.23737",
+      "2610.06971",
+      "2605.17281"
+    ],
+    "lineage": [
+      "2509.13978",
+      "2506.10770",
+      "2606.27154",
+      "2501.06706"
+    ],
+    "benchmarks": [
+      "2504.04808",
+      "2603.29399",
+      "2610.23506",
+      "2607.01647",
+      "2502.13897",
+      "2501.06706",
+      "2605.07161",
+      "2609.33023",
+      "2610.00648"
+    ],
+    "metrics": [
+      "2610.06971",
+      "2512.23737",
+      "2604.27096",
+      "2607.02882",
+      "2504.20093",
+      "2501.06706"
+    ],
+    "reliability": [
+      "2503.13657",
+      "2601.22208",
+      "2602.09937",
+      "2504.20093",
+      "2610.02363"
+    ]
+  },
+  "summary": {
+    "n": 6,
+    "recall@5": 0.8333,
+    "recall@10": 0.8333,
+    "mrr": 0.8333,
+    "cluster_coverage@5": 1.0,
+    "cluster_coverage@10": 1.0,
+    "diversity@10": 0.55
+  },
+  "by_category": {
+    "broad_autonomy": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6
+    },
+    "broad_benchmarks": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.4
+    },
+    "broad_economics": {
+      "n": 1,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.9
+    },
+    "broad_lineage": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.3
+    },
+    "broad_reliability": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6
+    },
+    "broad_verification": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.5
+    }
+  },
+  "questions": [
+    {
+      "id": "B01",
+      "category": "broad_verification",
+      "expect_refusal": false,
+      "query": "verification approaches for data pipeline repair sandbox oracle tests",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2610.06971",
+      "queries": [
+        "verification approaches for data pipeline repair sandbox oracle tests"
+      ],
+      "plan_source": "single",
+      "expected_clusters": [
+        "verification",
+        "benchmarks"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.5
+    },
+    {
+      "id": "B02",
+      "category": "broad_autonomy",
+      "expect_refusal": false,
+      "query": "autonomy policy human approval risk tiers escalation remediation agents",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2608.01955",
+      "queries": [
+        "autonomy policy human approval risk tiers escalation remediation agents"
+      ],
+      "plan_source": "single",
+      "expected_clusters": [
+        "autonomy"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6
+    },
+    {
+      "id": "B03",
+      "category": "broad_economics",
+      "expect_refusal": false,
+      "query": "agent economics cost per incident token cost evaluation budget",
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "first_rank": null,
+      "top_doc": "2506.23749",
+      "queries": [
+        "agent economics cost per incident token cost evaluation budget"
+      ],
+      "plan_source": "single",
+      "expected_clusters": [
+        "economics"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.9
+    },
+    {
+      "id": "B04",
+      "category": "broad_lineage",
+      "expect_refusal": false,
+      "query": "lineage provenance diagnosis workflow agents reference architecture",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2509.13978",
+      "queries": [
+        "lineage provenance diagnosis workflow agents reference architecture"
+      ],
+      "plan_source": "single",
+      "expected_clusters": [
+        "lineage"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.3
+    },
+    {
+      "id": "B05",
+      "category": "broad_benchmarks",
+      "expect_refusal": false,
+      "query": "benchmarks agents ELT MLOps data engineering evaluation",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2504.04808",
+      "queries": [
+        "benchmarks agents ELT MLOps data engineering evaluation"
+      ],
+      "plan_source": "single",
+      "expected_clusters": [
+        "benchmarks"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.4
+    },
+    {
+      "id": "B06",
+      "category": "broad_reliability",
+      "expect_refusal": false,
+      "query": "why multi-agent LLM systems fail failure modes reliability",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2503.13657",
+      "queries": [
+        "why multi-agent LLM systems fail failure modes reliability"
+      ],
+      "plan_source": "single",
+      "expected_clusters": [
+        "reliability"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6
+    }
+  ]
+}
