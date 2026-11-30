@@ -38,7 +38,7 @@ def test_retrieval_defaults_for_multi_query_and_absence() -> None:
     assert settings.context_max_chunks == 14
     assert settings.max_chunks_per_doc == 3
     assert settings.multi_query_enabled is True
-    assert settings.multi_query_weights_list == [1.0, 0.8, 0.8]
+    assert settings.multi_query_weights_list == [1.0, 0.3, 0.3]
     assert settings.multi_query_cache_file.name == "query_plan_cache.json"
     assert settings.absence_check_enabled is True
     assert 0.0 < settings.absence_probe_min_dense_score <= 1.0

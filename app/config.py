@@ -56,7 +56,7 @@ class Settings(BaseSettings):
     multi_query_enabled: bool = Field(default=True, alias="MULTI_QUERY_ENABLED")
     multi_query_max: int = Field(default=3, ge=2, le=4, alias="MULTI_QUERY_MAX")
     multi_query_min_chars: int = Field(default=120, ge=0, alias="MULTI_QUERY_MIN_CHARS")
-    multi_query_weights: str = Field(default="1.0,0.8,0.8", alias="MULTI_QUERY_WEIGHTS")
+    multi_query_weights: str = Field(default="1.0,0.3,0.3", alias="MULTI_QUERY_WEIGHTS")
     multi_query_cache_path: str = Field(default="", alias="MULTI_QUERY_CACHE_PATH")
 
     # Absence claims must be verified by a targeted probe before being trusted
