@@ -27,6 +27,11 @@
 Основной gold (24 вопроса): recall@5 = 1.0, MRR = 0.979, refusal_accuracy = 1.0,
 citation_validity = 0.972 (две статьи из трёх цитат — страница вне контекста удалена).
 
+Регресс v0.3.0: meetings answer_cluster_coverage = 1.0, citation_validity = 0.9677
+(M02/M03 — по одной удалённой странице), main gold citation_validity = 1.0,
+refusal_accuracy = 1.0; отчёты `eval/report_meetings_ask_v030.json` и
+`eval/report_main_ask_v030.json`.
+
 ## По вопросам (after)
 
 | ID | answer coverage | Ключевые цитаты |

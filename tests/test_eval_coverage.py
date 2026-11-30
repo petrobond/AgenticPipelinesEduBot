@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from app.models import Citation
+from app.models import Citation, Hit
 from eval.run_eval import (
     _aggregate,
     answer_cluster_coverage,
@@ -10,6 +10,7 @@ from eval.run_eval import (
     claims_absence_for_eval,
     cluster_coverage,
     diversity_at_k,
+    serialize_context,
 )
 
 
@@ -64,3 +65,24 @@ def test_aggregate_handles_missing_coverage_keys() -> None:
     assert payload["cluster_coverage@5"] == 0.5
     assert payload["diversity@10"] == 0.4
     assert payload["recall@5"] == 0.5
+
+
+def test_serialize_context_truncates_and_limits() -> None:
+    hits = [
+        Hit(
+            chunk_id=f"2401.{index:05d}#p1#c0",
+            doc_id=f"2401.{index:05d}",
+            title="Title",
+            page=index,
+            section="Section",
+            text="x" * 900,
+            score=1.0,
+        )
+        for index in range(16)
+    ]
+    context = serialize_context(hits)
+    assert len(context) == 14
+    assert context[0]["doc_id"] == "2401.00000"
+    assert context[0]["page"] == 0
+    assert len(context[0]["text"]) == 700
+    assert serialize_context([]) == []

@@ -14,6 +14,8 @@ diagnosis and recovery of data pipelines). Публикуется только �
 - multi-query для широких вопросов: 2–3 подзапроса, взвешенный RRF, кэш планов;
 - диверсификация выдачи: не более 3 чанков с одной статьи, контекст 14 чанков;
 - проверка утверждений об отсутствии целевым probe-поиском (порог dense-cosine 0.52);
+- курируемый каталог терминов (`corpus/terms.yaml`) для многозначных терминов: профиль `oracle`, 3 запроса, `plan_source="profile"`;
+- DeepSeek-судья широких ответов (`eval/judge.py`) с проверкой coverage/completeness/faithfulness;
 - перевод запроса RU→EN с кэшем (GigaChat), ответ по-русски по англоязычным статьям;
 - строгая проверка цитат: несуществующие пары `(ID, страница)` вырезаются из ответа;
 - отказ, если в корпусе нет ответа (порог RRF и пустая выдача);
@@ -32,7 +34,8 @@ diagnosis and recovery of data pipelines). Публикуется только �
 ```
 Telegram (whitelist) ── bot (aiogram 3) ──HTTP── app (FastAPI, 127.0.0.1:8001)
                                                 │
-        вопрос ── перевод RU→EN (GigaChat, кэш) ─┤
+        вопрос ── term catalog/profile (oracle) ─┤
+                 перевод RU→EN (GigaChat, кэш) ─┤
                                                 ├─ BM25 top-40 ─┐
                                                 ├─ dense top-40 ─┴─ RRF(k=60) → top-8
                                                 ├─ GigaChat Ultra→Pro→Lite
@@ -66,7 +69,8 @@ cp deploy/.env.example deploy/.env && chmod 600 deploy/.env   # вписать �
 | `ask "вопрос" [--json]` | полный ответ с цитатами |
 | `paper ID [--page N]` | presigned ссылка на PDF |
 | `stats` | размер индекса и статистика запросов |
-| `eval [--ask]` | gold set: recall@5/10, MRR, citation validity |
+| `eval [--ask] [--planner] [--report PATH]` | gold set: recall@5/10, MRR, citation validity, coverage |
+| `python -m eval.judge --report ...` | DeepSeek-судья широких ответов (coverage/completeness/faithfulness) |
 | `check-citations FILE` | проверить все цитаты в markdown по индексу |
 
 ## API
@@ -93,15 +97,27 @@ Gold set: 24 вопроса по 7 категориям + 5 вопросов в�
 
 Ответы (`litrag_cli.py eval --ask`, 24 вопроса): **citation_validity = 0.97**,
 **refusal_accuracy = 1.00** (5/5 вопросов вне корпуса), answered = 24/24.
-Отчёты: `eval/report.json`, `eval/report_translate.json`.
+Отчёты: `eval/report.json`, `eval/report_translate.json`,
+`eval/report_broad_ask.json`, `eval/report_broad_judged.json`
+(B07/B08 — `eval/report_broad_judged_oracle.json`).
 
-Широкие вопросы: `eval/gold_set_broad.yaml` (6), вопросы встречи с руководителем: `eval/gold_set_meetings.yaml` (6). Метрики: `cluster_coverage@5/10`, `diversity@10`, `answer_cluster_coverage`, `absence_false_positive`.
+Широкие вопросы: `eval/gold_set_broad.yaml` (8, включая B07/B08 про оракул), вопросы встречи с руководителем: `eval/gold_set_meetings.yaml` (6). Метрики: `cluster_coverage@5/10`, `diversity@10`, `answer_cluster_coverage`, `absence_false_positive`. Ответы широкого набора проверяются судьёй DeepSeek (`eval/judge.py`).
 
 <!-- BROAD:START -->
 | Набор | cluster_coverage@5 | cluster_coverage@10 | diversity@10 |
 |---|---|---|---|
-| `gold_set_broad.yaml` (6) | 1.00 | 1.00 | 0.53 |
+| `gold_set_broad.yaml` (8) | 0.90 | 1.00 | 0.56 |
 | `gold_set_meetings.yaml` (6) | 0.86 | 0.92 | 0.55 |
+
+Ответы на широком наборе (8): `answer_cluster_coverage` = **1.00**,
+`citation_validity` = 0.975, `absence_false_positive` = 0.00.
+B07/B08 («Что за метод оракула?», «В каком смысле используется термин оракул?»)
+идут через `plan_source="profile"` и покрывают expected solution, diagnosis/mitigation
+oracle, test oracle/oracle strength, oracle как grader и Oracle (СУБД) как омоним.
+DeepSeek judge: **pass_rate 0.50 (4/8)**; B05–B08 pass, B01–B04 partial/fail
+(не хватает dynamic verification/sandbox replay, risk tiers/escalation, provenance graph;
+часть цитат не подтверждена). Полные оценки — `eval/report_broad_judged.json`,
+B07/B08 — `eval/report_broad_judged_oracle.json` (обе pass).
 
 Ответы на вопросах встречи (6): `answer_cluster_coverage` = **1.00** (baseline 0.92),
 `citation_validity` = 1.00, `absence_false_positive` = 0.00.

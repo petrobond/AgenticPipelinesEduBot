@@ -1,0 +1,386 @@
+{
+  "generated_at": "2026-11-30T17:36:58+00:00",
+  "judge_model": "deepseek-flash",
+  "source_report": "eval/report_broad_ask.json",
+  "gold": "eval/gold_set_broad.yaml",
+  "source_summary": {
+    "n": 8,
+    "recall@5": 0.875,
+    "recall@10": 0.875,
+    "mrr": 0.8125,
+    "cluster_coverage@5": 0.8958,
+    "cluster_coverage@10": 1.0,
+    "diversity@10": 0.5625,
+    "answer_cluster_coverage": 1.0,
+    "absence_false_positive": 0.0,
+    "citation_validity": 0.975,
+    "refusal_accuracy": 0.0,
+    "answered": 8,
+    "out_of_corpus": 0
+  },
+  "questions_total": 8,
+  "questions_scored": 8,
+  "pass_rate": 0.5,
+  "metrics": {
+    "coverage": 0.7256,
+    "completeness": 0.7625,
+    "faithfulness": 0.725,
+    "citation": 0.6562,
+    "relevance": 0.9313,
+    "absence": 1.0
+  },
+  "metric_counts": {
+    "coverage": 8,
+    "completeness": 8,
+    "faithfulness": 8,
+    "citation": 8,
+    "relevance": 8,
+    "absence": 8
+  },
+  "by_category": {
+    "broad_verification": {
+      "total": 1,
+      "pass": 0,
+      "pass_rate": 0.0
+    },
+    "broad_autonomy": {
+      "total": 1,
+      "pass": 0,
+      "pass_rate": 0.0
+    },
+    "broad_economics": {
+      "total": 1,
+      "pass": 0,
+      "pass_rate": 0.0
+    },
+    "broad_lineage": {
+      "total": 1,
+      "pass": 0,
+      "pass_rate": 0.0
+    },
+    "broad_benchmarks": {
+      "total": 1,
+      "pass": 1,
+      "pass_rate": 1.0
+    },
+    "broad_reliability": {
+      "total": 1,
+      "pass": 1,
+      "pass_rate": 1.0
+    },
+    "broad_oracle": {
+      "total": 2,
+      "pass": 2,
+      "pass_rate": 1.0
+    }
+  },
+  "errors": [],
+  "results": [
+    {
+      "id": "B01",
+      "category": "broad_verification",
+      "question": "Какие подходы к верификации восстановления пайплайнов описаны в литературе?",
+      "answer": "В литературе описаны следующие подходы к верификации восстановления пайплайнов:\n\n- Верификация через многоуровневое тестирование в изолированной среде: исправления оцениваются с помощью модульных, интеграционных и сквозных тестов, мутационного тестирования, канареечных развертываний в препроде с откатом при аномалиях; при низкой уверенности — флаг для ревью человека [arXiv:2504.20093 p.6].\n- Пост-",
+      "refused": false,
+      "citations": [
+        "arXiv:2504.20093 p.6",
+        "arXiv:2608.01955 p.10",
+        "arXiv:2604.27096 p.4",
+        "arXiv:2604.27096 p.16",
+        "arXiv:2603.29399 p.2"
+      ],
+      "queries": [
+        "literature review data pipeline recovery verification approaches ETL rollback",
+        "pipeline repair verification methods literature review",
+        "data pipeline recovery verification case studies"
+      ],
+      "plan_source": "cache",
+      "judge": {
+        "coverage": 0.6,
+        "completeness": 0.5,
+        "faithfulness": 0.7,
+        "citation": 0.6,
+        "relevance": 0.9,
+        "absence": 1.0,
+        "verdict": "partial",
+        "missing_aspects": [
+          "dynamic verification",
+          "sandbox replay",
+          "oracle"
+        ],
+        "comment": "Покрыты tests, fault injection и пост-действенная верификация, но не раскрыты dynamic verification, sandbox replay и oracle; есть неподтверждённые детали (микросервис, canary)."
+      },
+      "raw_judge": "{\"coverage\":0.6,\"completeness\":0.5,\"faithfulness\":0.7,\"citation\":0.6,\"relevance\":0.9,\"absence\":1,\"verdict\":\"partial\",\"missing_aspects\":[\"dynamic verification\",\"sandbox replay\",\"oracle\"],\"comment\":\"Покрыты tests, fault injection и пост-действенная верификация, но не раскрыты dynamic verification, sandbox replay и oracle; есть неподтверждённые детали (микросервис, canary).\"}",
+      "judge_model": "deepseek-flash",
+      "judge_tokens": 6341
+    },
+    {
+      "id": "B02",
+      "category": "broad_autonomy",
+      "question": "Какие политики автономности и участия человека предлагаются для агентов восстановления?",
+      "answer": "Предлагаются следующие политики автономности и участия человека для агентов восстановления:\n\n- Контролируемая автономность: агенты сжимают расследование и механику выполнения, но необратимые, высокорисковые или бизнес-чувствительные решения остаются под контролем человека; инженер получает завершённое расследование и «одноразовое» решение вместо голого алерта [arXiv:2608.01955 p.14].\n- Обязательно",
+      "refused": false,
+      "citations": [
+        "arXiv:2608.01955 p.14",
+        "arXiv:2602.04261 p.1",
+        "arXiv:2602.04261 p.2",
+        "arXiv:2602.04261 p.5",
+        "arXiv:2512.23737 p.2",
+        "arXiv:2506.23749 p.28",
+        "arXiv:2506.23749 p.35",
+        "arXiv:2508.02744 p.2",
+        "arXiv:2510.09721 p.9"
+      ],
+      "queries": [
+        "autonomy policies human-in-the-loop LLM agent recovery strategies design",
+        "agent repair autonomy policies human intervention thresholds",
+        "human in the loop agent repair approval workflow"
+      ],
+      "plan_source": "cache",
+      "judge": {
+        "coverage": 0.5,
+        "completeness": 0.65,
+        "faithfulness": 0.65,
+        "citation": 0.55,
+        "relevance": 0.8,
+        "absence": 1.0,
+        "verdict": "partial",
+        "missing_aspects": [
+          "risk tiers",
+          "escalation",
+          "action budgets"
+        ],
+        "comment": "Одобрение и аудит раскрыты, но нет явных risk tiers, эскалации и лимитов действий; бюджеты сведены к cost budgets. Часть цитат не подтверждает утверждения (L3 audit/rollback, 2508.02744 p.2), есть неточный перевод one-click."
+      },
+      "raw_judge": "{\"coverage\":0.5,\"completeness\":0.65,\"faithfulness\":0.65,\"citation\":0.55,\"relevance\":0.8,\"absence\":1,\"verdict\":\"partial\",\"missing_aspects\":[\"risk tiers\",\"escalation\",\"action budgets\"],\"comment\":\"Одобрение и аудит раскрыты, но нет явных risk tiers, эскалации и лимитов действий; бюджеты сведены к cost budgets. Часть цитат не подтверждает утверждения (L3 audit/rollback, 2508.02744 p.2), есть неточный перевод one-click.\"}",
+      "judge_model": "deepseek-flash",
+      "judge_tokens": 6530
+    },
+    {
+      "id": "B03",
+      "category": "broad_economics",
+      "question": "Что известно про экономику применения агентов и стоимость инцидентов?",
+      "answer": "Экономика применения агентов и стоимость инцидентов характеризуются следующими данными из литературы:\n\n- Agentic-платформы снижают операционные затраты примерно на 25% за счёт динамического перераспределения ресурсов и сокращения MTTR на ~45% [arXiv:2512.23737 p.4]. Стоимость масштабируется с инцидентами, а не с размером инфраструктуры [arXiv:2608.01955 p.11].\n- Внедрение AegisFlow сократило инцид",
+      "refused": false,
+      "citations": [
+        "arXiv:2512.23737 p.4",
+        "arXiv:2608.01955 p.11",
+        "arXiv:2610.06971 p.27",
+        "arXiv:2610.06971 p.39"
+      ],
+      "queries": [
+        "economics LLM agent incident cost data pipeline ETL failure rollback",
+        "economic impact autonomous agents incident cost analysis",
+        "cost benefit agent deployment incident response"
+      ],
+      "plan_source": "cache",
+      "judge": {
+        "coverage": 0.75,
+        "completeness": 0.7,
+        "faithfulness": 0.5,
+        "citation": 0.5,
+        "relevance": 1.0,
+        "absence": 1.0,
+        "verdict": "partial",
+        "missing_aspects": [
+          "evaluation cost"
+        ],
+        "comment": "Покрыты cost constraints, бюджеты и ROI, но не раскрыта стоимость оценки. Есть неподтверждённые контекстом цифры: снижение operational cost на 25%, $850 на LLM API и экономия 60–70%."
+      },
+      "raw_judge": "{\"coverage\":0.75,\"completeness\":0.7,\"faithfulness\":0.5,\"citation\":0.5,\"relevance\":1.0,\"absence\":1,\"verdict\":\"partial\",\"missing_aspects\":[\"evaluation cost\"],\"comment\":\"Покрыты cost constraints, бюджеты и ROI, но не раскрыта стоимость оценки. Есть неподтверждённые контекстом цифры: снижение operational cost на 25%, $850 на LLM API и экономия 60–70%.\"}",
+      "judge_model": "deepseek-flash",
+      "judge_tokens": 5805
+    },
+    {
+      "id": "B04",
+      "category": "broad_lineage",
+      "question": "Как lineage и провенанс используются для диагностики и проверки восстановления?",
+      "answer": "Lineage и провенанс используются для диагностики и проверки восстановления следующим образом:\n\n- Для диагностики: агенты проводят анализ первопричин (RCA) по lineage, логам и истории инцидентов, чтобы понять, что произошло [arXiv:2608.01955 p.8]. Workflow provenance фиксирует, что было сделано, когда, где, как и кем, обеспечивая интерактивное исследование данных во время выполнения [arXiv:2509.139",
+      "refused": false,
+      "citations": [
+        "arXiv:2608.01955 p.8",
+        "arXiv:2509.13978 p.2",
+        "arXiv:2309.07067 p.7",
+        "arXiv:2608.01955 p.10",
+        "arXiv:2608.01955 p.12"
+      ],
+      "queries": [
+        "data lineage provenance diagnostics recovery verification ETL pipeline",
+        "data lineage provenance diagnosis repair verification",
+        "lineage visualization tools repair root cause"
+      ],
+      "plan_source": "cache",
+      "judge": {
+        "coverage": 0.33,
+        "completeness": 0.55,
+        "faithfulness": 0.65,
+        "citation": 0.4,
+        "relevance": 0.85,
+        "absence": 1.0,
+        "verdict": "partial",
+        "missing_aspects": [
+          "provenance graph",
+          "evaluation methodology"
+        ],
+        "comment": "Диагностика по lineage и верификация восстановления раскрыты, но нет provenance graph и методологии оценки. Есть ошибки цитирования: RCA и Verify — p.13, а указаны p.8/p.12; OpenLineage не подтверждён p.7."
+      },
+      "raw_judge": "{\"coverage\":0.33,\"completeness\":0.55,\"faithfulness\":0.65,\"citation\":0.4,\"relevance\":0.85,\"absence\":1,\"verdict\":\"partial\",\"missing_aspects\":[\"provenance graph\",\"evaluation methodology\"],\"comment\":\"Диагностика по lineage и верификация восстановления раскрыты, но нет provenance graph и методологии оценки. Есть ошибки цитирования: RCA и Verify — p.13, а указаны p.8/p.12; OpenLineage не подтверждён p.7.\"}",
+      "judge_model": "deepseek-flash",
+      "judge_tokens": 5759
+    },
+    {
+      "id": "B05",
+      "category": "broad_benchmarks",
+      "question": "Какие бенчмарки оценивают агентов в data и ML engineering?",
+      "answer": "В области data engineering:\n- ELT-Bench: оценивает агентов на end-to-end задачах ELT-пайплайнов (извлечение, загрузка, dbt-трансформации), включая настройку источников и оркестрацию загрузки [arXiv:2504.04808 p.12], [arXiv:2504.04808 p.12].\n- ELT-Bench-Verified: исправленная версия ELT-Bench с аудитом качества, снижающая артефакты оценки [arXiv:2603.29399 p.1], [arXiv:2603.29399 p.2], [arXiv:2603.",
+      "refused": false,
+      "citations": [
+        "arXiv:2504.04808 p.12",
+        "arXiv:2603.29399 p.1",
+        "arXiv:2603.29399 p.2",
+        "arXiv:2603.29399 p.9",
+        "arXiv:2610.11482 p.4",
+        "arXiv:2507.01599 p.7",
+        "arXiv:2610.23506 p.9",
+        "arXiv:2610.23506 p.2"
+      ],
+      "queries": [
+        "benchmarks data engineering ML engineering ETL data pipeline LLM agent evaluation",
+        "data engineering agent benchmarks ETL pipeline",
+        "ML engineering agent benchmarks model training deployment"
+      ],
+      "plan_source": "cache",
+      "judge": {
+        "coverage": 1.0,
+        "completeness": 1.0,
+        "faithfulness": 0.8,
+        "citation": 0.75,
+        "relevance": 1.0,
+        "absence": 1.0,
+        "verdict": "pass",
+        "missing_aspects": [],
+        "comment": "Все must_cover раскрыты: ELT-Bench, MLOps-Bench, аудит качества (ELT-Bench-Verified), реальные репозитории/среды. Есть небольшие неподтверждённые детали (CI/CD, governance; валидность артефактов) и неидеальные страницы цитат, но ответ релевантен."
+      },
+      "raw_judge": "{\"coverage\":1.0,\"completeness\":1.0,\"faithfulness\":0.8,\"citation\":0.75,\"relevance\":1.0,\"absence\":1.0,\"verdict\":\"pass\",\"missing_aspects\":[],\"comment\":\"Все must_cover раскрыты: ELT-Bench, MLOps-Bench, аудит качества (ELT-Bench-Verified), реальные репозитории/среды. Есть небольшие неподтверждённые детали (CI/CD, governance; валидность артефактов) и неидеальные страницы цитат, но ответ релевантен.\"}",
+      "judge_model": "deepseek-flash",
+      "judge_tokens": 8328
+    },
+    {
+      "id": "B06",
+      "category": "broad_reliability",
+      "question": "Почему LLM-агенты ломаются и какие режимы отказов известны?",
+      "answer": "LLM-агенты ломаются по причинам, которые выходят за рамки ограничений отдельной модели и часто коренятся в архитектуре системы, координации и взаимодействии со средой. Известные режимы отказов можно сгруппировать по нескольким уровням.\n\n# Причины отказов\n- Доминирующие режимы отказов часто происходят из-за самого фреймворка агента, а не из-за ограничений модели. Например, в задачах анализа первопр",
+      "refused": false,
+      "citations": [
+        "arXiv:2602.09937 p.1",
+        "arXiv:2503.13657 p.9",
+        "arXiv:2510.04023 p.17",
+        "arXiv:2601.18119 p.4",
+        "arXiv:2602.09937 p.3",
+        "arXiv:2603.29399 p.10",
+        "arXiv:2610.11482 p.26",
+        "arXiv:2503.13657 p.5",
+        "arXiv:2607.16161 p.4"
+      ],
+      "queries": [
+        "LLM agent failure modes breakdown causes error taxonomy fault patterns",
+        "LLM agent failure modes taxonomy and classification",
+        "LLM agent brittleness causes prompt drift and context loss"
+      ],
+      "plan_source": "cache",
+      "judge": {
+        "coverage": 0.75,
+        "completeness": 0.9,
+        "faithfulness": 0.8,
+        "citation": 0.7,
+        "relevance": 1.0,
+        "absence": 1.0,
+        "verdict": "pass",
+        "missing_aspects": [
+          "stalled agents"
+        ],
+        "comment": "Таксономия, context loss и verification раскрыты; stalled agents лишь частично (step repetition, без termination conditions). Есть несоответствия цитат для data-schema утверждения и неподтверждённые точные проценты."
+      },
+      "raw_judge": "{\"coverage\":0.75,\"completeness\":0.9,\"faithfulness\":0.8,\"citation\":0.7,\"relevance\":1.0,\"absence\":1,\"verdict\":\"pass\",\"missing_aspects\":[\"stalled agents\"],\"comment\":\"Таксономия, context loss и verification раскрыты; stalled agents лишь частично (step repetition, без termination conditions). Есть несоответствия цитат для data-schema утверждения и неподтверждённые точные проценты.\"}",
+      "judge_model": "deepseek-flash",
+      "judge_tokens": 8191
+    },
+    {
+      "id": "B07",
+      "category": "broad_oracle",
+      "question": "Что за метод оракула?",
+      "answer": "Термин «оракул» в предоставленных фрагментах используется в нескольких смыслах, включая омоним — название СУБД.\n\n1. **Оракул как эталонное решение (expected solution/oracle patch)**\nЭто каноническая, заведомо корректная реализация или патч, с которым сравниваются решения, сгенерированные LLM-агентами. Он служит для валидации и регрессионного тестирования.\n> *«MLOps-Bench генерирует oracle solution",
+      "refused": false,
+      "citations": [
+        "arXiv:2610.23506 p.5",
+        "arXiv:2605.17281 p.5",
+        "arXiv:2510.24145 p.9",
+        "arXiv:2506.23749 p.41",
+        "arXiv:2610.02363 p.2",
+        "arXiv:2610.02363 p.4",
+        "arXiv:2506.18951 p.16",
+        "arXiv:2506.18951 p.4"
+      ],
+      "queries": [
+        "oracle expected solution test oracle verification oracle database sql dialect",
+        "test oracle oracle strength program repair evaluation",
+        "diagnosis mitigation oracle AIOpsLab expected solution workflow verification"
+      ],
+      "plan_source": "profile",
+      "judge": {
+        "coverage": 1.0,
+        "completeness": 0.9,
+        "faithfulness": 0.8,
+        "citation": 0.8,
+        "relevance": 0.9,
+        "absence": 1.0,
+        "verdict": "pass",
+        "missing_aspects": [],
+        "comment": "Покрыты все must_cover и 5 смыслов, Oracle-СУБД отделена от test oracle. Есть второстепенная неподтверждённая цитата OpsAgent и частичные цитаты, но ядро ответа верно."
+      },
+      "raw_judge": "{\"coverage\":1.0,\"completeness\":0.9,\"faithfulness\":0.8,\"citation\":0.8,\"relevance\":0.9,\"absence\":1,\"verdict\":\"pass\",\"missing_aspects\":[],\"comment\":\"Покрыты все must_cover и 5 смыслов, Oracle-СУБД отделена от test oracle. Есть второстепенная неподтверждённая цитата OpsAgent и частичные цитаты, но ядро ответа верно.\"}",
+      "judge_model": "deepseek-flash",
+      "judge_tokens": 9269
+    },
+    {
+      "id": "B08",
+      "category": "broad_oracle",
+      "question": "В каком смысле в корпусе используется термин оракул?",
+      "answer": "В корпусе термин «оракул» используется в нескольких смыслах, включая омоним Oracle (СУБД):\n\n- Ожидаемое решение/эталонная реализация (oracle solution/patch) — валидный эталон, сгенерированный для контракта задачи; не единственный допустимый ответ, служит для валидации и регрессии [arXiv:2610.23506 p.5]: «MLOPS-BENCH generates an oracle solution as one valid implementation… The oracle is therefore ",
+      "refused": false,
+      "citations": [
+        "arXiv:2610.23506 p.5",
+        "arXiv:2605.07161 p.6",
+        "arXiv:2605.17281 p.5",
+        "arXiv:2610.02363 p.2",
+        "arXiv:2610.02363 p.4",
+        "arXiv:2506.23749 p.41",
+        "arXiv:2501.06706 p.3",
+        "arXiv:2506.18951 p.16",
+        "arXiv:2506.18951 p.4"
+      ],
+      "queries": [
+        "oracle expected solution test oracle verification oracle database sql dialect",
+        "test oracle oracle strength program repair evaluation",
+        "diagnosis mitigation oracle AIOpsLab expected solution workflow verification"
+      ],
+      "plan_source": "profile",
+      "judge": {
+        "coverage": 0.875,
+        "completeness": 0.9,
+        "faithfulness": 0.9,
+        "citation": 0.95,
+        "relevance": 1.0,
+        "absence": 1.0,
+        "verdict": "pass",
+        "missing_aspects": [
+          "diagnosis oracle"
+        ],
+        "comment": "Покрыты expected solution/patch, mitigation, test oracle, oracle strength, Oracle DB и verification; diagnosis oracle фактически сведён к mitigation, без отдельной проверки диагноза."
+      },
+      "raw_judge": "{\"coverage\":0.875,\"completeness\":0.9,\"faithfulness\":0.9,\"citation\":0.95,\"relevance\":1.0,\"absence\":1,\"verdict\":\"pass\",\"missing_aspects\":[\"diagnosis oracle\"],\"comment\":\"Покрыты expected solution/patch, mitigation, test oracle, oracle strength, Oracle DB и verification; diagnosis oracle фактически сведён к mitigation, без отдельной проверки диагноза.\"}",
+      "judge_model": "deepseek-flash",
+      "judge_tokens": 9350
+    }
+  ]
+}

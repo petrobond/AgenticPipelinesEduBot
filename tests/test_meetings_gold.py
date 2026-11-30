@@ -47,8 +47,36 @@ def test_meetings_sources_and_clusters_exist() -> None:
 
 def test_broad_gold_shape() -> None:
     gold = load("gold_set_broad.yaml")
-    assert len(gold["questions"]) == 6
+    assert len(gold["questions"]) == 8
     assert all(item.get("expected_clusters") for item in gold["questions"])
     for item in gold["questions"]:
         for cluster in item["expected_clusters"]:
             assert cluster in gold["clusters"]
+    oracle = [item for item in gold["questions"] if item["id"] in {"B07", "B08"}]
+    assert len(oracle) == 2
+    assert all(item["category"] == "broad_oracle" for item in oracle)
+    assert all(item.get("expected_answer") for item in oracle)
+    assert all(len(item.get("must_cover", [])) >= 6 for item in oracle)
+
+
+def test_broad_sources_and_clusters_exist() -> None:
+    gold = load("gold_set_broad.yaml")
+    ids = corpus_ids()
+    for item in gold["questions"]:
+        for source in item["expected_sources"]:
+            doc_id, page = parse_source(source)
+            assert doc_id in ids, f"{item['id']}: {doc_id} not in corpus"
+            assert page is not None and 1 <= page <= 200
+        for cluster in item["expected_clusters"]:
+            assert cluster in gold["clusters"]
+    for name, doc_ids in gold["clusters"].items():
+        assert doc_ids, f"cluster {name} is empty"
+        for doc_id in doc_ids:
+            assert doc_id in ids, f"cluster {name}: {doc_id} not in corpus"
+
+
+def test_broad_oracle_clusters() -> None:
+    clusters = load("gold_set_broad.yaml")["clusters"]
+    assert "2605.07161" in clusters["oracle_ground_truth"]
+    assert "2506.23749" in clusters["oracle_repair"]
+    assert "2506.18951" in clusters["oracle_db"]

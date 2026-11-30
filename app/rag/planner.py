@@ -10,10 +10,11 @@ from app.config import Settings
 from app.llm.chain import LLMChain
 from app.logging import get_logger
 from app.rag.prompts import build_plan_messages
+from app.rag.terms import TermCatalog, TermProfile
 from app.rag.translate import looks_english
 
 log = get_logger(__name__)
-CACHE_VERSION = "v1"
+CACHE_VERSION = "v2"
 BROAD_MARKERS = (
     "какие",
     "что известно",
@@ -34,6 +35,9 @@ BROAD_MARKERS = (
     "как в литературе",
     "lineage",
     "провенанс",
+    "в каком смысле",
+    "все упоминания",
+    "что за метод",
 )
 QUERY_TOKEN_RE = re.compile(r"[A-Za-z][A-Za-z0-9\-]{3,}")
 
@@ -43,6 +47,9 @@ class QueryPlan:
     queries: list[str]
     source: str
     broad: bool
+    weights: list[float] | None = None
+    max_per_doc: int | None = None
+    primary_prefix: int | None = None
 
 
 def _cache_key(question: str) -> str:
@@ -50,10 +57,20 @@ def _cache_key(question: str) -> str:
     return hashlib.sha256(f"{CACHE_VERSION}|{normalized}".encode()).hexdigest()
 
 
-def is_broad_question(question: str, min_chars: int) -> bool:
+def detect_term_profile(
+    question: str, catalog: TermCatalog | None
+) -> TermProfile | None:
+    return catalog.detect(question) if catalog is not None else None
+
+
+def is_broad_question(
+    question: str, min_chars: int, catalog: TermCatalog | None = None
+) -> bool:
     value = question.strip()
     if not value:
         return False
+    if detect_term_profile(value, catalog) is not None:
+        return True
     if len(value) >= min_chars:
         return True
     lowered = value.lower()
@@ -128,6 +145,11 @@ class QueryPlanner:
         self.settings = settings
         self.enabled = settings.multi_query_enabled
         self.cache = PlanCache(settings.multi_query_cache_file)
+        self.term_catalog = (
+            TermCatalog.load(Path(settings.term_catalog_path))
+            if settings.term_catalog_enabled
+            else TermCatalog()
+        )
 
     def _merge(self, primary: str, extras: list[str]) -> list[str]:
         merged = [primary]
@@ -141,8 +163,23 @@ class QueryPlanner:
 
     async def plan(self, question: str, primary_query: str) -> QueryPlan:
         primary = primary_query.strip()
-        broad = is_broad_question(question, self.settings.multi_query_min_chars)
-        if not self.enabled or not broad:
+        profile = detect_term_profile(question, self.term_catalog)
+        broad = is_broad_question(
+            question, self.settings.multi_query_min_chars, self.term_catalog
+        )
+        if not self.enabled:
+            return QueryPlan([primary], "single", broad)
+        if profile is not None:
+            merged = self._merge(profile.primary, list(profile.hints))
+            return QueryPlan(
+                merged,
+                "profile",
+                True,
+                weights=self.settings.multi_query_profile_weights_list,
+                max_per_doc=self.settings.multi_query_profile_max_per_doc,
+                primary_prefix=self.settings.multi_query_profile_primary_prefix,
+            )
+        if not broad:
             return QueryPlan([primary], "single", broad)
 
         cached = self.cache.get(question)

@@ -52,6 +52,12 @@ class Settings(BaseSettings):
     context_max_chars: int = Field(default=30000, ge=2000, alias="CONTEXT_MAX_CHARS")
     max_chunks_per_doc: int = Field(default=3, ge=1, le=10, alias="MAX_CHUNKS_PER_DOC")
 
+    # Curated term senses (broad-term questions)
+    term_catalog_path: str = Field(default="corpus/terms.yaml", alias="TERM_CATALOG_PATH")
+    term_catalog_enabled: bool = Field(default=True, alias="TERM_CATALOG_ENABLED")
+    term_graph_path: str = Field(default="", alias="TERM_GRAPH_PATH")
+    term_graph_enabled: bool = Field(default=False, alias="TERM_GRAPH_ENABLED")
+
     # Multi-query retrieval for broad questions
     multi_query_enabled: bool = Field(default=True, alias="MULTI_QUERY_ENABLED")
     multi_query_max: int = Field(default=3, ge=2, le=4, alias="MULTI_QUERY_MAX")
@@ -60,6 +66,15 @@ class Settings(BaseSettings):
     multi_query_cache_path: str = Field(default="", alias="MULTI_QUERY_CACHE_PATH")
     multi_query_primary_prefix: int = Field(
         default=5, ge=0, le=10, alias="MULTI_QUERY_PRIMARY_PREFIX"
+    )
+    multi_query_profile_weights: str = Field(
+        default="1.0,0.7,0.7", alias="MULTI_QUERY_PROFILE_WEIGHTS"
+    )
+    multi_query_profile_max_per_doc: int = Field(
+        default=2, ge=1, le=10, alias="MULTI_QUERY_PROFILE_MAX_PER_DOC"
+    )
+    multi_query_profile_primary_prefix: int = Field(
+        default=5, ge=0, le=10, alias="MULTI_QUERY_PROFILE_PRIMARY_PREFIX"
     )
 
     # Absence claims must be verified by a targeted probe before being trusted
@@ -102,6 +117,13 @@ class Settings(BaseSettings):
     llm_temperature: float = Field(default=0.2, ge=0.0, le=1.0, alias="LLM_TEMPERATURE")
     answer_max_tokens: int = Field(default=1600, ge=256, le=8192, alias="ANSWER_MAX_TOKENS")
     translate_max_tokens: int = Field(default=200, ge=32, le=1024, alias="TRANSLATE_MAX_TOKENS")
+
+    # DeepSeek judge (eval only)
+    deepseek_api_key: str = Field(default="", alias="DEEPSEEK_API_KEY")
+    deepseek_base_url: str = Field(default="https://api.deepseek.com", alias="DEEPSEEK_BASE_URL")
+    deepseek_model: str = Field(default="deepseek-flash", alias="DEEPSEEK_MODEL")
+    deepseek_timeout_sec: int = Field(default=120, ge=10, alias="DEEPSEEK_TIMEOUT_SEC")
+    judge_max_tokens: int = Field(default=8000, ge=256, le=8192, alias="JUDGE_MAX_TOKENS")
 
     # Telegram
     telegram_bot_token: str = Field(default="", alias="TELEGRAM_BOT_TOKEN")
@@ -153,10 +175,18 @@ class Settings(BaseSettings):
 
     @property
     def multi_query_weights_list(self) -> list[float]:
+        return self._parse_weights(self.multi_query_weights)
+
+    @property
+    def multi_query_profile_weights_list(self) -> list[float]:
+        return self._parse_weights(self.multi_query_profile_weights)
+
+    @staticmethod
+    def _parse_weights(raw: str) -> list[float]:
         values: list[float] = []
-        for raw in self.multi_query_weights.split(","):
+        for item in raw.split(","):
             try:
-                values.append(float(raw.strip()))
+                values.append(float(item.strip()))
             except ValueError:
                 continue
         return values or [1.0]

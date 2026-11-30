@@ -13,7 +13,12 @@ SYSTEM_PROMPT = (
     "и не добавляй знания извне. Не подтверждай факты, которых нет в тексте, даже если они "
     "кажутся общеизвестными (цены, конфигурации, число параметров моделей). "
     "Не утверждай, что тема отсутствует в литературе: говори только о предоставленных "
-    "фрагментах. Пиши по-русски, кратко и по делу, без вводных фраз."
+    "фрагментах. Пиши по-русски, кратко и по делу, без вводных фраз. "
+    "Если вопрос спрашивает о смыслах термина, подходах или упоминаниях, перечисли "
+    "смыслы/категории явно и для каждого приведи источники; не смешивай омонимы "
+    "(например, Oracle как СУБД и test oracle). Если фрагменты дают разные смыслы "
+    "термина, раскрой каждый смысл и не своди ответ к одному; не ограничивайся "
+    "первыми фрагментами."
 )
 
 TRANSLATE_PROMPT = (
@@ -22,6 +27,8 @@ TRANSLATE_PROMPT = (
     "- output ONLY English words in Latin letters, 6-15 words;\n"
     "- keep technical terms (ETL, data pipeline, LLM agent, lineage, schema drift, rollback);\n"
     "- drop question words (what, which, how, why) and generic phrasing;\n"
+    "- if the question asks about the meaning or usage of a term, output the term plus "
+    "domain synonyms, not meta words like corpus, meaning, definition, linguistics;\n"
     "- do not answer the question, do not add quotes or explanations.\n"
     "Example: 'Какие работы проверяют, что ремонт сработал?' -> "
     "'verification repair effectiveness data pipeline benchmark'."
@@ -76,7 +83,19 @@ def build_context(hits: list[Hit], max_chars: int = 24000) -> str:
     return "\n\n".join(parts)
 
 
-def build_answer_messages(question: str, context: str) -> list[dict]:
+def build_answer_messages(question: str, context: str, survey: bool = False) -> list[dict]:
+    instruction = (
+        "Ответь по-русски, каждое утверждение подкрепи ссылкой [arXiv:ID p.N]. "
+        f"Если ответа нет — ответь ровно {NO_ANSWER_MARKER}."
+    )
+    if survey:
+        instruction += (
+            " Это широкий вопрос: перечисли все аспекты/смыслы, найденные во фрагментах, "
+            "включая омонимы; не своди ответ к одному смыслу. Проверь также фрагменты "
+            "в конце списка и для каждого смысла приведи цитату. Если термин — оракул, "
+            "проверь отдельно: expected solution/oracle patch, diagnosis/mitigation oracle, "
+            "test oracle/oracle strength, oracle как grader и Oracle (СУБД) как омоним."
+        )
     return [
         {"role": "system", "content": SYSTEM_PROMPT},
         {
@@ -84,8 +103,7 @@ def build_answer_messages(question: str, context: str) -> list[dict]:
             "content": (
                 f"Вопрос: {question}\n\n"
                 f"Фрагменты статей:\n{context}\n\n"
-                "Ответь по-русски, каждое утверждение подкрепи ссылкой [arXiv:ID p.N]. "
-                f"Если ответа нет — ответь ровно {NO_ANSWER_MARKER}."
+                f"{instruction}"
             ),
         },
     ]
@@ -108,10 +126,13 @@ PLAN_PROMPT = (
     "- every query uses only English words in Latin letters, 4-12 words;\n"
     "- keep technical terms (ETL, data pipeline, lineage, schema drift, repair, verification, "
     "autonomy, MTTR);\n"
+    "- if the question is about a term with several meanings, cover each meaning;\n"
     "- do not answer the question and do not repeat the same aspect twice;\n"
     "- return ONLY a JSON array of strings, no explanations.\n"
     "Example: [\"pipeline repair verification sandbox replay\", "
-    "\"repair success rate regression rate metrics\"]"
+    "\"repair success rate regression rate metrics\"]\n"
+    "Example (term senses): [\"test oracle oracle strength program repair\", "
+    "\"diagnosis mitigation oracle benchmark\", \"oracle expected solution verification\"]"
 )
 
 

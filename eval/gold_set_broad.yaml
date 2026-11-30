@@ -13,6 +13,9 @@ clusters:
   benchmarks: ["2504.04808", "2603.29399", "2610.23506", "2607.01647", "2502.13897", "2501.06706", "2605.07161", "2609.33023", "2610.00648"]
   metrics: ["2610.06971", "2512.23737", "2604.27096", "2607.02882", "2504.20093", "2501.06706"]
   reliability: ["2503.13657", "2601.22208", "2602.09937", "2504.20093", "2610.02363"]
+  oracle_ground_truth: ["2501.06706", "2610.23506", "2605.17281", "2605.07161", "2610.00648", "2609.33023"]
+  oracle_repair: ["2506.23749", "2607.02882", "2610.02363"]
+  oracle_db: ["2506.18951", "2511.08042"]
 
 questions:
   - id: B01
@@ -57,3 +60,51 @@ questions:
     expected_sources: ["arXiv:2503.13657 p.1", "arXiv:2602.09937 p.1"]
     expected_clusters: [reliability]
     must_cover: [failure taxonomy, stalled agents, context loss, verification]
+  - id: B07
+    category: broad_oracle
+    question: Что за метод оракула?
+    query: oracle expected solution test oracle verification benchmark
+    expected_sources:
+      - "arXiv:2501.06706 p.3"
+      - "arXiv:2610.23506 p.5"
+      - "arXiv:2605.07161 p.3"
+      - "arXiv:2506.23749 p.41"
+      - "arXiv:2607.02882 p.3"
+    expected_clusters: [oracle_ground_truth, oracle_repair]
+    must_cover: [expected solution, oracle patch, diagnosis oracle, mitigation oracle, test oracle, oracle strength]
+    expected_answer: |
+      В корпусе нет единого «метода оракула»; термин используется в нескольких смыслах.
+      (1) Эталонное решение / ground truth для оценки агента: expected solution в AIOpsLab
+      (2501.06706), oracle patch и oracle surface в MLOps-Bench (2610.23506), oracle solution
+      в ContractBench (2605.17281), diagnosis/mitigation oracles в SREGym (2605.07161),
+      solution/symptom oracles в Incident-Arena и SRE-Marathon (2610.00648, 2609.33023).
+      (2) Тестовый оракул в program repair: тесты как oracle, oracle strength/type как фактор
+      несопоставимости результатов (2506.23749), weak test oracles.
+      (3) Проверяющий компонент/grader: verifying the oracle и replay-invariance oracle
+      в ArrivalBench (2610.02363), workflow_oracle_verify_info в FlowFixer (2607.02882).
+      (4) Омоним Oracle (СУБД) в BIRD-CRITIC/SWE-SQL (2506.18951) — это не метод оракула.
+
+  - id: B08
+    category: broad_oracle
+    question: В каком смысле в корпусе используется термин оракул?
+    query: oracle term senses test oracle oracle strength diagnosis mitigation oracle database
+    expected_sources:
+      - "arXiv:2610.23506 p.5"
+      - "arXiv:2605.17281 p.5"
+      - "arXiv:2610.02363 p.4"
+      - "arXiv:2506.23749 p.41"
+      - "arXiv:2506.18951 p.16"
+    expected_clusters: [oracle_ground_truth, oracle_repair, oracle_db]
+    must_cover: [expected solution, oracle patch, diagnosis oracle, mitigation oracle, test oracle, oracle strength, Oracle DB homonym, oracle verification]
+    expected_answer: |
+      Термин «оракул» в корпусе многозначен. Во-первых, это эталонное решение/ground truth
+      для оценки агента: expected solution (AIOpsLab, 2501.06706), oracle patch и oracle
+      surface (MLOps-Bench, 2610.23506), oracle solution (ContractBench, 2605.17281),
+      diagnosis/mitigation oracles (SREGym, 2605.07161), solution/symptom oracles
+      (Incident-Arena 2610.00648, SRE-Marathon 2609.33023). Во-вторых, это test oracle
+      в program repair: тесты как оракул, oracle strength/type и weak test oracles
+      (2506.23749). В-третьих, это проверяющий компонент/grader: verifying the oracle
+      и replay-invariance oracle (ArrivalBench, 2610.02363), workflow_oracle_verify_info
+      (FlowFixer, 2607.02882). Наконец, Oracle — это СУБД (BIRD-CRITIC/SWE-SQL,
+      2506.18951; 2511.08042), омоним, не относящийся к методу оракула. Ответ, который
+      сводит всё к одному смыслу или смешивает Oracle СУБД с test oracle, неполон.

@@ -12,6 +12,8 @@ cp deploy/.env.example deploy/.env      # вписать секреты, chmod 6
   --report eval/report_broad.json          # покрытие кластеров на широких вопросах
 .venv/bin/python litrag_cli.py eval --gold eval/gold_set_meetings.yaml --planner --ask \
   --report eval/report_meetings.json       # 6 вопросов встречи с руководителем
+.venv/bin/python scripts/extract_terms.py --chunks data/index/chunks.jsonl \
+  --out data/index/term_candidates.json --min-df 1 --focus oracle  # кандидаты для terms.yaml
 .venv/bin/uvicorn app.main:app --port 8001
 .venv/bin/python -m bot.main            # в отдельном терминале
 ```
@@ -23,6 +25,35 @@ curl -s localhost:8001/health | jq
 .venv/bin/python litrag_cli.py search "verification of pipeline repair" --no-translate
 .venv/bin/python litrag_cli.py ask "Как проверяют, что ремонт пайплайна сработал?" --json
 ```
+
+### DeepSeek judge для широких ответов
+
+`run_eval --ask` на VPS сохраняет `answer_full` и `context`; судья запускается локально,
+ключ не попадает на сервер:
+
+```bash
+# 1) на VPS: broad ask
+docker run --rm --user 0 --env-file deploy/.env \
+  -v /opt/agentic-pipelines-edu:/src \
+  -v /opt/agentic-pipelines-edu/data:/data \
+  -w /src litrag:0.1.0 \
+  python litrag_cli.py eval --gold eval/gold_set_broad.yaml --planner --ask \
+  --report /data/index/reports/broad_ask.json
+
+# 2) локально: скопировать отчёт и оценить
+scp -o BindInterface=en0 \
+  ultra:/opt/agentic-pipelines-edu/data/index/reports/broad_ask.json \
+  eval/report_broad_ask.json
+.venv/bin/python -m eval.judge \
+  --report eval/report_broad_ask.json \
+  --gold eval/gold_set_broad.yaml \
+  --env-file ../secrets.txt \
+  --out eval/report_broad_judged.json
+```
+
+`--env-file` читает только `DEEPSEEK_API_KEY`, `DEEPSEEK_BASE_URL`, `DEEPSEEK_MODEL`;
+Telegram/GigaChat-ключи в процесс судьи не попадают. Без ключа судья завершается
+с понятной ошибкой, не трогая отчёт.
 
 ## 2. Пересборка корпуса
 
@@ -72,6 +103,7 @@ curl -fsS http://localhost:8001/health
 | `/api/ask` 502 | GigaChat недоступен или лимит | проверить `/api/stats`, логи `llm_error`, повторить позже |
 | Пустые `hits` | BM25-only и русский запрос | проверить `EMBEDDING_PROVIDER=cloudru` и `CLOUDRU_API_KEY` |
 | Низкий `cluster_coverage` | planner не включён или запрос узкий | `--planner` в eval, проверить `MULTI_QUERY_ENABLED` и план запросов в отчёте |
+| Oracle-вопрос отвечает одним смыслом или отказывает | каталог не загрузился | проверить `TERM_CATALOG_ENABLED`, `TERM_CATALOG_PATH`, `plan_source="profile"` в `/api/ask` |
 | Ложное «не обсуждается» | слабый probe или порог | проверить `ABSENCE_PROBE_MIN_DENSE_SCORE` (0.52) и `absence_retried` в ответе |
 | PDF-ссылка пустая | S3 не настроен | заполнить `S3_*` и пересобрать образ/перезапустить |
 | PDF скачивается вместо открытия | S3 отдаёт `application/octet-stream` | presigned URL должен содержать `ResponseContentType=application/pdf` и `ResponseContentDisposition=inline` (см. `app/storage/s3.py`) |

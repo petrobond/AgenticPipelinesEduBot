@@ -56,6 +56,22 @@ def _mean(values: list[float]) -> float:
     return round(sum(values) / len(values), 4) if values else 0.0
 
 
+def serialize_context(
+    hits: list, limit: int = 14, max_chars: int = 700
+) -> list[dict]:
+    """Serialize retrieved context for the DeepSeek judge; API is unaffected."""
+    return [
+        {
+            "doc_id": hit.doc_id,
+            "page": hit.page,
+            "title": hit.title,
+            "section": hit.section,
+            "text": hit.text[:max_chars],
+        }
+        for hit in hits[:limit]
+    ]
+
+
 def build_doc_to_clusters(clusters: dict[str, list[str]]) -> dict[str, set[str]]:
     mapping: dict[str, set[str]] = defaultdict(set)
     for name, doc_ids in clusters.items():
@@ -190,10 +206,12 @@ async def run_eval(
                     citation_validity=answer.citation_validity,
                     citations=[citation.label for citation in answer.citations],
                     answer=answer.answer[:400],
+                    answer_full=answer.answer,
                     queries=answer.queries,
                     plan_source=answer.plan_source,
                     absence_retried=answer.absence_retried,
                     context_docs=answer.context_docs,
+                    context=serialize_context(answer.context_hits),
                 )
                 if expected_clusters:
                     coverage = answer_cluster_coverage(

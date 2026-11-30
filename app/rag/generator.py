@@ -50,6 +50,7 @@ class Answer:
     query_vector: list[float] | None = None
     absence_retried: bool = False
     context_docs: int = 0
+    context_hits: list[Hit] = field(default_factory=list)
 
     @property
     def citation_validity(self) -> float:
@@ -125,10 +126,18 @@ class RAGService:
             bm25_top_k=self.settings.bm25_top_k,
             dense_top_k=self.settings.dense_top_k,
             rrf_k=self.settings.rrf_k,
-            weights=self.settings.multi_query_weights_list,
+            weights=plan.weights or self.settings.multi_query_weights_list,
             doc_id=doc_id,
-            max_per_doc=self.settings.max_chunks_per_doc,
-            primary_prefix=self.settings.multi_query_primary_prefix,
+            max_per_doc=(
+                plan.max_per_doc
+                if plan.max_per_doc is not None
+                else self.settings.max_chunks_per_doc
+            ),
+            primary_prefix=(
+                plan.primary_prefix
+                if plan.primary_prefix is not None
+                else self.settings.multi_query_primary_prefix
+            ),
         )
         return SearchResult(
             hits=hits,
@@ -153,9 +162,11 @@ class RAGService:
             return False
         return best[0].score >= self.settings.absence_probe_min_dense_score
 
-    async def _generate(self, question: str, context_hits: list[Hit]):
+    async def _generate(self, question: str, context_hits: list[Hit], survey: bool = False):
         messages = build_answer_messages(
-            question, build_context(context_hits, self.settings.context_max_chars)
+            question,
+            build_context(context_hits, self.settings.context_max_chars),
+            survey=survey,
         )
         return await self.llm.chat(
             messages,
@@ -226,7 +237,8 @@ class RAGService:
             answer_text = REFUSAL_TEXT
         else:
             context_hits = hits[: self.settings.context_max_chunks]
-            response = await self._generate(question, context_hits)
+            survey = result.plan_source == "profile"
+            response = await self._generate(question, context_hits, survey=survey)
             model = response.model
             tokens_in += response.tokens_in
             tokens_out += response.tokens_out
@@ -241,7 +253,7 @@ class RAGService:
                     context_hits = _dedupe_hits(context_hits + new_hits)[
                         : self.settings.context_max_chunks
                     ]
-                    retry = await self._generate(question, context_hits)
+                    retry = await self._generate(question, context_hits, survey=survey)
                     model = retry.model or model
                     tokens_in += retry.tokens_in
                     tokens_out += retry.tokens_out
@@ -274,6 +286,7 @@ class RAGService:
             plan_source=result.plan_source,
             absence_retried=absence_retried,
             context_docs=len({hit.doc_id for hit in context_hits}),
+            context_hits=context_hits,
         )
         if self.usage is not None:
             self.usage.log(

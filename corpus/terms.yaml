@@ -1,0 +1,67 @@
+version: 1
+description: >
+  Curated term senses for ambiguous corpus terminology. Runtime uses this file to
+  turn a term-sense question into deterministic retrieval queries. Extend via
+  scripts/extract_terms.py candidates, then review and add here manually.
+terms:
+  - name: oracle
+    aliases:
+      - "оракул"
+      - "oracle"
+      - "test oracle"
+      - "oracle strength"
+      - "oracle patch"
+      - "oracle solution"
+    sense_markers:
+      - "метод"
+      - "термин"
+      - "смысл"
+      - "подход"
+      - "упомина"
+      - "использ"
+      - "значен"
+      - "понима"
+      - "означает"
+    primary: "oracle expected solution test oracle verification oracle database sql dialect"
+    hints:
+      - "test oracle oracle strength program repair evaluation"
+      - "diagnosis mitigation oracle AIOpsLab expected solution workflow verification"
+    senses:
+      - id: expected_solution
+        description: "Эталонное решение / ground truth для оценки агента"
+        queries:
+          - "oracle expected solution benchmark"
+          - "oracle patch ground truth"
+        sources:
+          - "2501.06706 p.3"
+          - "2610.23506 p.5"
+          - "2605.17281 p.5"
+      - id: diagnosis_mitigation
+        description: "Diagnosis/mitigation oracle в SREGym"
+        queries:
+          - "diagnosis mitigation oracle benchmark"
+        sources:
+          - "2605.07161 p.3"
+          - "2610.00648 p.6"
+          - "2609.33023 p.4"
+      - id: test_oracle
+        description: "Test oracle и oracle strength в program repair"
+        queries:
+          - "test oracle oracle strength program repair"
+        sources:
+          - "2506.23749 p.41"
+          - "2610.02363 p.4"
+      - id: verification
+        description: "Oracle как grader/verification-компонент"
+        queries:
+          - "oracle verification workflow self-healing"
+        sources:
+          - "2607.02882 p.3"
+          - "2610.02363 p.4"
+      - id: oracle_db
+        description: "Омоним Oracle (СУБД), не метод оракула"
+        queries:
+          - "oracle database SQL dialect"
+        sources:
+          - "2506.18951 p.16"
+          - "2511.08042 p.3"

@@ -33,6 +33,19 @@ def test_defaults_are_sane() -> None:
 
 
 
+def test_term_catalog_and_deepseek_defaults() -> None:
+    settings = make_settings()
+    assert settings.term_catalog_path == "corpus/terms.yaml"
+    assert settings.term_catalog_enabled is True
+    assert settings.term_graph_enabled is False
+    assert settings.multi_query_profile_weights_list == [1.0, 0.7, 0.7]
+    assert settings.multi_query_profile_max_per_doc == 2
+    assert settings.deepseek_model == "deepseek-flash"
+    assert settings.deepseek_base_url.startswith("https://api.deepseek.com")
+    assert settings.judge_max_tokens >= 512
+    assert settings.deepseek_api_key == ""
+
+
 def test_retrieval_defaults_for_multi_query_and_absence() -> None:
     settings = make_settings()
     assert settings.context_max_chunks == 14

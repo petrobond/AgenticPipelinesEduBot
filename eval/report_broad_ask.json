@@ -1,0 +1,1310 @@
+{
+  "generated_at": "2026-11-30T17:32:31+00:00",
+  "corpus_version": "2026.11.29-r2",
+  "chunks": 5028,
+  "docs": 55,
+  "ask_mode": true,
+  "planner": true,
+  "absence_check": true,
+  "clusters": {
+    "verification": [
+      "2607.02882",
+      "2610.06971",
+      "2610.02363",
+      "2607.16161",
+      "2501.06706",
+      "2605.17281",
+      "2504.20093",
+      "2506.03691"
+    ],
+    "autonomy": [
+      "2608.01955",
+      "2512.23737",
+      "2605.17281",
+      "2501.06706"
+    ],
+    "economics": [
+      "2511.08042",
+      "2512.23737",
+      "2608.01955",
+      "2610.06971"
+    ],
+    "contracts": [
+      "2507.21056",
+      "2608.01955",
+      "2512.23737",
+      "2610.06971",
+      "2605.17281"
+    ],
+    "lineage": [
+      "2509.13978",
+      "2506.10770",
+      "2606.27154",
+      "2501.06706"
+    ],
+    "benchmarks": [
+      "2504.04808",
+      "2603.29399",
+      "2610.23506",
+      "2607.01647",
+      "2502.13897",
+      "2501.06706",
+      "2605.07161",
+      "2609.33023",
+      "2610.00648"
+    ],
+    "metrics": [
+      "2610.06971",
+      "2512.23737",
+      "2604.27096",
+      "2607.02882",
+      "2504.20093",
+      "2501.06706"
+    ],
+    "reliability": [
+      "2503.13657",
+      "2601.22208",
+      "2602.09937",
+      "2504.20093",
+      "2610.02363"
+    ],
+    "oracle_ground_truth": [
+      "2501.06706",
+      "2610.23506",
+      "2605.17281",
+      "2605.07161",
+      "2610.00648",
+      "2609.33023"
+    ],
+    "oracle_repair": [
+      "2506.23749",
+      "2607.02882",
+      "2610.02363"
+    ],
+    "oracle_db": [
+      "2506.18951",
+      "2511.08042"
+    ]
+  },
+  "summary": {
+    "n": 8,
+    "recall@5": 0.875,
+    "recall@10": 0.875,
+    "mrr": 0.8125,
+    "cluster_coverage@5": 0.8958,
+    "cluster_coverage@10": 1.0,
+    "diversity@10": 0.5625,
+    "answer_cluster_coverage": 1.0,
+    "absence_false_positive": 0.0,
+    "citation_validity": 0.975,
+    "refusal_accuracy": 0.0,
+    "answered": 8,
+    "out_of_corpus": 0
+  },
+  "by_category": {
+    "broad_autonomy": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    "broad_benchmarks": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.4,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    "broad_economics": {
+      "n": 1,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.7,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    "broad_lineage": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.4,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    "broad_oracle": {
+      "n": 2,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.75,
+      "cluster_coverage@5": 0.5834,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.7,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    "broad_reliability": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.5,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    "broad_verification": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.5,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    }
+  },
+  "questions": [
+    {
+      "id": "B01",
+      "category": "broad_verification",
+      "expect_refusal": false,
+      "query": "verification approaches for data pipeline repair sandbox oracle tests",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2610.06971",
+      "queries": [
+        "literature review data pipeline recovery verification approaches ETL rollback",
+        "pipeline repair verification methods literature review",
+        "data pipeline recovery verification case studies"
+      ],
+      "plan_source": "cache",
+      "expected_clusters": [
+        "verification",
+        "benchmarks"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.5,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2504.20093 p.6",
+        "arXiv:2608.01955 p.10",
+        "arXiv:2604.27096 p.4",
+        "arXiv:2604.27096 p.16",
+        "arXiv:2603.29399 p.2"
+      ],
+      "answer": "В литературе описаны следующие подходы к верификации восстановления пайплайнов:\n\n- Верификация через многоуровневое тестирование в изолированной среде: исправления оцениваются с помощью модульных, интеграционных и сквозных тестов, мутационного тестирования, канареечных развертываний в препроде с откатом при аномалиях; при низкой уверенности — флаг для ревью человека [arXiv:2504.20093 p.6].\n- Пост-",
+      "answer_full": "В литературе описаны следующие подходы к верификации восстановления пайплайнов:\n\n- Верификация через многоуровневое тестирование в изолированной среде: исправления оцениваются с помощью модульных, интеграционных и сквозных тестов, мутационного тестирования, канареечных развертываний в препроде с откатом при аномалиях; при низкой уверенности — флаг для ревью человека [arXiv:2504.20093 p.6].\n- Пост-действенная верификация и обучение: «верификационный агент» подтверждает восстановление, результат эпизода (симптомы, диагноз, действие, одобрение, исход, верификация) записывается в неизменяемый аудит и инцидент-память для будущего поиска и переоценки доверия [arXiv:2608.01955 p.10].\n- LLM-ориентированное самовосстановление с верифицируемым выбором альтернатив: при сбое LLM интерпретирует ошибку, определяет причину и выбирает альтернативный микросервис с адаптацией параметров; подход сравнивают по доле успешных восстановлений, задержке и влиянию на общий успех пайплайна [arXiv:2604.27096 p.4] [arXiv:2604.27096 p.16].\n- Экспертная и межоценочная валидация изменений бенчмарков/пайплайнов: атрибуция несовпадений, ревью доменными экспертами и измерение согласия между аннотаторами (Fleiss’ κ) для подтверждения корректности перед повторной оценкой агентов [arXiv:2603.29399 p.2].",
+      "absence_retried": false,
+      "context_docs": 10,
+      "context": [
+        {
+          "doc_id": "2309.07067",
+          "page": 10,
+          "title": "Data Pipeline Quality: Influencing Factors, Root Causes of Data-related Issues, and Processing Problem Areas for Developers",
+          "section": "3.1.1. Search process and source selection",
+          "text": "Research objectives Research methods Identification of influencing factors of a data pipeline's ability to provide high-quality data Multivocal Literature Review Section 3.1 Evaluation of the identified influencing factors Structured Interviews Section 3.2 Investigation of root causes and location of data-related issues in data pipelines Exploratory Case Study on GitHub Section 3.3 Identification of topic issues of data processing in data pipelines Exploratory Case Study on Stack Overflow Figure 2: Research procedure 3.1. Multivocal literature review To identify general factors that influence data pipelines regarding their provided data quality, we conducted a Multivocal Literature Review (M"
+        },
+        {
+          "doc_id": "2309.07067",
+          "page": 9,
+          "title": "Data Pipeline Quality: Influencing Factors, Root Causes of Data-related Issues, and Processing Problem Areas for Developers",
+          "section": "3. Research procedure",
+          "text": "Experiences & Guidelines. There is a large volume of literature providing frameworks [53, 54], guidelines [55, 56], or architectures [57, 58] to foster the development and use of data pipelines. While many contributions focused on specific application domains, e.g., manufacturing [59, 60], others took a more generic approach [61, 21]. Further, there are a number of studies that share experiences (e.g., lessons learned, challenges) about engineering data pipelines [62, 63, 7]. Quality aspects. Research providing a comprehensive overview of the quality aspects of data pipelines is rare. The studies available mostly focus on specific quality characteristics of pipelines, for example, performanc"
+        },
+        {
+          "doc_id": "2309.07067",
+          "page": 6,
+          "title": "Data Pipeline Quality: Influencing Factors, Root Causes of Data-related Issues, and Processing Problem Areas for Developers",
+          "section": "2.1.3. Data pipeline types",
+          "text": "a trigger (e.g., manual execution, size of available data) occurs. In contrast, a pipeline continuously ingesting data is operating in streaming mode. In this mode, data are consumed in real-time as they become available. There are also scenarios where both ingestion modes are used in parallel (e.g., lambda architecture). Data processing method. Another way to classify pipelines is based on the application and order of data processing tasks. Commonly used concepts in this regard are Extract Transform Load (ETL) and Extract Load Transform (ELT). Originally, ETL was used to describe the data transfer from diverse data sources into data warehouses. Data pipelines applying the ETL concept (i.e.,"
+        },
+        {
+          "doc_id": "2504.04808",
+          "page": 12,
+          "title": "ELT-Bench: An End-to-End Benchmark for Evaluating AI Agents on ELT Pipelines",
+          "section": "CONCLUSION",
+          "text": "extensively studied over decades [51], while the rise of cloud data warehousing has driven the increasing adoption of ELT pipelines [16, 36, 48, 52]. Early research mainly focus on conceptual modeling for ETL processes [35, 55, 57]. More recent efforts have aimed at automating various stages of ETL and ELT pipelines to minimize engineering effort, including Semantic Web-based approaches for attribute mapping [53], template-driven automatic data loading [6], and machine learning-based data integration [37]. In this work, we introduce ELT-Bench, a benchmark designed to facilitate the development of AI agents capable of automating ELT pipeline construction, thus reducing manual effort."
+        },
+        {
+          "doc_id": "2604.27096",
+          "page": 4,
+          "title": "Think it, Run it: Autonomous ML pipeline generation via self-healing multi-agent AI",
+          "section": "3. Methodology",
+          "text": "ifications, enabling reliable component discovery independent of documentation quality; (ii) Hybrid recommendation framework with execution awareness. We design an explainable scoring mechanism that combines semantic similarity, keyword matching, data compatibility and execution patterns, improving component selection beyond purely semantic approaches; (iii) Multi-agent architecture for end-to-end pipeline generation. We develop a five-agent system that transforms a dataset and NL goal into a validated and executable ML pipeline through structured intermediate representations; (iii) Self-healing execution mechanism. We introduce a recovery strategy that leverages LLM-based error interpretati"
+        },
+        {
+          "doc_id": "2604.27096",
+          "page": 16,
+          "title": "Think it, Run it: Autonomous ML pipeline generation via self-healing multi-agent AI",
+          "section": "4.4.1 RQ1: End-to-end autonomous pipeline generation",
+          "text": "no benefit. The gap between personalized and global patterns quantifies the value of user-specific adaptation. 4.3.4 Self-healing effectiveness We inject realistic failure conditions into 20% of pipeline executions to test recovery mechanisms: type mismatches (component expects array, receives DataFrame), missing required parameters (component needs target column name, not provided), numerical instability (overflow, NaN propagation) and resource exhaustion (out of memory, timeout). We compare two recovery strategies: retry-only (repeat failed stage up to 3 times with exponential backoff, then abort) and LLM-based self-healing (use GPT-4 to interpret error message, reason about root cause and"
+        },
+        {
+          "doc_id": "2604.16359",
+          "page": 3,
+          "title": "LLM4Log: A Systematic Review of Large Language Model-based Log Analysis",
+          "section": "",
+          "text": "y to prompting and retrieval design, and hallucinations that can mislead incident response if outputs are not properly grounded and verified [20, 68]. Given the pace and breadth of this emerging area, practitioners and researchers need a consolidated, task-driven view of (i) where LLMs are applied in the log-analysis pipeline, (ii) how they are integrated (e.g., prompting/ICL, retrieval grounding, fine-tuning, tool/agent augmentation, and verification), (iii) how they are evaluated (datasets, metrics, baselines, and reproducibility), and (iv) what remains open for real-world deployment. While prior surveys have reviewed automated log analysis broadly [47] and recent work has summarized speci"
+        },
+        {
+          "doc_id": "2506.23749",
+          "page": 43,
+          "title": "A Survey of LLM-based Automated Program Repair: Taxonomies, Design Paradigms, and Applications",
+          "section": "50 ExtractFix/ARVO cases",
+          "text": "LLM calls, and falling back to simpler scripted pipelines when a bug appears easy, thereby controlling latency and variability on large repositories. Third, separate generation from acceptance more sharply by combining independent validation signals, such as stronger tests, static or dynamic analysis, sanitizer or exploit reproduction, human review, and calibrated LLM-gated review checks, so that final patch decisions are supported by explicit acceptance evidence rather than by the generator model alone. Threats to Validity 11.1 Internal validity Study identification, selection, and coding threaten internal validity; we mitigate these threats with a structured pipeline. We search multiple di"
+        },
+        {
+          "doc_id": "2512.23737",
+          "page": 2,
+          "title": "Governing Cloud Data Pipelines with Agentic AI",
+          "section": "IV. S YSTEM A RCHITECTURE",
+          "text": "Operational decisions such as selecting recovery strategies, handling partial failures, or adjusting resource allocation are largely externalized to human operators [15]. As pipeline complexity grows, this reactive operational model results in increased recovery time and operational overhead. B. Infrastructure Automation and Autoscaling Cloud platforms offer autoscaling mechanisms that adjust compute resources based on infrastructure-level metrics such as CPU utilization or memory pressure. While effective for stateless services, these mechanisms lack awareness of data pipeline semantics, including data freshness requirements, downstream dependencies, and governance constraints [16], [17]. S"
+        },
+        {
+          "doc_id": "2608.01955",
+          "page": 10,
+          "title": "Agentic Self-Healing for Data and AI Pipelines: An Affordable Vendor-Agnostic Architecture using Open-Source Software",
+          "section": "",
+          "text": "most N automated actions per pipeline per day), executes changes preferentially through reviewable mechanisms (a config patch becomes a pull request; a rollback becomes a git revert plus redeploy), and writes an immutable audit record of every action, its initiator, and its approval trail. Layer 7: Verification and learning. The loop does not end when an action executes. The verification agent confirms recovery, and a learning/memory update step then writes the complete episode back into the incident memory layer: symptoms, diagnosis, selected action, approval decision, remediation outcome, verification result, and final resolution. Each episode is tagged with its verification provenance—aut"
+        },
+        {
+          "doc_id": "2603.29399",
+          "page": 2,
+          "title": "ELT-Bench-Verified: Benchmark Quality Issues Underestimate AI Agent Capabilities",
+          "section": "REVISITING ELT-BENCH",
+          "text": "ery mismatch by attribution, with all findings reviewed by domain experts and validated through an inter-annotator agreement study (Fleiss’ 𝜅 = 0.85). Our Corrector pipeline then translates these findings into targeted benchmark refinements to construct ELT-Bench-Verified. By re-evaluating the exact same agent and model on this verified benchmark, the transformation success rate rises from 22.66% to 32.51%—a 43.5% relative improvement attributable entirely to benchmark correction. In summary, our core contributions are: Input source 1 Extract Input source 2 Input source 3 Transform Load Staging Tables Data model Destination Figure 2: Overview of a typical ELT pipeline. Data is first extracte"
+        },
+        {
+          "doc_id": "2504.20093",
+          "page": 6,
+          "title": "Self-Healing Software Systems: Lessons from Nature, Powered by AI",
+          "section": "4.6 Potential Challenges",
+          "text": "6​ template-based learning—e.g., adjusting a CI pipeline timeout. By addressing code, tests, and infrastructure, the healing agent ensures comprehensive repairs, adapting its approach based on the nature of the fault and the system’s requirements, paving the way for rigorous verification. 4.4. Verification Unit Healing without verification risks introducing regressions, so the verification unit acts as regenerative tissue testing its integration before becoming permanent. Fixes are evaluated in a sandboxed environment through unit, integration, and end-to-end test suites. Mutation testing ensures the patch doesn’t mask faults—for example, verifying that a fix doesn’t pass tests by bypassing "
+        },
+        {
+          "doc_id": "2610.06971",
+          "page": 36,
+          "title": "AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems",
+          "section": "7. Discussion",
+          "text": "ndicate that this is about the 70% of data pipeline implementations. But, it can be extended to other languages using language-specific repair agents. Macine learning methods have demonstrated their ability to support Java pipelines with a fewshot example and system prompts based on GPT-4 [16,17] though the result is a preliminary study. There are similar techniques for JavaScript and TypeScript pipelines. What is essential to remember is that modern LLMs are quite capable of working in multiple languages with proper examples and prompt adjustments – and this remains largely the same, as the idea of adding support for a particular language is not anything new. Sourcespecific monitoring and r"
+        },
+        {
+          "doc_id": "2610.06971",
+          "page": 7,
+          "title": "AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems",
+          "section": "3. Problem Formulation",
+          "text": "pipeline runs without an error message) [4,7]. MTTR for a failure shall be the difference between: MTTR = tau_fix - tau_detect where tau_detect = time detected a failure using monitoring systems and where tau_fix = time when a validated fix is rolled out to production. The typical manual remediation process consists of various stages: detection (15-30 minutes lag on dashboards), diagnosis (30-60 minutes log analysis, environment recreation), fix development (40-80 minutes time of wait for fix), and deployment (code review, 30-50 minutes to validate/stage/bring into production) [5,7]. Failure Taxonomy By analyzing production incidents gathered from various organizations systematically, we fou"
+        }
+      ],
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "B02",
+      "category": "broad_autonomy",
+      "expect_refusal": false,
+      "query": "autonomy policy human approval risk tiers escalation remediation agents",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2608.01955",
+      "queries": [
+        "autonomy policies human-in-the-loop LLM agent recovery strategies design",
+        "agent repair autonomy policies human intervention thresholds",
+        "human in the loop agent repair approval workflow"
+      ],
+      "plan_source": "cache",
+      "expected_clusters": [
+        "autonomy"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2608.01955 p.14",
+        "arXiv:2602.04261 p.1",
+        "arXiv:2602.04261 p.2",
+        "arXiv:2602.04261 p.5",
+        "arXiv:2512.23737 p.2",
+        "arXiv:2506.23749 p.28",
+        "arXiv:2506.23749 p.35",
+        "arXiv:2508.02744 p.2",
+        "arXiv:2510.09721 p.9"
+      ],
+      "answer": "Предлагаются следующие политики автономности и участия человека для агентов восстановления:\n\n- Контролируемая автономность: агенты сжимают расследование и механику выполнения, но необратимые, высокорисковые или бизнес-чувствительные решения остаются под контролем человека; инженер получает завершённое расследование и «одноразовое» решение вместо голого алерта [arXiv:2608.01955 p.14].\n- Обязательно",
+      "answer_full": "Предлагаются следующие политики автономности и участия человека для агентов восстановления:\n\n- Контролируемая автономность: агенты сжимают расследование и механику выполнения, но необратимые, высокорисковые или бизнес-чувствительные решения остаются под контролем человека; инженер получает завершённое расследование и «одноразовое» решение вместо голого алерта [arXiv:2608.01955 p.14].\n- Обязательное одобрение человеком для рискованных действий: например, выпуск модели требует одобрения инженера после проверки дрейфа и сравнения champion/challenger; финальное продвижение — за человеком [arXiv:2608.01955 p.14].\n- Уровневая модель автономности L0–L5 с явным распределением ролей: от полного ручного управления (L0) к помощникам/исполнителям (L1–L2), условной автономии (L3) и далее к надзору/со стороны человека (L4–L5); это делает автономность и ответственность явными [arXiv:2602.04261 p.1] [arXiv:2602.04261 p.2].\n- Условная автономия (L3) с подтверждением в контуре, логированием и откатом: промышленные платформы обеспечивают human-in-the-loop подтверждение, аудит и rollback как гарантии [arXiv:2602.04261 p.5].\n- Декларативные политики и управление: правила по бюджетам, доступу, комплаенсу и целям восстановления версионируются, аудируются и принудительно применяются до выполнения действий, обеспечивая ограниченную автономность [arXiv:2512.23737 p.2].\n- Human-in-the-loop пайплайны: чередование вывода LLM и человеческого вклада (подсказки, метки, дизайн-рационалы, ревью), где обратная связь человека становится частью следующего шага и ускоряет сходимость [arXiv:2506.23749 p.28].\n- Интерактивные сценарии с ревью/одобрением: разработчик инициирует исправление и выбирает из предложений агента; ИИ генерирует варианты, человек корректирует/одобряет [arXiv:2506.23749 p.35] [arXiv:2508.02744 p.2] [arXiv:2510.09721 p.9].\n- Разделение ролей и стабильные сигналы обратной связи: явное разделение ролей/субцелей сужает пространство поиска без потери автономии; стабильные сигналы (тесты, дебаты) предотвращают «слепое» исследование [arXiv:2506.23749 p.35].\n- Механизмы безопасности и остановки: правила остановки, кэширование контекста и лёгкие проверки безопасности необходимы до перехода к полной автономии [arXiv:2506.23749 p.35].",
+      "absence_retried": false,
+      "context_docs": 7,
+      "context": [
+        {
+          "doc_id": "2608.01955",
+          "page": 14,
+          "title": "Agentic Self-Healing for Data and AI Pipelines: An Affordable Vendor-Agnostic Architecture using Open-Source Software",
+          "section": "5. Approve",
+          "text": "campaign shifted the distribution of two behavioral features, and notes—from the incident store—that retraining resolved a similar episode previously. The planner proposes the trigger_retraining playbook, but the policy requires human approval for model releases: the on-call ML engineer reviews the drift evidence, approves retraining into a staging slot, and the verification agent compares champion/challenger metrics before the human makes the final promotion decision. The loop here is deliberately only half-automated: the contribution is that the engineer received a completed investigation and a one-click decision rather than a bare alert [13]. Across all three examples the pattern is consi"
+        },
+        {
+          "doc_id": "2508.02744",
+          "page": 2,
+          "title": "Large Language Model-based Data Science Agent: A Survey",
+          "section": "",
+          "text": "be integrated into their decisions? (RQ4) Even with access to the necessary knowledge, agents still make mistakes, raising the question of what reflection and self-correction mechanisms are required to detect and repair errors during operation. (RQ5) Finally, data science workflows are inherently iterative, prompting the question of how these agent-level capabilities can support end-to-end, loop-based processes rather than isolated single-step tasks. To address these research questions, we examine LLM-based data science agents from two complementary perspectives: agent design and data science application. From the agent design perspective, we summarize key architectural paradigms—including s"
+        },
+        {
+          "doc_id": "2602.04261",
+          "page": 2,
+          "title": "Data Agents: Levels, State of the Art, and Open Problems",
+          "section": "HKUST (GZ)",
+          "text": "ition of data agents, emphasizing why existing “data assistant” systems are insufficient and why autonomy and responsibility need to be made explicit; (ii) define data agents more formally and contrast them with general-purpose LLM agents along dimensions such as environment, data scale and structure, error propagation, and governance requirements, using a comparison table to highlight these differences; (iii) summarize key challenges (terminology ambiguity, lifecycle fragmentation, autonomy vs. governance, technical bottlenecks) and motivate the need for a level-based taxonomy of data agents. Part II: L0–L2 Data Agents Across the Data Lifecycle (40 minutes). Next, we focus on the lower auto"
+        },
+        {
+          "doc_id": "2602.04261",
+          "page": 5,
+          "title": "Data Agents: Levels, State of the Art, and Open Problems",
+          "section": "DB-GPT",
+          "text": "ration; LEDD [3] and DBDescGen [37] for data discovery. Environment Figure 3: L3 Data Agents (Conditional Autonomy). tool abstraction and composition; and (iv) their strategies for incorporating feedback and handling errors. Table 2 compares representative Proto-L3 data agents from both academia and industrial products along dimensions such as tool flexibility, data complexity, data lifecycle coverage, and specific management, preparation, and analysis tasks they support. 2.4.3 Industrial Data-Agent Products. Industrial platforms (e.g., cloud data warehouses and lakehouses) have started to offer commercial “data agent” products [20, 62]. We analyze: (i) how these products map to the L0–L3 le"
+        },
+        {
+          "doc_id": "2512.23737",
+          "page": 2,
+          "title": "Governing Cloud Data Pipelines with Agentic AI",
+          "section": "IV. S YSTEM A RCHITECTURE",
+          "text": "nistic and auditable, leveraging existing cloudnative engines. Telemetry and metadata generated by this plane serve as inputs to the Control Plane. B. Policy and Governance Plane The Policy and Governance Plane defines declarative rules governing cost budgets, access control, compliance constraints, and recovery objectives. Policies are versioned, auditable, and enforced prior to any control action execution, ensuring bounded autonomy."
+        },
+        {
+          "doc_id": "2506.23749",
+          "page": 35,
+          "title": "A Survey of LLM-based Automated Program Repair: Taxonomies, Design Paradigms, and Applications",
+          "section": "7.2 Human-in-the-Loop Pipelines",
+          "text": "A Survey of LLM-based Software Repair: Taxonomies, Design Paradigms, and Applications Self-controlled agents show three recurring lessons in the surveyed public-benchmark studies. First, explicit role separation or self-generated sub-goals narrows the search space without sacrificing autonomy. Second, stable feedback signals, such as full test suites or critical debates, prevent blind exploration. Third, careful cost management remains crucial because token budgets, tool latency, and coordination overhead can offset gains in accuracy. Continued progress on adaptive stopping rules, incremental context caching, and lightweight self-reflection is essential before these fully autonomous agents c"
+        },
+        {
+          "doc_id": "2506.23749",
+          "page": 28,
+          "title": "A Survey of LLM-based Automated Program Repair: Taxonomies, Design Paradigms, and Applications",
+          "section": "7.2 Human-in-the-Loop Pipelines",
+          "text": "oftware repair [33]. Human-in-the-loop pipelines embed frozen LLMs into a structured workflow that alternates between LLM inference and human insight. Recent work spans interactive tutoring for novice programmers [133], planner-and-coder collaborations on industrial issues [107], and reviewer-driven patch refinement [149]. For each human-in-the-loop approach, progress occurs when the LLM revises its patch after receiving new human feedback, such as tutor hints, input labels, design rationales, or reviewer advice. CREF partners a programming tutor with a frozen GPT-4 in an interactive repair dialogue [133]. Each cycle shows the model the buggy function, failing tests, and the tutor’s natural-"
+        },
+        {
+          "doc_id": "2510.09721",
+          "page": 9,
+          "title": "A Comprehensive Survey on Benchmarks and Solutions in Software Engineering of LLM-Empowered Agentic System",
+          "section": "IV. S OLUTIONS",
+          "text": "agent using feedback from a formal verifier to correct errors [66]. Its “Treefinement” mechanism treats refinement as a tree search, allowing it to explore different correction paths. Human-in-the-loop refinement leverages developer expertise. Takerngsiri et al. propose the HULA framework, where an AI generates outputs for a Human Agent to review and correct [73]. Omidvar Tehrani et al. evaluated a human-AI partnership for code migration, showing human oversight is critical for tasks requiring contextual understanding [74]. Reiss et al. developed ROSE, an IDE-based framework where the developer initiates repair from a debugger, then selects the fix from the agent’s suggestions [75]. Some age"
+        },
+        {
+          "doc_id": "2512.23737",
+          "page": 4,
+          "title": "Governing Cloud Data Pipelines with Agentic AI",
+          "section": "VI. I MPLEMENTATION C ONSIDERATIONS",
+          "text": "tween failure detection and successful pipeline resumption. • Operational Cost: Aggregate compute and storage cost incurred during pipeline execution. • Data Freshness: Time between data arrival and availability to downstream consumers. • Manual Intervention Frequency: Number of humaninitiated actions required to restore or stabilize pipelines. G. Results Across repeated experimental runs, Agentic Cloud Data Engineering platform consistently outperforms static orchestration across all measured dimensions. Recovery Time: Agentic Cloud Data Engineering platform reduces mean pipeline recovery time by approximately 45% compared to the baseline as shown in Fig. 2. This improvement is primarily at"
+        },
+        {
+          "doc_id": "2607.02882",
+          "page": 1,
+          "title": "Diagnosis-Driven Automatic Repair for Agentic Workflow via Symbolic Inference",
+          "section": "I. INTRODUCTION",
+          "text": "aintainability, and deployment readiness of real-world agentic workflows. Program repair has long been a central concern in software engineering [14]. Traditional automated program repair techniques typically leverage issue descriptions, execution traces, and test results to localize defective code regions, generate candidate patches, and validate them against test suites [15]–[17]. However, due to the low-code nature of agentic workflows, such code-centric repair techniques cannot be directly applied to them; furthermore, failures in these workflows may stem from prompts, node configurations, internode dependencies, or tool interfaces, rather than from isolated source code issues [18], [19]"
+        },
+        {
+          "doc_id": "2512.23737",
+          "page": 2,
+          "title": "Governing Cloud Data Pipelines with Agentic AI",
+          "section": "IV. S YSTEM A RCHITECTURE",
+          "text": "Operational decisions such as selecting recovery strategies, handling partial failures, or adjusting resource allocation are largely externalized to human operators [15]. As pipeline complexity grows, this reactive operational model results in increased recovery time and operational overhead. B. Infrastructure Automation and Autoscaling Cloud platforms offer autoscaling mechanisms that adjust compute resources based on infrastructure-level metrics such as CPU utilization or memory pressure. While effective for stateless services, these mechanisms lack awareness of data pipeline semantics, including data freshness requirements, downstream dependencies, and governance constraints [16], [17]. S"
+        },
+        {
+          "doc_id": "2506.23749",
+          "page": 31,
+          "title": "A Survey of LLM-based Automated Program Repair: Taxonomies, Design Paradigms, and Applications",
+          "section": "7.2 Human-in-the-Loop Pipelines",
+          "text": "detach generation from evaluation by adding a critic LLM whose judgments gate which candidates or search branches are pursued next [41, 74, 132, 154]. Self-controlled systems hand one or more LLMs full authority over planning, delegation, and termination, enabling them to tackle function-level or multi-file bugs at the cost of heavier coordination [6, 85, 106, 109]. The remainder of this section examines these three Agentic subtypes in depth. 8.1 Tool-Augmented Agents Tool-augmented agents place a frozen LLM at the center of a fixed perceive-think-act loop and expose a curated toolbox to that loop. Many systems in this family instantiate a ReAct-style interaction pattern [139], in which reas"
+        },
+        {
+          "doc_id": "2602.04261",
+          "page": 1,
+          "title": "Data Agents: Levels, State of the Art, and Open Problems",
+          "section": "HKUST (GZ)",
+          "text": "Yuyu Luo† Guoliang Li Ju Fan Nan Tang HKUST (GZ) Guangzhou, China yuyuluo@hkust-gz.edu.cn Tsinghua University Beijing, China liguoliang@tsinghua.edu.cn Renmin University of China Beijing, China fanj@ruc.edu.cn HKUST (GZ) Guangzhou, China nantang@hkust-gz.edu.cn Application Agentic Data Systems Config Tuning Query Opt. System Diagnosis Data Cleaning Data Integ. …… Data Discovery Structured Data Analysis Data Preparation Data Management Unstructured Data Analysis TableQA … NL2VIS NL2SQL Report Generation Data Analysis Data Agent Human in charge Level 0 Dominator Solo Level 1 Data Agent in charge Level 2 Level 3 Level 4 Level 5 Dominator Dominator Supervisor Onlooker N/A Integrating Orchestrati"
+        },
+        {
+          "doc_id": "2607.02882",
+          "page": 1,
+          "title": "Diagnosis-Driven Automatic Repair for Agentic Workflow via Symbolic Inference",
+          "section": "I. INTRODUCTION",
+          "text": "runtime autonomous systems capable of planning, tool use, and multisupervision [25]. Most existing techniques formulate agent step task execution [1]. Modern development platforms such as improvement as an optimization problem, using trajectories, Dify [2], Coze [3], and n8n [4] have further popularized agentic feedback, or final task-level metrics to search for improved workflows, a node-based construction paradigm in which system variants. Although such optimizations may result in heterogeneous components are connected through explicit better overall performance, they are often weakly linked to control and data dependencies to form executable pipelines. the root causes of concrete failures"
+        }
+      ],
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "B03",
+      "category": "broad_economics",
+      "expect_refusal": false,
+      "query": "agent economics cost per incident token cost evaluation budget",
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "first_rank": null,
+      "top_doc": "2506.23749",
+      "queries": [
+        "economics LLM agent incident cost data pipeline ETL failure rollback",
+        "economic impact autonomous agents incident cost analysis",
+        "cost benefit agent deployment incident response"
+      ],
+      "plan_source": "cache",
+      "expected_clusters": [
+        "economics"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.7,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2512.23737 p.4",
+        "arXiv:2608.01955 p.11",
+        "arXiv:2610.06971 p.27",
+        "arXiv:2610.06971 p.39"
+      ],
+      "answer": "Экономика применения агентов и стоимость инцидентов характеризуются следующими данными из литературы:\n\n- Agentic-платформы снижают операционные затраты примерно на 25% за счёт динамического перераспределения ресурсов и сокращения MTTR на ~45% [arXiv:2512.23737 p.4]. Стоимость масштабируется с инцидентами, а не с размером инфраструктуры [arXiv:2608.01955 p.11].\n- Внедрение AegisFlow сократило инцид",
+      "answer_full": "Экономика применения агентов и стоимость инцидентов характеризуются следующими данными из литературы:\n\n- Agentic-платформы снижают операционные затраты примерно на 25% за счёт динамического перераспределения ресурсов и сокращения MTTR на ~45% [arXiv:2512.23737 p.4]. Стоимость масштабируется с инцидентами, а не с размером инфраструктуры [arXiv:2608.01955 p.11].\n- Внедрение AegisFlow сократило инциденты до 1 в месяц, дав экономию около $17,300 в месяц при дополнительных расходах $1,400 на инфраструктуру и $850 на LLM API; суммарная экономия — около $47,350 в месяц, в основном за счёт сокращения времени дежурств инженеров (с 131,6 до 2,4 часов в неделю) [arXiv:2610.06971 p.27] [arXiv:2610.06971 p.39]. Средняя бизнес-стоимость одного инцидента оценена в $1200 [arXiv:2610.06971 p.27].\n- LLM-затраты зависят от объёма инцидентов: для десятков инцидентов в неделю — десятки–сотни долларов в месяц; детерминированный слой снижает число вызовов модели [arXiv:2608.01955 p.11]. Выбор модели по сложности отказа даёт экономию 60–70% (например, $0.03/инцидент на GPT-4-Turbo против $0.001 на GPT-3.5-Turbo для простых случаев) [arXiv:2610.06971 p.39].",
+      "absence_retried": false,
+      "context_docs": 7,
+      "context": [
+        {
+          "doc_id": "2512.23737",
+          "page": 4,
+          "title": "Governing Cloud Data Pipelines with Agentic AI",
+          "section": "VI. I MPLEMENTATION C ONSIDERATIONS",
+          "text": "tween failure detection and successful pipeline resumption. • Operational Cost: Aggregate compute and storage cost incurred during pipeline execution. • Data Freshness: Time between data arrival and availability to downstream consumers. • Manual Intervention Frequency: Number of humaninitiated actions required to restore or stabilize pipelines. G. Results Across repeated experimental runs, Agentic Cloud Data Engineering platform consistently outperforms static orchestration across all measured dimensions. Recovery Time: Agentic Cloud Data Engineering platform reduces mean pipeline recovery time by approximately 45% compared to the baseline as shown in Fig. 2. This improvement is primarily at"
+        },
+        {
+          "doc_id": "2512.23737",
+          "page": 4,
+          "title": "Governing Cloud Data Pipelines with Agentic AI",
+          "section": "VI. I MPLEMENTATION C ONSIDERATIONS",
+          "text": "with failure handling limited to predefined retries and human-initiated remediation. Autoscaling is disabled to isolate the impact of agentic control. This baseline reflects a conservative and widely adopted operational model in regulated enterprise environments. E. Failure Injection Scenarios To evaluate robustness, we introduce controlled failure scenarios: • Schema Drift: Backward-incompatible schema changes are introduced mid-execution to test detection and mitigation. • Upstream Delays: Input data arrival is delayed or partially missing, simulating upstream service instability. • Resource Contention: Competing workloads are colocated to induce resource pressure and performance degradati"
+        },
+        {
+          "doc_id": "2610.06971",
+          "page": 27,
+          "title": "AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems",
+          "section": "MTTR",
+          "text": "e data for strategic planning [4,11]. Average business cost from each incident was calculated as $1200 due to lost productivity and delayed decisions. Since the implementation of AegisFlow, it has reduced incidents to 1 per month, with a monthly savings of $17,300. There were additional requirements, specific to AegisFlow, that boosted infrastructure expenses from $2,000/month to $3,400/month. This extra $1,400 is comprised of $800 for compute and continuous operation, serving 10 parallel Docker containers in Shadow Sandbox; $400 for vector database hosting (ChromaDB) to power incident search; and $200 for other monitoring support tools, such as Grafana and Prometheus retention. It is an add"
+        },
+        {
+          "doc_id": "2608.01955",
+          "page": 11,
+          "title": "Agentic Self-Healing for Data and AI Pipelines: An Affordable Vendor-Agnostic Architecture using Open-Source Software",
+          "section": "",
+          "text": "The steady-state cost has three components: (i) infrastructure for the monitoring and agent services—a few small VMs or a modest Kubernetes namespace; (ii) LLM inference, which is dominated by diagnosis calls and is bounded by incident volume rather than estate size (a team handling tens of incidents per week should expect LLM spend in the tens-to-hundreds of dollars per month range, depending on model choice)—and which the deterministic policy layer further reduces by resolving known failures without any model call; and (iii) engineering time, the honest headline cost, discussed in Section 6. Crucially, cost scales with incidents, not with hosts, tables, or seats—the inverse of the commerci"
+        },
+        {
+          "doc_id": "2512.23737",
+          "page": 1,
+          "title": "Governing Cloud Data Pipelines with Agentic AI",
+          "section": "I. I NTRODUCTION",
+          "text": "Data Engineering, a policy-aware control architecture that integrates bounded AI agents into the governance and control plane of cloud data pipelines. In Agentic Cloud Data Engineering platform, specialized agents analyze pipeline telemetry and metadata, reason over declarative cost and compliance policies, and propose constrained operational actions such as adaptive resource reconfiguration, schema reconciliation, and automated failure recovery. All agent actions are validated against governance policies to ensure predictable and auditable behavior. We evaluate Agentic Cloud Data Engineering platform using representative batch and streaming analytics workloads constructed from public enterp"
+        },
+        {
+          "doc_id": "2610.06971",
+          "page": 27,
+          "title": "AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems",
+          "section": "MTTR",
+          "text": "the implementation of AegisFlow were calculated [5,13]. Table 5 contains monthly outlay in various categories with direct outlay and opportunity cost. The cost savings for AegisFlow are about $47,350 per month, with the bulk of those represented by time savings for engineers or fewer incidents of data quality issues [5]. Engineer on-call time cost assumes a $150 per hour burdened rate for senior data engineers, which is derived from before AegisFlow returning 131.6 hours per week and after deploying returning 2.4 hours per week. This is the opportunity cost when engineers are performing reactive maintenance instead of feature development. Among Data quality incidents cost are the business im"
+        },
+        {
+          "doc_id": "2608.01955",
+          "page": 9,
+          "title": "Agentic Self-Healing for Data and AI Pipelines: An Affordable Vendor-Agnostic Architecture using Open-Source Software",
+          "section": "",
+          "text": "nt’s classification: a data-quality incident is routed to lineage and schema-diff evidence, an infrastructure incident to logs and metrics, and so on. This routing is implemented as conditional edges in the state graph rather than as a separate router agent, since the classification needed to route already exists as the triage agent’s output. All agents call models through an LLM gateway (e.g., LiteLLM or a thin internal proxy [31]), behind which hosted APIs, model routing providers, and locally deployed open-weight models are interchangeable depending on cost, privacy, latency, and data-residency requirements (P2). The gateway also enables policy-based routing: high-volume triage tasks may "
+        },
+        {
+          "doc_id": "2609.33023",
+          "page": 2,
+          "title": "SRE-Marathon: A Continuous, Change-Driven Benchmark for Autonomous Site Reliability Agents",
+          "section": "I NTRODUCTION",
+          "text": "up provides the agent with an explicit incident context rather than evaluating whether it can detect, correlate, and triage noisy operational signals. Fault injection is typically based on chaos primitives, excluding failures caused by internal code or configuration changes and therefore removing rollback and fix-forward as repair options. Episodes typically contain one incident at a time and are evaluated independently, leaving overlap, accumulated mistakes, collateral effects, and operational cost largely unmeasured. On SREGym, frontier agents already achieve up to 72.6% diagnosis success and 78.5% mitigation success (Clark et al., 2026). Such strong results are obtained under a substantia"
+        },
+        {
+          "doc_id": "2608.01955",
+          "page": 12,
+          "title": "Agentic Self-Healing for Data and AI Pipelines: An Affordable Vendor-Agnostic Architecture using Open-Source Software",
+          "section": "",
+          "text": "Indicative monthly cost (illustrative, relative units) Commercial SaaS (per-host / per-table / per-seat) Proposed architecture (cost tracks incident volume) gap widens as the estate grows or fragments across tools one-time build effort (engineering time, Sec. 6) Pipeline estate size and incident volume (illustrative, relative units) Figure 4: Illustrative cost scaling: commercial per-host/per-table/per-seat pricing (as documented for Dynatrace, Datadog, Monte Carlo, and PagerDuty in Section 3) grows with estate size, while the proposed architecture’s cost grows with incident volume instead, after a one-time build effort. This chart tracks infrastructure and inference cost only; the ongoing e"
+        },
+        {
+          "doc_id": "2610.06971",
+          "page": 39,
+          "title": "AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems",
+          "section": "7. Discussion",
+          "text": "e performance difference outweighs the infrastructure complexity of having to be self-hosted - for compliance reasons, this may be an option for them. Future Research Directions in Autonomous Data Engineering While solving AegisFlow's specific limitations, we are able to identify several research pursuits which are in the space of autonomous data engineering and could shape the development of data infrastructure across organisations [2,3,9,16]. Direction 1 – Cost-Aware Repair Strategies: In existing AegisFlow, repairs are done using GPT-4-Turbo for all repairs at an average cost of $0.03 per incident [5,16,17]. But simpler failures such as CSS selector drift could be addressable with $0.001 "
+        },
+        {
+          "doc_id": "2507.01599",
+          "page": 12,
+          "title": "Data Agent: A Holistic Architecture for Orchestrating Data+AI Ecosystems",
+          "section": "",
+          "text": "S to reflect potential failure causes based on the sub-task input, including: (i) sub-task description, (ii) dataset, and (iii) intermediate results. For example, if a failure stems from an ambiguous sub-task description that the agent misinterprets, we use LLM S to rephrase it, drawing on insights from the failure logs. Next, if required datasets or intermediate results are missing, we use LLM S to further examine the available datasets and sub-tasks to identify supplementary information. Then, if intermediate results are improperly formatted, LLM S are employed to refine it by further analyzing the solution process of the corresponding sub-task. Besides, if a failure cannot be attributed t"
+        },
+        {
+          "doc_id": "2504.04808",
+          "page": 12,
+          "title": "ELT-Bench: An End-to-End Benchmark for Evaluating AI Agents on ELT Pipelines",
+          "section": "CONCLUSION",
+          "text": "from 15% to 0% for GPT-4o. Claude-3.5-Sonnet and GPT-4o rely not only on memorized knowledge but also on their reasoning abilities to complete tasks. RELATED WORK CONCLUSION We introduce ELT-Bench, a comprehensive end-to-end benchmark specifically designed for real-world ELT pipeline tasks in the data engineering domain. ELT-Bench aims to replicate realistic scenarios by providing environments for diverse data sources and integrating widely adopted data tools. The benchmark presents a substantial challenge, as the top-performing agent, Spider-Agent Claude-3.7Sonnet, correctly generates data models in only 3.9% of cases. This performance gap highlights significant opportunities for future res"
+        },
+        {
+          "doc_id": "2507.01599",
+          "page": 12,
+          "title": "Data Agent: A Holistic Architecture for Orchestrating Data+AI Ecosystems",
+          "section": "",
+          "text": "ly refining its pipeline at both the agent level and the global level based on intermediate results and execution states. Parallel Pipeline Execution. To enhance execution efficiency, following the dependency graph of sub-tasks, we execute the sub-tasks in parallel bottom-up along their topological order in the graph. Once their dependent sub-tasks are completed, each sub-task is executed using the corresponding intermediate results, proceeding iteratively until all sub-tasks are completed and the final result is obtained. During execution, each sub-task is carried out by its assigned agent, after which we use LLM S to verify whether the generated intermediate results adequately fulfill the "
+        },
+        {
+          "doc_id": "2604.16359",
+          "page": 35,
+          "title": "LLM4Log: A Systematic Review of Large Language Model-based Log Analysis",
+          "section": "EVTX-ATTACK",
+          "text": "trol false alarms and cost. This makes hybrid, evidence-driven workflows a practical deployment pattern. 6.3 Failure Prediction 6.3.1 Task definition. Log-based failure prediction is a proactive early-warning task: it forecasts whether the system (or a component) will experience a future failure within a horizon, so operators can take preventive actions (e.g., mitigation, rollback, or resource reallocation) before the system enters an unrecoverable or user-visible failure state. Given logs observed up to the current time 𝑡 (often represented as a session/window 𝑆𝑡 −𝐿:𝑡 or a prefix of an ongoing session), the task outputs a probability Pr(failure in [𝑡, 𝑡 + 𝐻 ]) (or a binary label) for a futu"
+        }
+      ],
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "B04",
+      "category": "broad_lineage",
+      "expect_refusal": false,
+      "query": "lineage provenance diagnosis workflow agents reference architecture",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2509.13978",
+      "queries": [
+        "data lineage provenance diagnostics recovery verification ETL pipeline",
+        "data lineage provenance diagnosis repair verification",
+        "lineage visualization tools repair root cause"
+      ],
+      "plan_source": "cache",
+      "expected_clusters": [
+        "lineage"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.4,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2608.01955 p.8",
+        "arXiv:2509.13978 p.2",
+        "arXiv:2309.07067 p.7",
+        "arXiv:2608.01955 p.10",
+        "arXiv:2608.01955 p.12"
+      ],
+      "answer": "Lineage и провенанс используются для диагностики и проверки восстановления следующим образом:\n\n- Для диагностики: агенты проводят анализ первопричин (RCA) по lineage, логам и истории инцидентов, чтобы понять, что произошло [arXiv:2608.01955 p.8]. Workflow provenance фиксирует, что было сделано, когда, где, как и кем, обеспечивая интерактивное исследование данных во время выполнения [arXiv:2509.139",
+      "answer_full": "Lineage и провенанс используются для диагностики и проверки восстановления следующим образом:\n\n- Для диагностики: агенты проводят анализ первопричин (RCA) по lineage, логам и истории инцидентов, чтобы понять, что произошло [arXiv:2608.01955 p.8]. Workflow provenance фиксирует, что было сделано, когда, где, как и кем, обеспечивая интерактивное исследование данных во время выполнения [arXiv:2509.13978 p.2]. Данные о провенансе включают runtime-метаданные, структуру, управляющую логику и детали выполнения [arXiv:2509.13978 p.2]. Инструменты мониторинга инфраструктуры, data lineage и качества данных (например, OpenLineage) применяются в продакшене [arXiv:2309.07067 p.7].\n\n- Для проверки восстановления: верификационный агент подтверждает восстановление, а затем шаг обновления памяти записывает полный эпизод (симптомы, диагноз, выбранное действие, одобрение, исход, результат верификации) в память инцидентов; каждый эпизод помечается провенансом верификации (авто-верификация или подтверждение человеком) [arXiv:2608.01955 p.10]. После выполнения действий цикл не заканчивается: верификационный агент подтверждает восстановление, и результаты проверки используются для обучения и уточнения будущих диагнозов [arXiv:2608.01955 p.10]. В жизненном цикле самокоррекции после этапа «Remediate» следует этап «Verify», где повторно запускают проверки и наблюдают метрики; при провале верификации — эскалация с полным контекстом [arXiv:2608.01955 p.12].",
+      "absence_retried": false,
+      "context_docs": 9,
+      "context": [
+        {
+          "doc_id": "2309.07067",
+          "page": 6,
+          "title": "Data Pipeline Quality: Influencing Factors, Root Causes of Data-related Issues, and Processing Problem Areas for Developers",
+          "section": "2.1.3. Data pipeline types",
+          "text": "a trigger (e.g., manual execution, size of available data) occurs. In contrast, a pipeline continuously ingesting data is operating in streaming mode. In this mode, data are consumed in real-time as they become available. There are also scenarios where both ingestion modes are used in parallel (e.g., lambda architecture). Data processing method. Another way to classify pipelines is based on the application and order of data processing tasks. Commonly used concepts in this regard are Extract Transform Load (ETL) and Extract Load Transform (ELT). Originally, ETL was used to describe the data transfer from diverse data sources into data warehouses. Data pipelines applying the ETL concept (i.e.,"
+        },
+        {
+          "doc_id": "2509.13978",
+          "page": 2,
+          "title": "LLM Agents for Interactive Workflow Provenance: Reference Architecture and Evaluation Methodology",
+          "section": "OLAP",
+          "text": "MA, GPT, Gemini, and Claude LLMs on diverse provenance query classes, and demonstration of the agent in a real-world computational chemistry workflow. Leveraging a lightweight, dataflow schema-driven RAG pipeline with guidelines, the agent scales with workflow complexity and generalizes to other workflows with accurate, interactive, runtime data exploration without domain-specific tuning. 2 Background and Related Work 2.1 Data Analysis via Workflow Provenance Data provenance, also known as data lineage, refers to metadata that records how data was generated. Workflow provenance expands this notion to describe the structure, control logic, and execution details of computational workflows. Wor"
+        },
+        {
+          "doc_id": "2504.04808",
+          "page": 12,
+          "title": "ELT-Bench: An End-to-End Benchmark for Evaluating AI Agents on ELT Pipelines",
+          "section": "CONCLUSION",
+          "text": "from 15% to 0% for GPT-4o. Claude-3.5-Sonnet and GPT-4o rely not only on memorized knowledge but also on their reasoning abilities to complete tasks. RELATED WORK CONCLUSION We introduce ELT-Bench, a comprehensive end-to-end benchmark specifically designed for real-world ELT pipeline tasks in the data engineering domain. ELT-Bench aims to replicate realistic scenarios by providing environments for diverse data sources and integrating widely adopted data tools. The benchmark presents a substantial challenge, as the top-performing agent, Spider-Agent Claude-3.7Sonnet, correctly generates data models in only 3.9% of cases. This performance gap highlights significant opportunities for future res"
+        },
+        {
+          "doc_id": "2608.01955",
+          "page": 8,
+          "title": "Agentic Self-Healing for Data and AI Pipelines: An Affordable Vendor-Agnostic Architecture using Open-Source Software",
+          "section": "",
+          "text": "Layer 1 — Existing pipeline estate (unchanged) Orchestration Data & transforms ML workflows Delivery & infra Airflow / Dagster / Prefect dbt / Spark / warehouse training / serving / scoring CI/CD / Kubernetes / IaC emit telemetry, lineage, test results Layer 2 — Context: Telemetry & signals Metrics & alerts Logs & traces Lineage & metadata Data quality signals e.g. Prometheus / Alertmanager · OpenTelemetry / Loki · OpenLineage · dbt tests / Pydantic alerts + context Layer 3 — Context: Incident memory & accumulated knowledge Incident history Runbooks & playbooks Pipeline metadata episodes embedded for retrieval version-controlled DAGs, schemas, contracts, owners e.g. Postgres + pgvector · Git"
+        },
+        {
+          "doc_id": "2504.04808",
+          "page": 12,
+          "title": "ELT-Bench: An End-to-End Benchmark for Evaluating AI Agents on ELT Pipelines",
+          "section": "CONCLUSION",
+          "text": "extensively studied over decades [51], while the rise of cloud data warehousing has driven the increasing adoption of ELT pipelines [16, 36, 48, 52]. Early research mainly focus on conceptual modeling for ETL processes [35, 55, 57]. More recent efforts have aimed at automating various stages of ETL and ELT pipelines to minimize engineering effort, including Semantic Web-based approaches for attribute mapping [53], template-driven automatic data loading [6], and machine learning-based data integration [37]. In this work, we introduce ELT-Bench, a benchmark designed to facilitate the development of AI agents capable of automating ELT pipeline construction, thus reducing manual effort."
+        },
+        {
+          "doc_id": "2604.27096",
+          "page": 16,
+          "title": "Think it, Run it: Autonomous ML pipeline generation via self-healing multi-agent AI",
+          "section": "4.4.1 RQ1: End-to-end autonomous pipeline generation",
+          "text": "no benefit. The gap between personalized and global patterns quantifies the value of user-specific adaptation. 4.3.4 Self-healing effectiveness We inject realistic failure conditions into 20% of pipeline executions to test recovery mechanisms: type mismatches (component expects array, receives DataFrame), missing required parameters (component needs target column name, not provided), numerical instability (overflow, NaN propagation) and resource exhaustion (out of memory, timeout). We compare two recovery strategies: retry-only (repeat failed stage up to 3 times with exponential backoff, then abort) and LLM-based self-healing (use GPT-4 to interpret error message, reason about root cause and"
+        },
+        {
+          "doc_id": "2608.01955",
+          "page": 10,
+          "title": "Agentic Self-Healing for Data and AI Pipelines: An Affordable Vendor-Agnostic Architecture using Open-Source Software",
+          "section": "",
+          "text": "most N automated actions per pipeline per day), executes changes preferentially through reviewable mechanisms (a config patch becomes a pull request; a rollback becomes a git revert plus redeploy), and writes an immutable audit record of every action, its initiator, and its approval trail. Layer 7: Verification and learning. The loop does not end when an action executes. The verification agent confirms recovery, and a learning/memory update step then writes the complete episode back into the incident memory layer: symptoms, diagnosis, selected action, approval decision, remediation outcome, verification result, and final resolution. Each episode is tagged with its verification provenance—aut"
+        },
+        {
+          "doc_id": "2603.29399",
+          "page": 2,
+          "title": "ELT-Bench-Verified: Benchmark Quality Issues Underestimate AI Agent Capabilities",
+          "section": "REVISITING ELT-BENCH",
+          "text": "ery mismatch by attribution, with all findings reviewed by domain experts and validated through an inter-annotator agreement study (Fleiss’ 𝜅 = 0.85). Our Corrector pipeline then translates these findings into targeted benchmark refinements to construct ELT-Bench-Verified. By re-evaluating the exact same agent and model on this verified benchmark, the transformation success rate rises from 22.66% to 32.51%—a 43.5% relative improvement attributable entirely to benchmark correction. In summary, our core contributions are: Input source 1 Extract Input source 2 Input source 3 Transform Load Staging Tables Data model Destination Figure 2: Overview of a typical ELT pipeline. Data is first extracte"
+        },
+        {
+          "doc_id": "2309.07067",
+          "page": 7,
+          "title": "Data Pipeline Quality: Influencing Factors, Root Causes of Data-related Issues, and Processing Problem Areas for Developers",
+          "section": "2.2.1. Related work on factors and causes that influence data quality",
+          "text": "2.1.4. Data pipeline software stack Various technologies and software applications are used for running data pipelines in production. Data processing components can be implemented with different programming languages (e.g., Python, Java), tools or frameworks (e.g., ETL tools such as Apache Mahout or Pig, message brokers such as RabbitMQ or Apache Kafka, or stream processors such as Apache Spark or Flink). Distributed filesystems (e.g., Hadoop Distributed File System) or databases (relational database management systems such as PostgreSQL, or NoSQL such as Apache Cassandra) are usually used to store the data. To coordinate all data processing tasks in a pipeline, workflow orchestration tools "
+        },
+        {
+          "doc_id": "2506.23749",
+          "page": 11,
+          "title": "A Survey of LLM-based Automated Program Repair: Taxonomies, Design Paradigms, and Applications",
+          "section": "ACM TOSEM",
+          "text": "sources sis, test feedback, human feed- without turning retrieval or programback, domain knowledge analysis evidence into separate toplevel paradigms. none, full tuning, adapter tuning (parameter-efficient finetuning, PEFT), knowledge distillation, RL tuning (RLFT) Runtime control author- single-shot human-scripted call, ity scripted multi-step loop, LLMselected tool/action, LLM judge, self-controlled agent Generation pattern single generation, iterative generation, search over candidates Auxiliary evidence layer Role in the analysis Reliability evidence Included in the final 66-system primaryparadigm reliability audit; independent coders agreed on 65/66 labels, 𝜅 = 0.98. Control-subtype rel"
+        },
+        {
+          "doc_id": "2505.18458",
+          "page": 34,
+          "title": "A Survey of LLM $\\times$ DATA",
+          "section": "2.5.1 Data Shuffling",
+          "text": "mbeds a special type of watermark into text generated by language models, which can be detected by anyone without the need for any secret information. It selects specific lexical combinations (rejection sampling, ensuring that the embedding of the marker does not affect the naturalness of the text) during text generation, in conjunction with an error correction mechanism (error-correcting codes, allowing the marker to be recovered even after partial modification of the text), to embed an encrypted signature (public key signature, ensuring the non-forgeability of the marker) into the text. During detection, one only needs to extract these specific lexical combinations from the text and verify"
+        },
+        {
+          "doc_id": "2608.01955",
+          "page": 13,
+          "title": "Agentic Self-Healing for Data and AI Pipelines: An Affordable Vendor-Agnostic Architecture using Open-Source Software",
+          "section": "5. Approve",
+          "text": "closed loop: every resolved incident improves the next diagnosis 1. Detect alert fires on metric, test, SLA or drift 8. Learn 2. Triage write outcome to incident history dedupe, classify, score severity verification fails: escalate with full context 7. Verify re-run failed checks, watch metrics Human on-call 3. Diagnose RCA over lineage, logs, past incidents approves, overrides, takes escalations 6. Remediate 4. Plan execute via guarded actuation layer select allowlisted remediation action 5. Approve human gate for risky actions Figure 5: The self-healing incident lifecycle. Stages 1–4 and 6–8 are supported by a combination of deterministic checks, workflow logic, and AI agents; stage 5 rema"
+        },
+        {
+          "doc_id": "2506.23749",
+          "page": 43,
+          "title": "A Survey of LLM-based Automated Program Repair: Taxonomies, Design Paradigms, and Applications",
+          "section": "50 ExtractFix/ARVO cases",
+          "text": "LLM calls, and falling back to simpler scripted pipelines when a bug appears easy, thereby controlling latency and variability on large repositories. Third, separate generation from acceptance more sharply by combining independent validation signals, such as stronger tests, static or dynamic analysis, sanitizer or exploit reproduction, human review, and calibrated LLM-gated review checks, so that final patch decisions are supported by explicit acceptance evidence rather than by the generator model alone. Threats to Validity 11.1 Internal validity Study identification, selection, and coding threaten internal validity; we mitigate these threats with a structured pipeline. We search multiple di"
+        },
+        {
+          "doc_id": "2610.06971",
+          "page": 11,
+          "title": "AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems",
+          "section": "4. AegisFlow Architecture",
+          "text": "not impact the pipeline execution thread and is able to collect telemetry asynchronously within less than 50ms overhead during pipeline execution [8]. Repair Agent When the Repair Agent gets a failure signal from the Watchdog, Root Cause Analysis and Patch Generation is conducted in a multi-phase process [2,9,16] where Phase 1 – Diagnosis involves analysis of explicit error (exception type & message), location of failure in the code, last successfully executed snapshot, and diffing the source with the response of the failed & successful requests. For semantic drift cases, the agent conducts statistical hypothesis testing to measure the magnitude of the drift, correlation analysis to pinpoint"
+        }
+      ],
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "B05",
+      "category": "broad_benchmarks",
+      "expect_refusal": false,
+      "query": "benchmarks agents ELT MLOps data engineering evaluation",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2504.04808",
+      "queries": [
+        "benchmarks data engineering ML engineering ETL data pipeline LLM agent evaluation",
+        "data engineering agent benchmarks ETL pipeline",
+        "ML engineering agent benchmarks model training deployment"
+      ],
+      "plan_source": "cache",
+      "expected_clusters": [
+        "benchmarks"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.4,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2504.04808 p.12",
+        "arXiv:2603.29399 p.1",
+        "arXiv:2603.29399 p.2",
+        "arXiv:2603.29399 p.9",
+        "arXiv:2610.11482 p.4",
+        "arXiv:2507.01599 p.7",
+        "arXiv:2610.23506 p.9",
+        "arXiv:2610.23506 p.2"
+      ],
+      "answer": "В области data engineering:\n- ELT-Bench: оценивает агентов на end-to-end задачах ELT-пайплайнов (извлечение, загрузка, dbt-трансформации), включая настройку источников и оркестрацию загрузки [arXiv:2504.04808 p.12], [arXiv:2504.04808 p.12].\n- ELT-Bench-Verified: исправленная версия ELT-Bench с аудитом качества, снижающая артефакты оценки [arXiv:2603.29399 p.1], [arXiv:2603.29399 p.2], [arXiv:2603.",
+      "answer_full": "В области data engineering:\n- ELT-Bench: оценивает агентов на end-to-end задачах ELT-пайплайнов (извлечение, загрузка, dbt-трансформации), включая настройку источников и оркестрацию загрузки [arXiv:2504.04808 p.12], [arXiv:2504.04808 p.12].\n- ELT-Bench-Verified: исправленная версия ELT-Bench с аудитом качества, снижающая артефакты оценки [arXiv:2603.29399 p.1], [arXiv:2603.29399 p.2], [arXiv:2603.29399 p.9].\n- TPC-DI: отраслевой ETL-бенчмарк, не ориентирован на AI-агентов и следует ETL, а не ELT [arXiv:2603.29399 p.9].\n- Специализированный бенчмарк по мобильным data engineering-воркфлоу: оценивает воспроизводимые инженерные задачи и валидность артефактов [arXiv:2610.11482 p.4].\n- Data skill-based бенчмарк: адаптивно генерирует кейсы по «навыкам данных» для более широкого покрытия сценариев [arXiv:2507.01599 p.7].\n\nВ области ML engineering:\n- MLOps-Bench: оценивает агентов на production-ориентированных MLOps-задачах в реальных репозиториях (data pipelines, feature engineering, обучение, serving, мониторинг, CI/CD, governance) [arXiv:2610.23506 p.9], [arXiv:2610.23506 p.2].\n- Сравнительный контекст ML-бенчмарков: упоминаются ML-AgentBench, DSBench, MLE-bench, ML-Bench, ML-Dev-Bench как релевантные для ML-инженерии [arXiv:2610.23506 p.2].",
+      "absence_retried": false,
+      "context_docs": 10,
+      "context": [
+        {
+          "doc_id": "2504.04808",
+          "page": 12,
+          "title": "ELT-Bench: An End-to-End Benchmark for Evaluating AI Agents on ELT Pipelines",
+          "section": "CONCLUSION",
+          "text": "extensively studied over decades [51], while the rise of cloud data warehousing has driven the increasing adoption of ELT pipelines [16, 36, 48, 52]. Early research mainly focus on conceptual modeling for ETL processes [35, 55, 57]. More recent efforts have aimed at automating various stages of ETL and ELT pipelines to minimize engineering effort, including Semantic Web-based approaches for attribute mapping [53], template-driven automatic data loading [6], and machine learning-based data integration [37]. In this work, we introduce ELT-Bench, a benchmark designed to facilitate the development of AI agents capable of automating ELT pipeline construction, thus reducing manual effort."
+        },
+        {
+          "doc_id": "2504.04808",
+          "page": 12,
+          "title": "ELT-Bench: An End-to-End Benchmark for Evaluating AI Agents on ELT Pipelines",
+          "section": "CONCLUSION",
+          "text": "from 15% to 0% for GPT-4o. Claude-3.5-Sonnet and GPT-4o rely not only on memorized knowledge but also on their reasoning abilities to complete tasks. RELATED WORK CONCLUSION We introduce ELT-Bench, a comprehensive end-to-end benchmark specifically designed for real-world ELT pipeline tasks in the data engineering domain. ELT-Bench aims to replicate realistic scenarios by providing environments for diverse data sources and integrating widely adopted data tools. The benchmark presents a substantial challenge, as the top-performing agent, Spider-Agent Claude-3.7Sonnet, correctly generates data models in only 3.9% of cases. This performance gap highlights significant opportunities for future res"
+        },
+        {
+          "doc_id": "2603.29399",
+          "page": 1,
+          "title": "ELT-Bench-Verified: Benchmark Quality Issues Underestimate AI Agent Capabilities",
+          "section": "INTRODUCTION",
+          "text": "ground-truth revisioning. Re-evaluating on ELT-Bench-Verified yields a significant further improvement attributable entirely to benchmark correction. Our results demonstrate that both rapid model improvement and benchmark quality issues contributed to a substantial underestimation of agent capabilities in the original evaluation. More broadly, our findings echo recent observations of pervasive annotation errors in textto-SQL benchmarks, suggesting that benchmark quality issues are a systemic problem across data engineering evaluation. Systematic quality auditing should become standard practice, especially for benchmarks that evaluate complex, multi-step agentic tasks. We release ELT-Bench-Ve"
+        },
+        {
+          "doc_id": "2610.16919",
+          "page": 1,
+          "title": "ML Engineering Agents - A Data Management Perspective",
+          "section": "",
+          "text": "ML Engineering Agents – A Data Management Perspective Arnab Phani, Elias Strauss, Tim Schuster, and Sebastian Schelter BIFOLD & TU Berlin, Germany {arnab.phani, elias.strauss, tim.schuster}@tu-berlin.de, schelter@tu-berlin.de Abstract Machine learning engineering (MLE) agents are emerging as a new paradigm for automating end-to-end ML pipeline development. Using large language models for code generation and predictive performance as a machine-gradable feedback signal, these agents iteratively synthesize, execute, and refine pipeline code. Yet current systems are largely evaluated on pre-built, single-table benchmarks that abstract away key data management challenges. This tutorial introduces"
+        },
+        {
+          "doc_id": "2603.29399",
+          "page": 2,
+          "title": "ELT-Bench-Verified: Benchmark Quality Issues Underestimate AI Agent Capabilities",
+          "section": "REVISITING ELT-BENCH",
+          "text": "validated by three independent annotators (Fleiss’ 𝜅 = 0.85), our investigation uncovers pervasive evaluation issues: 82.7% of these 81 tasks contain at least one benchmark-attributable error. At a finer granularity, each task comprises multiple columns that are evaluated independently; at this column level, 33.0% of all mismatches are benchmark-attributable rather than genuine agent failures. These errors range from ambiguous task specifications and overly rigid evaluation scripts to mathematically incorrect ground-truth values (Table 1, Figure 1). To establish a reliable measure of AI capabilities in data engineering, we introduce a two-stage Auditor-Corrector framework (Figure 5)—a genera"
+        },
+        {
+          "doc_id": "2309.07067",
+          "page": 9,
+          "title": "Data Pipeline Quality: Influencing Factors, Root Causes of Data-related Issues, and Processing Problem Areas for Developers",
+          "section": "3. Research procedure",
+          "text": "Experiences & Guidelines. There is a large volume of literature providing frameworks [53, 54], guidelines [55, 56], or architectures [57, 58] to foster the development and use of data pipelines. While many contributions focused on specific application domains, e.g., manufacturing [59, 60], others took a more generic approach [61, 21]. Further, there are a number of studies that share experiences (e.g., lessons learned, challenges) about engineering data pipelines [62, 63, 7]. Quality aspects. Research providing a comprehensive overview of the quality aspects of data pipelines is rare. The studies available mostly focus on specific quality characteristics of pipelines, for example, performanc"
+        },
+        {
+          "doc_id": "2610.11482",
+          "page": 4,
+          "title": "Evaluating Local Language Model Agents for Data Engineering: An Empirical Software Engineering Study of Mobility Workflows",
+          "section": "",
+          "text": "to decide when and how to call external APIs, including calculators, retrieval systems, translation systems, and calendars [7]. These works motivate the comparison between one-shot generation and tool-mediated interaction to determine whether tool-usage improves performance in tasks related to mobility data engineering. Broader agent benchmarks evaluate language models in interactive environments. AgentBench proposed a multi-environment benchmark for assessing language models as agents in open-ended, multi-turn settings [11]. Such work is important for evaluating planning and decision making, but it typically emphasizes general-purpose agency across heterogeneous environments. In contrast, t"
+        },
+        {
+          "doc_id": "2603.29399",
+          "page": 9,
+          "title": "ELT-Bench-Verified: Benchmark Quality Issues Underestimate AI Agent Capabilities",
+          "section": "RELATED WORK",
+          "text": "suring progress in SQL generation, but they evaluate only the transformation stage in isolation, assuming data is already available in queryable form. The extraction, loading, and tool configuration stages that precede transformation in real ELT workflows fall outside their scope. TPC-DI [15], the industry-standard benchmark for data integration, covers the full ETL workflow but was designed for traditional data integration systems rather than AI agents and follows the ETL (transformbefore-load) paradigm rather than modern ELT. ELT-Bench [10] addresses this gap as the first benchmark specifically designed to evaluate AI agents on end-to-end ELT pipeline construction. By requiring agents to c"
+        },
+        {
+          "doc_id": "2610.23506",
+          "page": 9,
+          "title": "MLOps-Bench: Benchmarking AI Agents on Production ML Engineering in Real Repositories",
+          "section": "3.8.2 Test measure generalizable behavior",
+          "text": "agent Sonnet frequently breaks package structure and imports, whereas Base Agent GPT 5.2 more often returns plausible but semantically insufficient patches that pass some tests but miss full task correctness. Summary with respect to the research questions. For RQ1, current agents can solve a non-trivial fraction of repository-native MLOps tasks, but the best system completes only 31.2% of evaluation tasks. For RQ2, performance varies across lifecycle stages, showing that aggregate scores hide stage-specific strengths and weaknesses. For RQ3, the gap between task completion and test pass rate, together with the error analysis, shows that many patches are partially correct but behaviorally inc"
+        },
+        {
+          "doc_id": "2507.01599",
+          "page": 7,
+          "title": "Data Agent: A Holistic Architecture for Orchestrating Data+AI Ecosystems",
+          "section": "",
+          "text": "cience can further enhance the agent profile by executing the benchmark, thereby improving the accuracy of agent selection and pipeline orchestration. Once integrated, the new agent can seamlessly collaborate with existing agents within our multi-agent pipeline orchestration framework. 3.2 Data Agent Benchmarking Given the wide range of data science tasks across diverse application domains, existing benchmarks are typically constrained to a limited set of pre-defined task types [26, 27], and thus poorly evaluate data agents in more flexible use cases. To address this limitation, we introduce a data skill-based benchmark, which can adaptively create test cases to cover different data science "
+        },
+        {
+          "doc_id": "2508.02744",
+          "page": 20,
+          "title": "Large Language Model-based Data Science Agent: A Survey",
+          "section": "MCTS",
+          "text": "al. [2023] and DSBench Jing et al. [2024] assess core analytical skills across preprocessing, modeling, feature engineering, and multimodal reasoning. Other benchmarks specialize in particular workflow stages, such as visualization in MatPlotAgent-Bench Yang et al. [2024b] or geospatial analysis in GeoAgent-Bench Liao et al. [2024]. Domain-focused benchmarks, such as FoodPuzzle Huang et al. [2024b], GenoTEX Liu and Wang [2024], or AgentClinic Schmidgall et al. [2024], measure scientific and data-driven reasoning under discipline-specific constraints. In addition, TheAgentCompany Xu et al. [2024] provides a practical evaluation framework covering end-to-end automation tasks in corporate envir"
+        },
+        {
+          "doc_id": "2510.09721",
+          "page": 2,
+          "title": "A Comprehensive Survey on Benchmarks and Solutions in Software Engineering of LLM-Empowered Agentic System",
+          "section": "PR, CG, SE",
+          "text": "mensions: Solutions and Benchmarks. We also provide a pipeline to illustrate the whole process of LLMempowered software from raw data to applications. To summarize, we provide our contributions as follows: Comprehensive taxonomy bridging benchmarks and solutions: We provide the first comprehensive taxonomy that systematically organizes 150+ recent papers in LLMempowered software engineering, uniquely connecting evaluation benchmarks with their corresponding solution approaches. Unlike existing surveys that treat these aspects separately, our framework categorizes solutions into prompt-based, fine-tuning-based, and agent-based paradigms while simultaneously mapping them to relevant benchmarks"
+        },
+        {
+          "doc_id": "2605.17281",
+          "page": 2,
+          "title": "ContractBench: Can LLM Agents Preserve Observation Contracts?",
+          "section": "",
+          "text": "Several benchmarks now ground agent evaluation in real APIs, codebases, and user interactions: web navigation [Zhou et al., 2024], software engineering [Jimenez et al., 2024, Merrill et al., 2026], general tool use [Qin et al., 2024, Liu et al., 2024], user interaction under domain-specific policies [Yao et al., 2025], and multi-constraint planning [Xie et al., 2024]. In these benchmarks, the intermediate steps of a multi-step task do not impose constraints on the steps that follow: a tool output is information for the agent’s next decision, and the agent can paraphrase, summarize, or even lose it without penalty so long as the workflow reaches the right end state. Real API workflows behave "
+        },
+        {
+          "doc_id": "2610.23506",
+          "page": 2,
+          "title": "MLOps-Bench: Benchmarking AI Agents on Production ML Engineering in Real Repositories",
+          "section": "MLO PS -B ENCH",
+          "text": "o-E Tra in Fea tu Exe Rep nd End -t ing Mon itor ng Mod el S ervi Mod ing Dat MLAgentBench (Huang et al., 2024a) cuti DSBench (Jing et al., 2024) Benchmark o-gr oun l Ev al. re E ng. on-b ased ded Figure 1: MLO PS -B ENCH construction and evaluation pipeline. Starting from a real ML repository, the generator freezes a source snapshot, extracts lifecycle evidence, synthesizes a repository-native MLOps task, constructs oracle and buggy patches, generates behavioral tests, and scores agents by applying their patches to the frozen repository. MLE-bench (Chan et al., 2024) ML-Bench (Tang et al., 2023) ML-Dev-Bench (Padigela et al., 2025) MLO PS -B ENCH Table 1: Comparison of ML-agent and ML-engin"
+        }
+      ],
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "B06",
+      "category": "broad_reliability",
+      "expect_refusal": false,
+      "query": "why multi-agent LLM systems fail failure modes reliability",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2503.13657",
+      "queries": [
+        "LLM agent failure modes breakdown causes error taxonomy fault patterns",
+        "LLM agent failure modes taxonomy and classification",
+        "LLM agent brittleness causes prompt drift and context loss"
+      ],
+      "plan_source": "cache",
+      "expected_clusters": [
+        "reliability"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.5,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2602.09937 p.1",
+        "arXiv:2503.13657 p.9",
+        "arXiv:2510.04023 p.17",
+        "arXiv:2601.18119 p.4",
+        "arXiv:2602.09937 p.3",
+        "arXiv:2603.29399 p.10",
+        "arXiv:2610.11482 p.26",
+        "arXiv:2503.13657 p.5",
+        "arXiv:2607.16161 p.4"
+      ],
+      "answer": "LLM-агенты ломаются по причинам, которые выходят за рамки ограничений отдельной модели и часто коренятся в архитектуре системы, координации и взаимодействии со средой. Известные режимы отказов можно сгруппировать по нескольким уровням.\n\n# Причины отказов\n- Доминирующие режимы отказов часто происходят из-за самого фреймворка агента, а не из-за ограничений модели. Например, в задачах анализа первопр",
+      "answer_full": "LLM-агенты ломаются по причинам, которые выходят за рамки ограничений отдельной модели и часто коренятся в архитектуре системы, координации и взаимодействии со средой. Известные режимы отказов можно сгруппировать по нескольким уровням.\n\n# Причины отказов\n- Доминирующие режимы отказов часто происходят из-за самого фреймворка агента, а не из-за ограничений модели. Например, в задачах анализа первопричин (RCA) в облачных системах основные сбои являются общими для всех моделей и архитектурными [arXiv:2602.09937 p.1].\n- Улучшения базовых моделей недостаточны для решения всех проблем; ключевую роль играет системный дизайн и организационная структура взаимодействия агентов [arXiv:2503.13657 p.9].\n- Многие критические сбои в агентах для Data Science происходят не из-за неверных рассуждений агента, а из-за свойств самих данных: агенты неверно интерпретируют схемы, типы столбцов или структуры пропущенных значений [arXiv:2510.04023 p.17] [arXiv:2601.18119 p.4].\n\n# Режимы отказов (таксономии)\n## Внутриигровые (Intra-Agent) и рассудочные\n- Галлюцинации в интерпретации данных — наиболее частый сбой (71.2% случаев в одном исследовании), наблюдаемый на всех этапах диагностики [arXiv:2602.09937 p.3].\n- Неполное исследование (Incomplete exploration) — агент не проверяет все релевантные компоненты или KPI [arXiv:2602.09937 p.3].\n- Ошибки в SQL-логике (33.5% ошибок) и выборе типа JOIN (23.8%) — агенты понимают задачу, но неверно конструируют SQL-запросы [arXiv:2603.29399 p.10].\n- Ошибки форматирования и недостаточная финальная валидация — артефакт (файл, отчёт) создан, но нарушает синтаксические или структурные требования [arXiv:2610.11482 p.26].\n- Ошибки семантического заземления и намерения в визуализациях — выбор неподходящего типа графика или создание синтаксически корректного, но аналитически неверного результата [arXiv:2510.04023 p.17].\n\n## Межагентные (Inter-Agent)\n- Несоблюдение спецификации роли (11.5%), повторение шагов (6.54%), потеря истории диалога (8.64%) [arXiv:2503.13657 p.5].\n- Игнорирование ввода другого агента, утаивание информации, рассогласование между рассуждением и действием [arXiv:2503.13657 p.5].\n- Сбои в коммуникации могут быть уменьшены (до 15 процентных пунктов) за счёт обогащения протоколов межагентного общения [arXiv:2602.09937 p.1].\n\n## Взаимодействие со средой и инфраструктурой\n- Сбои при взаимодействии агента со средой (Agent-Environment interaction) являются отдельным классом в таксономии из 12 типов ошибок для RCA [arXiv:2602.09937 p.3].\n- В инфраструктурном контексте выделяют шесть классов неисправностей, полученных из анализа производственных инцидентов, которые описывают паттерны распространения сбоев [arXiv:2607.16161 p.4].",
+      "absence_retried": false,
+      "context_docs": 10,
+      "context": [
+        {
+          "doc_id": "2503.13657",
+          "page": 4,
+          "title": "Why Do Multi-Agent LLM Systems Fail?",
+          "section": "HE, LA",
+          "text": "nterest in LLM agents, dedicated research systematically characterizing their failure modes remains limited, particularly for MAS. While Bansal et al. [37] catalogs challenges in human-agent interaction, our contribution focuses specifically on failures within autonomous MAS execution. Other related work includes taxonomies for evaluating multi-turn LLM conversations [38] or specific capabilities like code generation [39]. These differ significantly from our goal of developing a generalizable failure taxonomy for multi-agent interactions and coordination. Further related efforts aim to improve MAS through different approaches. AgentEval [40] proposes a framework using LLM agents to define an"
+        },
+        {
+          "doc_id": "2602.09937",
+          "page": 1,
+          "title": "Why Do AI Agents Systematically Fail at Cloud Root Cause Analysis?",
+          "section": "",
+          "text": "level analysis methodology and a taxonomy of 12 pitfall types that enables systematic diagnosis of RCA agent failures beyond outcome-based evaluation. • An empirical analysis showing that the dominant failure modes are shared across all models and originate from the agent framework rather than model limitations. • Controlled mitigation experiments showing that enriched inter-agent communication produces consistent performance gains, while prompt-level interventions alone do not resolve the identified pitfalls. Abstract Failures in large-scale cloud systems incur substantial financial losses, making automated Root Cause Analysis (RCA) essential for operational stability. Recent efforts levera"
+        },
+        {
+          "doc_id": "2503.13657",
+          "page": 9,
+          "title": "Why Do Multi-Agent LLM Systems Fail?",
+          "section": "MAST",
+          "text": "ss rates can obscure the specific impacts of optimizations. MAST addresses this by providing a structured vocabulary for systematic failure breakdown. Using our LLM annotator with MAST, developers can obtain quantitative analyses of failure profiles for specific systems. We demonstrate MAST’s practical usage in guiding MAS improvement in our case studies (Appendix H). The Failure Mode breakdown analysis (Appendix H.3) shows which failure modes were mitigated and reveals any resulting trade-offs. This granular view, moving beyond aggregate metrics, is crucial for understanding why an intervention works and for iterating effectively towards more robust systems. 5.3 Beyond Model Capabilities: T"
+        },
+        {
+          "doc_id": "2602.09937",
+          "page": 3,
+          "title": "Why Do AI Agents Systematically Fail at Cloud Root Cause Analysis?",
+          "section": "",
+          "text": "nto mutually exclusive categories and repeated the analysis with binary diagnostic questions such as “Did the agent skip a relevant KPI & Component?”. The resulting taxonomy of 12 pitfall types is presented in Table 2. cover major providers. Solar Pro 2 represents a compact scale, and GPT-OSS 120B serves as an open-weight alternative. Table 3 presents the distribution of the identified pitfalls across 1,675 agent executions of five LLM models, sorted by overall frequency. To capture the full spectrum of architectural failure modes, we record every pitfall observed per execution rather than assigning each execution to a single category, as recording only one dominant pitfall would obscure the"
+        },
+        {
+          "doc_id": "2503.13657",
+          "page": 5,
+          "title": "Why Do Multi-Agent LLM Systems Fail?",
+          "section": "MAST",
+          "text": "Inter-Agent Conversation Stages Execution Pre Execution Failure Categories Post Execution Failure Modes (15.2%) 1.1 Disobey Task Specification Poor Specification (System Design) (1.57%) 1.2 Disobey Role Specification (11.5%) 1.3 Step Repetition (6.54%) 1.5 Unaware of Termination Conditions 2.1 Conversation Reset (5.50%) (2.09%) 2.2 Fail to Ask for Clarification Inter-Agent Misalignment (Agent Coordination) 2.3 Task Derailment (5.50%) 2.5 Ignored Other Agent’s Input Inter-Annotator Agreement MAS Trace Collections Development of Failure Taxonomy 31.41% (6.02%) 2.4 Information Withholding 2.6 Reasoning-Action Mismatch Failure Identification 37.17% (2.36%) 1.4 Loss of Conversation History (8.64%"
+        },
+        {
+          "doc_id": "2602.09937",
+          "page": 1,
+          "title": "Why Do AI Agents Systematically Fail at Cloud Root Cause Analysis?",
+          "section": "",
+          "text": "l answer correctness without revealing why the agent’s reasoning failed. This paper presents a process-level failure analysis of LLM-based RCA agents. We execute the full OpenRCA benchmark across five LLM models, producing 1,675 agent runs, and classify observed failures into 12 pitfall types across intra-agent reasoning, inter-agent communication, and agent-environment interaction. Our analysis reveals that the most prevalent pitfalls, notably hallucinated data interpretation and incomplete exploration, persist across all models regardless of capability tier, indicating that these failures originate from the shared agent framework rather than from individual model limitations. Controlled mi"
+        },
+        {
+          "doc_id": "2607.16161",
+          "page": 4,
+          "title": "Adaptive Fault Injection Planning for Multi-Layer Self-Healing AI Infrastructure",
+          "section": "III. M ETHODOLOGY",
+          "text": "straction models in fault injection surveys [10]. However, their combination for validating self-healing infrastructure is novel. III. M ETHODOLOGY A. Coverage Model 1) Fault Taxonomy: We derive six fault classes (P) from production incident analysis through a hybrid approach, as shown in Table III. First, we apply hierarchical clustering on the ticket data using repair-action co-occurrence vectors, yielding 11 initial clusters. Second, a panel of three domain experts consolidates these into 6 classes based on propagationpattern similarity and operational interpretability. For example, three firmware-related clusters with different root causes but identical L2-to-L3 propagation patterns are "
+        },
+        {
+          "doc_id": "2510.04023",
+          "page": 17,
+          "title": "LLM-Based Data Science Agents: A Survey of Capabilities, Challenges, and Future Directions",
+          "section": "AGENTIC CAPABILITIES ACROSS THE DATA SCIENCE LIFECYCLE",
+          "text": "LLM-Based Data Science Agents: A Survey of Capabilities, Challenges, and Future Directions XXX:17 Despite this progress, visualization agents exhibit three persistent failure modes [135]. First, semantic grounding errors: agents select inappropriate chart types such as pie charts for temporal trends or apply logarithmic scales to count data, distorting interpretation. Second, visual fidelity issues: outputs contain truncated labels, overlapping annotations, or missing legends that render charts unreadable without manual correction. Third, intent misalignment: generated visualizations may be syntactically correct but fail to address the user’s analytical goal, such as producing distribution p"
+        },
+        {
+          "doc_id": "2607.02882",
+          "page": 10,
+          "title": "Diagnosis-Driven Automatic Repair for Agentic Workflow via Symbolic Inference",
+          "section": "VIII. R ELATED W ORK",
+          "text": "is the cornerstone of diagnosing and distributed across all major workflow components, indicating improving LLM-based agent systems. Deshpande et al. [45] that failures can arise from diverse parts of agentic workflows introduced a dataset and error taxonomy for evaluating agent rather than being concentrated in a single node category. This traces, showing that current LLMs failed significantly at result highlights the necessity of diagnosis and repair techniques automated debugging. Current research on failure attribution in that can reason over heterogeneous workflow components and LLM-based agent systems can be broadly categorized into four support diverse repair operations. types: patter"
+        },
+        {
+          "doc_id": "2508.02744",
+          "page": 21,
+          "title": "Large Language Model-based Data Science Agent: A Survey",
+          "section": "MCTS",
+          "text": "earlier, many high-impact failures in LLM-based data science agents originate not from the agent’s reasoning, but from properties of the data itself. Agents frequently misinterpret irregular schemas, treat categorical columns as numerical, overlook missing-value structures that distort statistical estimates, or apply methods incompatible with the underlying distribution. Current reflection mechanisms are blind to such data issues: they only inspect the agent’s generated text or code, leaving foundational data errors undetected. This limitation explains why agents often produce “correctly reasoned” but fundamentally invalid analytical results. Future research should therefore develop data-cen"
+        },
+        {
+          "doc_id": "2608.01955",
+          "page": 9,
+          "title": "Agentic Self-Healing for Data and AI Pipelines: An Affordable Vendor-Agnostic Architecture using Open-Source Software",
+          "section": "",
+          "text": "matchers, and risk classifications that recognize known failure signatures and route them directly to a proven remediation without any LLM call (P3). Only incidents the rules cannot resolve—ambiguous evidence, novel symptoms, cross-system failures—are escalated to four cooperating LLM agents, each an LLM invocation with taskspecific tools and prompts following the reason-and-act pattern [9]. The four agents have deliberately separate responsibilities: • The triage agent decides whether related alerts belong to a single incident, classifies the failure against the taxonomy of Section 2.1, estimates blast radius from lineage (which downstream assets and consumers are affected), and assigns sev"
+        },
+        {
+          "doc_id": "2603.29399",
+          "page": 10,
+          "title": "ELT-Bench-Verified: Benchmark Quality Issues Underestimate AI Agent Capabilities",
+          "section": "7.1 The Evolving Landscape of ELT Automation",
+          "text": "y deploy agents for the EL stage and for transformation tasks with clear, unambiguous specifications. Where agents struggle: recurring error patterns. Our taxonomy reveals that agent failures are heavily concentrated in two categories: Flawed SQL Logic (33.5% of all errors) and JOIN Type Errors (23.8%), which together account for 57.3% of all agent-attributable failures. Importantly, these are not failures of task comprehension—agents generally understand what to compute—but rather failures of SQL construction. By contrast, domain knowledge gaps account for only 2.4% of errors, indicating that semantic understanding is rarely the bottleneck. A detailed examination of the 660 column-level err"
+        },
+        {
+          "doc_id": "2601.18119",
+          "page": 4,
+          "title": "Beyond Text-to-SQL: Can LLMs Really Debug Enterprise ETL SQL?",
+          "section": "SELECT",
+          "text": "atomic faults (e.g., mismatched column counts). This taxonomy organizes common failure patterns and forms a bug library of realistic error templates. The library underpins our controlled bug-injection process (Section 3.3), ensuring that Squirrel Benchmark captures authentic SQL error modes. Table 4 and 3 report the distribution of bug types. 3. SQL Synthesis. Given (Ii , Si , AST(qi ), St , σt ), the LLM generates a new SQL script qt that preserves the complexity of the seed SQL scripts while adapting to the new schema and scenario. This ensures that synthesized queries remain realistic, non-trivial, and representative of enterprise workloads. 4. Execution-based Validation. To ensure the co"
+        },
+        {
+          "doc_id": "2610.11482",
+          "page": 26,
+          "title": "Evaluating Local Language Model Agents for Data Engineering: An Empirical Software Engineering Study of Mobility Workflows",
+          "section": "GPT-OSS",
+          "text": "The failure taxonomy is consistent with this view: stronger local agents fail less often because of interface-level breakdowns and more often because of task-specific reasoning, validation, or fixture-grounding mistakes. The format-error pattern adds a useful nuance to this interpretation. Once a model can operate the workspace loop, the remaining failure mode is not always incorrect reasoning in the narrow sense; it can also be insufficient final validation of otherwise plausible artifacts. The Qwen 3.5 35B-A3B failures illustrate this point: several attempts reached submission with files or reports in the expected location, but the artifacts still violated parser-level or section-level req"
+        }
+      ],
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "B07",
+      "category": "broad_oracle",
+      "expect_refusal": false,
+      "query": "oracle expected solution test oracle verification benchmark",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5,
+      "first_rank": 2,
+      "top_doc": "2506.18951",
+      "queries": [
+        "oracle expected solution test oracle verification oracle database sql dialect",
+        "test oracle oracle strength program repair evaluation",
+        "diagnosis mitigation oracle AIOpsLab expected solution workflow verification"
+      ],
+      "plan_source": "profile",
+      "expected_clusters": [
+        "oracle_ground_truth",
+        "oracle_repair"
+      ],
+      "cluster_coverage@5": 0.5,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.7,
+      "refused": false,
+      "citation_validity": 0.8,
+      "citations": [
+        "arXiv:2610.23506 p.5",
+        "arXiv:2605.17281 p.5",
+        "arXiv:2510.24145 p.9",
+        "arXiv:2506.23749 p.41",
+        "arXiv:2610.02363 p.2",
+        "arXiv:2610.02363 p.4",
+        "arXiv:2506.18951 p.16",
+        "arXiv:2506.18951 p.4"
+      ],
+      "answer": "Термин «оракул» в предоставленных фрагментах используется в нескольких смыслах, включая омоним — название СУБД.\n\n1. **Оракул как эталонное решение (expected solution/oracle patch)**\nЭто каноническая, заведомо корректная реализация или патч, с которым сравниваются решения, сгенерированные LLM-агентами. Он служит для валидации и регрессионного тестирования.\n> *«MLOps-Bench генерирует oracle solution",
+      "answer_full": "Термин «оракул» в предоставленных фрагментах используется в нескольких смыслах, включая омоним — название СУБД.\n\n1. **Оракул как эталонное решение (expected solution/oracle patch)**\nЭто каноническая, заведомо корректная реализация или патч, с которым сравниваются решения, сгенерированные LLM-агентами. Он служит для валидации и регрессионного тестирования.\n> *«MLOps-Bench генерирует oracle solution как одну из допустимых реализаций контракта бенчмарка... Oracle — это артефакт осуществимости и валидации, а не единственное допустимое решение»* [arXiv:2610.23506 p.5].\n> *«Каждый тест CONTRACT BENCH поставляется с oracle solution, который выполняет правильную последовательность вызовов API... Oracle-решения служат для регрессионных тестов во время создания задач»* [arXiv:2605.17281 p.5].\n\n2. **Оракул для диагностики и устранения (diagnosis/mitigation oracle)**\nЭто компонент, который проверяет, была ли проблема (сбой, неисправность) правильно диагностирована или устранена агентом. Он оценивает конечное состояние системы.\n> *«Mitigation Oracle... проверяет, устранена ли целевая неисправность и восстановилось ли целевое состояние системы до здорового»*.\n> *«В традиционных операциях... OpsAgent сократил [время] до 126 секунд. Рутинные и локализованные инциденты составляли ~70% всех инцидентов»* [arXiv:2510.24145 p.9]. (Контекст верификации отчёта о корневой причине).\n\n3. **Оракул как тестовый оракул (test oracle/oracle strength)**\nЭто механизм, определяющий, является ли поведение системы правильным. В контексте оценки LLM-агентов упоминается «сила оракула» (*oracle strength*), которая влияет на надёжность оценки.\n> *«Слабые тестовые наборы позволяют патчу пройти, если все тесты успешны... Это приводит к переобучению патча... когда LLM генерирует правдоподобный патч, который проходит все доступные тесты, но всё ещё содержит скрытые дефекты»* [arXiv:2506.23749 p.41].\n\n4. **Оракул как оценщик/градуировщик (oracle как grader)**\nЭто автоматизированный компонент бенчмарка, который выставляет оценку (вердикт) на основе выполнения и сравнения результатов с эталоном.\n> *«Оракул детерминирован: final_state(pipeline, schedule) = batch_recompute(complete logical log)... Оракул — это перекалькуляция, а не классификация безопасно/небезопасно»* [arXiv:2610.02363 p.2].\n> *«Все 28 041 оцениваемых вердикта перепроверены из сохранённых артефактов с нулевым несовпадением»* [arXiv:2610.02363 p.4].\n\n5. **Oracle как омоним (система управления базами данных)**\nВ предоставленных фрагментах «Oracle» упоминается исключительно как название конкретной СУБД, используемой в тестовых окружениях.\n> *«Базы данных, используемые в настройке, включают:... Oracle 19.3.0 Developer Edition»* [arXiv:2506.18951 p.16].\n> *«Мы переносим их исходные схемы SQLite в PostgreSQL, MySQL, SQL Server и Oracle, четыре широко используемых промышленных диалекта»* [arXiv:2506.18951 p.4].",
+      "absence_retried": false,
+      "context_docs": 10,
+      "context": [
+        {
+          "doc_id": "2506.18951",
+          "page": 16,
+          "title": "SWE-SQL: Illuminating LLM Pathways to Solve User SQL Issues in Real-World Applications",
+          "section": "19.3.0 Developer Edition",
+          "text": "Environment Setup Details A.1 SQL Dialects Implementation For the implementation of SQL dialects, we set up a sandbox environment using Docker2 containers. This environment consists of four database containers and one evaluation container, all managed via a ’docker-compose.yml’ configuration. The databases used in this setup include: Table 5: SQL Dialects used in BIRD-CRITIC. Dialect Version URL PostgreSQL MySQL Microsoft SQL Server Oracle 14.12 8.4 Community Edition 19.3.0 Developer Edition https://www.postgresql.org/ https://www.mysql.com/ https://www.microsoft.com/sql-server https://www.oracle.com/database/ Each of these databases is deployed in its own container, ensuring isolation and c"
+        },
+        {
+          "doc_id": "2610.23506",
+          "page": 5,
+          "title": "MLOps-Bench: Benchmarking AI Agents on Production ML Engineering in Real Repositories",
+          "section": "6. Agent evaluation on production-oriented",
+          "text": "lly. The technical context points to relevant components and current behavior. The requirement states the desired behavioral change in testable terms. The constraints specify repository conventions, allowed modification surfaces, Oracle, Buggy Baseline, and Tests After a problem is accepted, MLO PS -B ENCH generates an oracle solution as one valid implementation of the benchmark contract. Oracle generation localizes the edit surface, applies the smallest native patch that satisfies the requirement, and records a rationale linking each changed file to the business motivation, technical context, and stage contract. The oracle is therefore a feasibility and validation artifact, not the only acc"
+        },
+        {
+          "doc_id": "2605.17281",
+          "page": 5,
+          "title": "ContractBench: Can LLM Agents Preserve Observation Contracts?",
+          "section": "OTHER",
+          "text": "dity-heavy and one integrity-heavy task that exemplify the two pressures and the corresponding agent-side strategies. Task generation and solvability. Each task is instantiated from a parameterized template that fixes the contract type, the difficulty knobs (TTL duration, rate-limit window, token length), and the validator. A single seed controls every random element (resource ordering, token content, timing jitter), so a given (template, seed) pair always produces the same task instance, and we evaluate each model on a fixed grid of 10 seeds per task. Following the verification practice of Terminal-bench, every C ONTRACT B ENCH task ships with an oracle solution that issues the correct sequ"
+        },
+        {
+          "doc_id": "2506.18951",
+          "page": 4,
+          "title": "SWE-SQL: Illuminating LLM Pathways to Solve User SQL Issues in Real-World Applications",
+          "section": "MULTI",
+          "text": "matic training shown in Appendix B.2 to promise the quality of annotation; 2) 3 senior database experts/scientists for final data collection decision. This process is visually outlined in Figure 2. Environment Setup. We leverage relational databases from the BIRD-SQL development set [24] chosen for its domain diversity across real data-science tasks (California Schools, Financial, Superheroes) and its permissive license. We migrate their original SQLite schemas to PostgreSQL, MySQL, SQL Server, and Oracle, four widely used production-grade dialects. During migration, we go beyond direct dialect translation by refining table and column names. We adjust data types and introduce guarded alterat"
+        },
+        {
+          "doc_id": "2605.07161",
+          "page": 6,
+          "title": "SREGym: A Live Benchmark for AI SRE Agents with High-Fidelity Failure Scenarios",
+          "section": "2 Misconfig",
+          "text": "erge at κ = 0.94 and retain substantial agreement K2.5 Human 0.88 0.76 with human experts (κ = 0.70 and 0.76 for GPT-5.4 and Kimi K2.5, respectively). The convergence between LLM evaluators suggests that the decision depends primarily on checklist decomposition, not the choice of LLM (a concern with single-model LLM-as-a-judge evaluation [91]). Mitigation Oracle. The mitigation oracle is problem-specific to accurately reflect whether the target failure is truly mitigated. The oracle checks whether the target fault is resolved and whether the target system has recovered to a healthy state. The mitigation oracle uses both client-side observability such as user request success rate and system-s"
+        },
+        {
+          "doc_id": "2610.02363",
+          "page": 2,
+          "title": "ArrivalBench: Agent-Generated Data Pipelines Are Correct Once and Wrong Under Time",
+          "section": "PASS",
+          "text": "e execution admits no notion of again, of late, or of out of order, so a pipeline can pass such a benchmark and corrupt a warehouse on its second day. Running it a second time on the same data is the cheapest test that would catch this, and it is the one the benchmarks skip. We ask an agent to write an incremental pipeline, then verify what it left behind rather than what it did: the artifact is re-executed, after the agent has stopped, under adversarial but replayable delivery schedules of the same logical data. The oracle is deterministic: final_state(pipeline, schedule) = batch_recompute(complete logical log) for every schedule. The right-hand side does not depend on the schedule, so any "
+        },
+        {
+          "doc_id": "2605.07161",
+          "page": 6,
+          "title": "SREGym: A Live Benchmark for AI SRE Agents with High-Fidelity Failure Scenarios",
+          "section": "2 Misconfig",
+          "text": "• Fault localization: Does the diagnosis identify the correct originating component, distinguishing it from downstream victims of cascading failures? • Fault characterization: Does the diagnosis capture the faults and concrete details (e.g., the wrong port value, a specific environment variable)? • Failure scope: Does the diagnosis avoid over- or under-attributing impact in terms of the components and symptoms? Table 2: Pairwise inter-evaluator agreement. Table 2 validates the oracle’s verdicts on a stratiJudge A Judge B Agree fied sample of 100 agent diagnosis results, independently labeled by a domain expert and scored by Sonnet-4.6 Human 0.95 0.90 two alternate LLM evaluators (GPT-5.4 and"
+        },
+        {
+          "doc_id": "2607.02882",
+          "page": 3,
+          "title": "Diagnosis-Driven Automatic Repair for Agentic Workflow via Symbolic Inference",
+          "section": "III. A PPROACH",
+          "text": "Stage 1: Failure Diagnosis Pass Structure Semantics Modified Workflow Dynamic Verification Patch Pass Verification Evidence Pre-execution Assessment Apply Symbol for Each Node Symbolic Inference Analysis Static Verification Node Asserts Failure Responsible Node Repair Patch Generation Failure Attribution Workflow & Traj Symbolic Modeling Stage 2: Workflow Repair Failure Info Consistency Offset Fail Verified Workflow Fail Re-generation Agent-Level Root Cause N Root Cause Taxonomy Root Cause N Strategy 1 Platform-Level Root Cause 1 Workflow-Level External Knowledge Root Cause 1 Root Cause 2 Retry Stage1 Strategy M Experience Pool Repair Knowledge workflow_oracle_verify_info dynamic_verify_info"
+        },
+        {
+          "doc_id": "2510.24145",
+          "page": 9,
+          "title": "OpsAgent: An Evolving Multi-agent System for Incident Management in Microservices",
+          "section": "5.1 Deployment",
+          "text": "vered to the frontline OCE, who cleaned obsolete files and expanded the available disk space on db-03, after which the service recovered successfully. (5) Since the mitigation validated the diagnosis, the confirmed case was fed back to OpsAgent for self-evolution, where it was used to improve the agents and distill reusable experience for future similar incidents. 5.3 Interpretability in Deployment 4.6 4.3 Score by whether the final validated report correctly identifies the rootcause reason and component, as verified through OCE-confirmed mitigation. This result is higher than those in Table 1 because production queries provide richer incident context (e.g., alert information) than OPENRCA ["
+        },
+        {
+          "doc_id": "2610.02363",
+          "page": 4,
+          "title": "ArrivalBench: Agent-Generated Data Pipelines Are Correct Once and Wrong Under Time",
+          "section": "PASS",
+          "text": "e-readable results file; no number below is hand-entered. 4.1 Verifying the oracle A benchmark that grades by execution is only as good as its grader. All 28,041 gradeable verdicts re-grade from stored artifacts with zero mismatches. Four cells were re-derived by hand with the oracle out of the loop, one a known failure, so the check confirms the oracle detects failure rather"
+        },
+        {
+          "doc_id": "2610.23506",
+          "page": 6,
+          "title": "MLOps-Bench: Benchmarking AI Agents on Production ML Engineering in Real Repositories",
+          "section": "3.8.2 Test measure generalizable behavior",
+          "text": "est pass rate, runtime, patch size, changed-file count, and error categories. Benchmark construction used a separate development and evaluation split. We used two repositories and 25 tasks to iterate on generation prompts, oracle construction, test construction, and executable validation checks. The reported evaluation uses the remaining 29 repositories and 187 tasks. 3.7 Dataset Statistics Overall, MLO PS -B ENCH contains 212 tasks spanning six core MLOps stages and one end-to-end MLOps flow. Each task is grounded in a repository snapshot and scored with executable tests. The benchmark includes 25 development tasks and 187 evaluation tasks. In total, it contains 636 F2P tests, 856 P2P tests"
+        },
+        {
+          "doc_id": "2501.06706",
+          "page": 3,
+          "title": "AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds",
+          "section": "AIO PS L AB",
+          "text": "AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds Microservice Slow connection Frontend Service Storage Service Agents or Human Operators Incident Detection Triage after Localization Incident Management Mitigation/ Resolution Root Cause Diagnosis Figure 1. Microservice incident and its management lifecycle. AIO PS L AB In this section, we discuss the design and implementation of AIO PS L AB and its components, as illustrated in Figure 2. 2.1 Problem Definition To support a wide range of evaluation scenarios (referred to as problems), which replicate realistic incidents within the microservice system, we first formalize an AIOps problem P as a tuple: P = ⟨T, "
+        },
+        {
+          "doc_id": "2506.23749",
+          "page": 41,
+          "title": "A Survey of LLM-based Automated Program Repair: Taxonomies, Design Paradigms, and Applications",
+          "section": "50 ExtractFix/ARVO cases",
+          "text": ", or test-execution cost, so cost reporting should include loop budget and stopping criteria rather than final accuracy alone. Evaluation reliability. The evaluation block separates scope assumptions, leakage reporting, oracle strength, and outcome comparability. Perfect fault localization, train/test splits, and singlefunction or single-hunk settings are useful for isolating specific capabilities, but they should not be taken as definitive evidence of end-to-end repair. Benchmarks may also overlap with pretraining data, which causes data leakage and inflated pass@𝑘 or task-specific repair metrics. Weak test suites let a patch pass if all tests succeed, and underspecified test suites can mis"
+        },
+        {
+          "doc_id": "2610.00648",
+          "page": 18,
+          "title": "Incident-Arena: Getting agents to the last nine of reliability",
+          "section": "C OMPARISON TABLE SOURCES",
+          "text": "aper’s description of its environment. The sources were the arXiv abstract or full text, or the SREGym and ITBench-AA leaderboards, SREGym Team, 2026; Artificial Analysis & IBM Research, 2026). Durable is marked only for an explicit timed post-fix window or restart gate: InfraBench’s Live Evaluation “continues under sustained workload or periodic probes to detect configuration drift, delayed degradation, or loss of availability” and its Restart/Durability gate checks post-restart invariants; SREGym’s mitigation oracle “checks whether the target fault is resolved and whether the target system has recovered to a healthy state” with no window described, although its load loop runs through the c"
+        }
+      ],
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "B08",
+      "category": "broad_oracle",
+      "expect_refusal": false,
+      "query": "oracle term senses test oracle oracle strength diagnosis mitigation oracle database",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2506.18951",
+      "queries": [
+        "oracle expected solution test oracle verification oracle database sql dialect",
+        "test oracle oracle strength program repair evaluation",
+        "diagnosis mitigation oracle AIOpsLab expected solution workflow verification"
+      ],
+      "plan_source": "profile",
+      "expected_clusters": [
+        "oracle_ground_truth",
+        "oracle_repair",
+        "oracle_db"
+      ],
+      "cluster_coverage@5": 0.6667,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.7,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2610.23506 p.5",
+        "arXiv:2605.07161 p.6",
+        "arXiv:2605.17281 p.5",
+        "arXiv:2610.02363 p.2",
+        "arXiv:2610.02363 p.4",
+        "arXiv:2506.23749 p.41",
+        "arXiv:2501.06706 p.3",
+        "arXiv:2506.18951 p.16",
+        "arXiv:2506.18951 p.4"
+      ],
+      "answer": "В корпусе термин «оракул» используется в нескольких смыслах, включая омоним Oracle (СУБД):\n\n- Ожидаемое решение/эталонная реализация (oracle solution/patch) — валидный эталон, сгенерированный для контракта задачи; не единственный допустимый ответ, служит для валидации и регрессии [arXiv:2610.23506 p.5]: «MLOPS-BENCH generates an oracle solution as one valid implementation… The oracle is therefore ",
+      "answer_full": "В корпусе термин «оракул» используется в нескольких смыслах, включая омоним Oracle (СУБД):\n\n- Ожидаемое решение/эталонная реализация (oracle solution/patch) — валидный эталон, сгенерированный для контракта задачи; не единственный допустимый ответ, служит для валидации и регрессии [arXiv:2610.23506 p.5]: «MLOPS-BENCH generates an oracle solution as one valid implementation… The oracle is therefore a feasibility and validation artifact, not the only acceptable solution.» [arXiv:2610.23506 p.5]\n- Диагностический/митигационный оракул — проверяет, устранена ли целевая неисправность и восстановлено ли здоровое состояние; использует клиентскую и системную наблюдаемость [arXiv:2605.07161 p.6]: «The mitigation oracle… checks whether the target fault is resolved and whether the target system has recovered to a healthy state.» [arXiv:2605.07161 p.6]\n- Тест-оракул/валидатор поведения — эталонная последовательность действий/сигнатур, с которой сравнивают агента; служит регрессионным тестом при авторинге и проверке воспроизводимости [arXiv:2605.17281 p.5]: «every CONTRACT BENCH task ships with an oracle solution that issues the correct sequence of API calls… Oracle solutions serve as regression tests… They are not exposed to the agent during model evaluation.» [arXiv:2605.17281 p.5]\n- Оракул как детерминированный вычислитель «истины» для конвейеров — детерминированная функция пересчёта по полному логическому журналу; расхождение с ней — временной дефект [arXiv:2610.02363 p.2]: «The oracle is deterministic: final_state(pipeline, schedule) = batch_recompute(complete logical log) for every schedule.» [arXiv:2610.02363 p.2]\n- Оракул как грейдер/проверка качества грейдера — механизм выставления вердиктов по артефактам; перепроверка подтверждает, что оракул обнаруживает отказы [arXiv:2610.02363 p.4]: «All 28,041 gradeable verdicts re-grade from stored artifacts with zero mismatches… so the check confirms the oracle detects failure…» [arXiv:2610.02363 p.4]\n- Сила оракула (oracle strength) — аспект оценки надёжности тестов; слабые тест-оракулы допускают «правдоподобные», но некорректные патчи [arXiv:2506.23749 p.41]: «Evaluation reliability… oracle strength… Weak test suites let a patch pass if all tests succeed…» [arXiv:2506.23749 p.41]\n- Оракул как компонент формулировки задачи в AIOps — ожидаемый эталонный результат S в формализации P=⟨T,C,S⟩ [arXiv:2501.06706 p.3]: «S represents the expected solution (oracle).» [arXiv:2501.06706 p.3]\n- Oracle (СУБД) — омоним: название системы управления базами данных, используемой в стенде наряду с PostgreSQL, MySQL, SQL Server [arXiv:2506.18951 p.16]: «Oracle 19.3.0 Developer Edition» [arXiv:2506.18951 p.16] и [arXiv:2506.18951 p.4]: «…and Oracle, four widely used production-grade dialects.» [arXiv:2506.18951 p.4]",
+      "absence_retried": false,
+      "context_docs": 10,
+      "context": [
+        {
+          "doc_id": "2506.18951",
+          "page": 16,
+          "title": "SWE-SQL: Illuminating LLM Pathways to Solve User SQL Issues in Real-World Applications",
+          "section": "19.3.0 Developer Edition",
+          "text": "Environment Setup Details A.1 SQL Dialects Implementation For the implementation of SQL dialects, we set up a sandbox environment using Docker2 containers. This environment consists of four database containers and one evaluation container, all managed via a ’docker-compose.yml’ configuration. The databases used in this setup include: Table 5: SQL Dialects used in BIRD-CRITIC. Dialect Version URL PostgreSQL MySQL Microsoft SQL Server Oracle 14.12 8.4 Community Edition 19.3.0 Developer Edition https://www.postgresql.org/ https://www.mysql.com/ https://www.microsoft.com/sql-server https://www.oracle.com/database/ Each of these databases is deployed in its own container, ensuring isolation and c"
+        },
+        {
+          "doc_id": "2610.23506",
+          "page": 5,
+          "title": "MLOps-Bench: Benchmarking AI Agents on Production ML Engineering in Real Repositories",
+          "section": "6. Agent evaluation on production-oriented",
+          "text": "lly. The technical context points to relevant components and current behavior. The requirement states the desired behavioral change in testable terms. The constraints specify repository conventions, allowed modification surfaces, Oracle, Buggy Baseline, and Tests After a problem is accepted, MLO PS -B ENCH generates an oracle solution as one valid implementation of the benchmark contract. Oracle generation localizes the edit surface, applies the smallest native patch that satisfies the requirement, and records a rationale linking each changed file to the business motivation, technical context, and stage contract. The oracle is therefore a feasibility and validation artifact, not the only acc"
+        },
+        {
+          "doc_id": "2605.17281",
+          "page": 5,
+          "title": "ContractBench: Can LLM Agents Preserve Observation Contracts?",
+          "section": "OTHER",
+          "text": "dity-heavy and one integrity-heavy task that exemplify the two pressures and the corresponding agent-side strategies. Task generation and solvability. Each task is instantiated from a parameterized template that fixes the contract type, the difficulty knobs (TTL duration, rate-limit window, token length), and the validator. A single seed controls every random element (resource ordering, token content, timing jitter), so a given (template, seed) pair always produces the same task instance, and we evaluate each model on a fixed grid of 10 seeds per task. Following the verification practice of Terminal-bench, every C ONTRACT B ENCH task ships with an oracle solution that issues the correct sequ"
+        },
+        {
+          "doc_id": "2506.18951",
+          "page": 4,
+          "title": "SWE-SQL: Illuminating LLM Pathways to Solve User SQL Issues in Real-World Applications",
+          "section": "MULTI",
+          "text": "matic training shown in Appendix B.2 to promise the quality of annotation; 2) 3 senior database experts/scientists for final data collection decision. This process is visually outlined in Figure 2. Environment Setup. We leverage relational databases from the BIRD-SQL development set [24] chosen for its domain diversity across real data-science tasks (California Schools, Financial, Superheroes) and its permissive license. We migrate their original SQLite schemas to PostgreSQL, MySQL, SQL Server, and Oracle, four widely used production-grade dialects. During migration, we go beyond direct dialect translation by refining table and column names. We adjust data types and introduce guarded alterat"
+        },
+        {
+          "doc_id": "2605.07161",
+          "page": 6,
+          "title": "SREGym: A Live Benchmark for AI SRE Agents with High-Fidelity Failure Scenarios",
+          "section": "2 Misconfig",
+          "text": "erge at κ = 0.94 and retain substantial agreement K2.5 Human 0.88 0.76 with human experts (κ = 0.70 and 0.76 for GPT-5.4 and Kimi K2.5, respectively). The convergence between LLM evaluators suggests that the decision depends primarily on checklist decomposition, not the choice of LLM (a concern with single-model LLM-as-a-judge evaluation [91]). Mitigation Oracle. The mitigation oracle is problem-specific to accurately reflect whether the target failure is truly mitigated. The oracle checks whether the target fault is resolved and whether the target system has recovered to a healthy state. The mitigation oracle uses both client-side observability such as user request success rate and system-s"
+        },
+        {
+          "doc_id": "2610.02363",
+          "page": 2,
+          "title": "ArrivalBench: Agent-Generated Data Pipelines Are Correct Once and Wrong Under Time",
+          "section": "PASS",
+          "text": "e execution admits no notion of again, of late, or of out of order, so a pipeline can pass such a benchmark and corrupt a warehouse on its second day. Running it a second time on the same data is the cheapest test that would catch this, and it is the one the benchmarks skip. We ask an agent to write an incremental pipeline, then verify what it left behind rather than what it did: the artifact is re-executed, after the agent has stopped, under adversarial but replayable delivery schedules of the same logical data. The oracle is deterministic: final_state(pipeline, schedule) = batch_recompute(complete logical log) for every schedule. The right-hand side does not depend on the schedule, so any "
+        },
+        {
+          "doc_id": "2605.07161",
+          "page": 6,
+          "title": "SREGym: A Live Benchmark for AI SRE Agents with High-Fidelity Failure Scenarios",
+          "section": "2 Misconfig",
+          "text": "• Fault localization: Does the diagnosis identify the correct originating component, distinguishing it from downstream victims of cascading failures? • Fault characterization: Does the diagnosis capture the faults and concrete details (e.g., the wrong port value, a specific environment variable)? • Failure scope: Does the diagnosis avoid over- or under-attributing impact in terms of the components and symptoms? Table 2: Pairwise inter-evaluator agreement. Table 2 validates the oracle’s verdicts on a stratiJudge A Judge B Agree fied sample of 100 agent diagnosis results, independently labeled by a domain expert and scored by Sonnet-4.6 Human 0.95 0.90 two alternate LLM evaluators (GPT-5.4 and"
+        },
+        {
+          "doc_id": "2607.02882",
+          "page": 3,
+          "title": "Diagnosis-Driven Automatic Repair for Agentic Workflow via Symbolic Inference",
+          "section": "III. A PPROACH",
+          "text": "Stage 1: Failure Diagnosis Pass Structure Semantics Modified Workflow Dynamic Verification Patch Pass Verification Evidence Pre-execution Assessment Apply Symbol for Each Node Symbolic Inference Analysis Static Verification Node Asserts Failure Responsible Node Repair Patch Generation Failure Attribution Workflow & Traj Symbolic Modeling Stage 2: Workflow Repair Failure Info Consistency Offset Fail Verified Workflow Fail Re-generation Agent-Level Root Cause N Root Cause Taxonomy Root Cause N Strategy 1 Platform-Level Root Cause 1 Workflow-Level External Knowledge Root Cause 1 Root Cause 2 Retry Stage1 Strategy M Experience Pool Repair Knowledge workflow_oracle_verify_info dynamic_verify_info"
+        },
+        {
+          "doc_id": "2510.24145",
+          "page": 9,
+          "title": "OpsAgent: An Evolving Multi-agent System for Incident Management in Microservices",
+          "section": "5.1 Deployment",
+          "text": "vered to the frontline OCE, who cleaned obsolete files and expanded the available disk space on db-03, after which the service recovered successfully. (5) Since the mitigation validated the diagnosis, the confirmed case was fed back to OpsAgent for self-evolution, where it was used to improve the agents and distill reusable experience for future similar incidents. 5.3 Interpretability in Deployment 4.6 4.3 Score by whether the final validated report correctly identifies the rootcause reason and component, as verified through OCE-confirmed mitigation. This result is higher than those in Table 1 because production queries provide richer incident context (e.g., alert information) than OPENRCA ["
+        },
+        {
+          "doc_id": "2610.02363",
+          "page": 4,
+          "title": "ArrivalBench: Agent-Generated Data Pipelines Are Correct Once and Wrong Under Time",
+          "section": "PASS",
+          "text": "e-readable results file; no number below is hand-entered. 4.1 Verifying the oracle A benchmark that grades by execution is only as good as its grader. All 28,041 gradeable verdicts re-grade from stored artifacts with zero mismatches. Four cells were re-derived by hand with the oracle out of the loop, one a known failure, so the check confirms the oracle detects failure rather"
+        },
+        {
+          "doc_id": "2610.23506",
+          "page": 6,
+          "title": "MLOps-Bench: Benchmarking AI Agents on Production ML Engineering in Real Repositories",
+          "section": "3.8.2 Test measure generalizable behavior",
+          "text": "est pass rate, runtime, patch size, changed-file count, and error categories. Benchmark construction used a separate development and evaluation split. We used two repositories and 25 tasks to iterate on generation prompts, oracle construction, test construction, and executable validation checks. The reported evaluation uses the remaining 29 repositories and 187 tasks. 3.7 Dataset Statistics Overall, MLO PS -B ENCH contains 212 tasks spanning six core MLOps stages and one end-to-end MLOps flow. Each task is grounded in a repository snapshot and scored with executable tests. The benchmark includes 25 development tasks and 187 evaluation tasks. In total, it contains 636 F2P tests, 856 P2P tests"
+        },
+        {
+          "doc_id": "2501.06706",
+          "page": 3,
+          "title": "AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds",
+          "section": "AIO PS L AB",
+          "text": "AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds Microservice Slow connection Frontend Service Storage Service Agents or Human Operators Incident Detection Triage after Localization Incident Management Mitigation/ Resolution Root Cause Diagnosis Figure 1. Microservice incident and its management lifecycle. AIO PS L AB In this section, we discuss the design and implementation of AIO PS L AB and its components, as illustrated in Figure 2. 2.1 Problem Definition To support a wide range of evaluation scenarios (referred to as problems), which replicate realistic incidents within the microservice system, we first formalize an AIOps problem P as a tuple: P = ⟨T, "
+        },
+        {
+          "doc_id": "2506.23749",
+          "page": 41,
+          "title": "A Survey of LLM-based Automated Program Repair: Taxonomies, Design Paradigms, and Applications",
+          "section": "50 ExtractFix/ARVO cases",
+          "text": ", or test-execution cost, so cost reporting should include loop budget and stopping criteria rather than final accuracy alone. Evaluation reliability. The evaluation block separates scope assumptions, leakage reporting, oracle strength, and outcome comparability. Perfect fault localization, train/test splits, and singlefunction or single-hunk settings are useful for isolating specific capabilities, but they should not be taken as definitive evidence of end-to-end repair. Benchmarks may also overlap with pretraining data, which causes data leakage and inflated pass@𝑘 or task-specific repair metrics. Weak test suites let a patch pass if all tests succeed, and underspecified test suites can mis"
+        },
+        {
+          "doc_id": "2610.00648",
+          "page": 18,
+          "title": "Incident-Arena: Getting agents to the last nine of reliability",
+          "section": "C OMPARISON TABLE SOURCES",
+          "text": "aper’s description of its environment. The sources were the arXiv abstract or full text, or the SREGym and ITBench-AA leaderboards, SREGym Team, 2026; Artificial Analysis & IBM Research, 2026). Durable is marked only for an explicit timed post-fix window or restart gate: InfraBench’s Live Evaluation “continues under sustained workload or periodic probes to detect configuration drift, delayed degradation, or loss of availability” and its Restart/Durability gate checks post-restart invariants; SREGym’s mitigation oracle “checks whether the target fault is resolved and whether the target system has recovered to a healthy state” with no window described, although its load loop runs through the c"
+        }
+      ],
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    }
+  ]
+}

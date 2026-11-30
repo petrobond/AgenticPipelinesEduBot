@@ -1,0 +1,980 @@
+{
+  "generated_at": "2026-11-30T17:38:44+00:00",
+  "corpus_version": "2026.11.29-r2",
+  "chunks": 5028,
+  "docs": 55,
+  "ask_mode": true,
+  "planner": true,
+  "absence_check": true,
+  "clusters": {
+    "verification": [
+      "2607.02882",
+      "2610.06971",
+      "2610.02363",
+      "2607.16161",
+      "2501.06706",
+      "2605.17281",
+      "2504.20093",
+      "2506.03691"
+    ],
+    "autonomy": [
+      "2608.01955",
+      "2512.23737",
+      "2605.17281",
+      "2501.06706"
+    ],
+    "economics": [
+      "2511.08042",
+      "2512.23737",
+      "2608.01955",
+      "2610.06971"
+    ],
+    "contracts": [
+      "2507.21056",
+      "2608.01955",
+      "2512.23737",
+      "2610.06971",
+      "2605.17281"
+    ],
+    "lineage": [
+      "2509.13978",
+      "2506.10770",
+      "2606.27154",
+      "2501.06706"
+    ],
+    "benchmarks": [
+      "2504.04808",
+      "2603.29399",
+      "2610.23506",
+      "2607.01647",
+      "2502.13897",
+      "2501.06706",
+      "2605.07161",
+      "2609.33023",
+      "2610.00648"
+    ],
+    "metrics": [
+      "2610.06971",
+      "2512.23737",
+      "2604.27096",
+      "2607.02882",
+      "2504.20093",
+      "2501.06706"
+    ]
+  },
+  "summary": {
+    "n": 6,
+    "recall@5": 0.8333,
+    "recall@10": 0.8333,
+    "mrr": 0.75,
+    "cluster_coverage@5": 0.8611,
+    "cluster_coverage@10": 0.9167,
+    "diversity@10": 0.6,
+    "answer_cluster_coverage": 1.0,
+    "absence_false_positive": 0.0,
+    "citation_validity": 0.9677,
+    "refusal_accuracy": 0.0,
+    "answered": 6,
+    "out_of_corpus": 0
+  },
+  "by_category": {
+    "autonomy": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.8,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    "contracts": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.5,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    "metrics": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    "risk": {
+      "n": 1,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "cluster_coverage@5": 0.6667,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.8,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    "verification": {
+      "n": 2,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.75,
+      "cluster_coverage@5": 0.75,
+      "cluster_coverage@10": 0.75,
+      "diversity@10": 0.45,
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    }
+  },
+  "questions": [
+    {
+      "id": "M01",
+      "category": "verification",
+      "expect_refusal": false,
+      "query": "verification of automated pipeline repair dynamic verification repair success rate",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5,
+      "first_rank": 2,
+      "top_doc": "2607.02882",
+      "queries": [
+        "literature automatic data pipeline repair verification effectiveness benchmark",
+        "pipeline repair verification benchmark datasets",
+        "automatic pipeline repair success metrics"
+      ],
+      "plan_source": "cache",
+      "expected_clusters": [
+        "verification"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2607.02882 p.7",
+        "arXiv:2607.02882 p.2",
+        "arXiv:2604.27096 p.14",
+        "arXiv:2604.27096 p.16",
+        "arXiv:2603.29399 p.2",
+        "arXiv:2610.06971 p.40"
+      ],
+      "answer": "В литературе автоматический ремонт пайплайна проверяют преимущественно через динамическую верификацию и метрики успешности:\n\n- Основной подход — динамическая верификация: изменённый пайплайн запускают и проверяют, проходит ли он выполнение без сбоев. Это отражено в метрике Repair Success Rate (RSR), определяемой как доля случаев, когда модифицированный пайплайн проходит динамическую верификацию [a",
+      "answer_full": "В литературе автоматический ремонт пайплайна проверяют преимущественно через динамическую верификацию и метрики успешности:\n\n- Основной подход — динамическая верификация: изменённый пайплайн запускают и проверяют, проходит ли он выполнение без сбоев. Это отражено в метрике Repair Success Rate (RSR), определяемой как доля случаев, когда модифицированный пайплайн проходит динамическую верификацию [arXiv:2607.02882 p.7].\n- Для снижения накладных расходов перед динамической верификацией применяют статическую оценку кандидатов в исправления, оставляя только жизнеспособные варианты для проверки [arXiv:2607.02882 p.2].\n- В контексте ML-пайплайнов успешность ремонта и генерации оценивают по Pipeline success rate — доле пар «датасет–цель», для которых система автономно создаёт и выполняет полный пайплайн, получая валидные результаты без ручного вмешательства [arXiv:2604.27096 p.14] [arXiv:2604.27096 p.16].\n- Дополнительно проверяют качество выходных данных (AUC, RMSE и др.) и корректность выбора компонентов по сравнению с экспертными эталонами [arXiv:2604.27096 p.14].\n- Для ELT-пайплайнов используют Success Rate for Data Extraction & Loading (SRDEL) и Success Rate for Data Transformation (SRDT) как доли корректно загруженных источников и преобразованных целевых моделей соответственно [arXiv:2603.29399 p.2].\n- В ряде работ применяют безопасные среды тестирования (например, цифровые двойники) и протоколы безопасного эксперимента для проверки исправлений без влияния на продуктив [arXiv:2610.06971 p.40].",
+      "absence_retried": false,
+      "context_docs": 7,
+      "context": [
+        {
+          "doc_id": "2607.02882",
+          "page": 7,
+          "title": "Diagnosis-Driven Automatic Repair for Agentic Workflow via Symbolic Inference",
+          "section": "V. R ESULTS AND A NALYSIS",
+          "text": "structs fifteen failure-detection tools Agent Enhancement and two root-cause analysis modules. 59.4% (+11.9%) 70.9% (+13.5%) 69.8% (+18.1%) ReCreat D. Evaluation Metrics To comprehensively evaluate the performance of FlowFixer in workflow repair and failure diagnosis, we use the following three metrics: Repair Success Rate (RSR): The ratio of cases where the modified workflow passes the dynamic verification. Failure Attribution Accuracy (FAA): The ratio of cases where the method correctly locates the specific node to the total number of failure cases. Root Cause Accuracy (RCA): It refers to the proportion of cases in which the root cause is correctly identified among the cases where failure "
+        },
+        {
+          "doc_id": "2607.02882",
+          "page": 2,
+          "title": "Diagnosis-Driven Automatic Repair for Agentic Workflow via Symbolic Inference",
+          "section": "III. A PPROACH",
+          "text": "ssessment reduces unnecessary dynamic verification overhead and leaves only viable candidates for dynamic verification of actual repair effectiveness. Furthermore, FlowFixer also maintains an experience pool that records online repair feedback and continuously accumulates repair experience, enabling progressively improved failure diagnosis and repair effectiveness across repeated workflow failures. Experimental results demonstrate the effectiveness of FlowFixer. FlowFixer achieves a repair success rate of 71.3%, outperforming all repair baselines by 11.9% to 27.6%. In failure diagnosis, it improves failure attribution accuracy by 4.8% to 33.1% and root cause analysis accuracy by 15.3% to 38."
+        },
+        {
+          "doc_id": "2506.23749",
+          "page": 5,
+          "title": "A Survey of LLM-based Automated Program Repair: Taxonomies, Design Paradigms, and Applications",
+          "section": "",
+          "text": "but its analysis is limited to security-related bugs, and it treats retrieval-augmented and agentic methods mainly as future directions. Zhang et al. conducted a literature review focused on LLM-based software repair [145], collecting a broader corpus of LLM-based repair studies and classifying them by LLM utilization modes and repair scenarios, rather than coding runtime control authority, parameter adaptation, auxiliary evidence, and protocol comparability as separate dimensions. Abdollahi et al. [1] surveyed benchmarks for LLM-based code intelligence across many tasks, emphasizing dataset construction, task coverage, benchmark quality, contamination risk, and evaluation metrics. We cite i"
+        },
+        {
+          "doc_id": "2506.23749",
+          "page": 4,
+          "title": "A Survey of LLM-based Automated Program Repair: Taxonomies, Design Paradigms, and Applications",
+          "section": "",
+          "text": "Fig. 2. Overall repair flows. Each lane is an alternative route from available evidence and model artifacts to a candidate patch. Retrieval, program-analysis evidence, test feedback, human feedback, and domain knowledge are cross-cutting inputs. (iii) We analyze how the paradigms behave in different scenarios, such as function-level benchmarks, repository-level repair, vulnerability patching, educational tutoring, and industrial continuous integration, and derive design guidelines that relate paradigm choices to defect scope, data availability, latency, and compute budgets. (iv) We maintain a living, versioned bibliography and release an end-to-end scripted pipeline that reproduces our liter"
+        },
+        {
+          "doc_id": "2506.23749",
+          "page": 9,
+          "title": "A Survey of LLM-based Automated Program Repair: Taxonomies, Design Paradigms, and Applications",
+          "section": "ACM TOSEM",
+          "text": "ep repair workflows, rather than using LLMs only for data synthesis, annotation, or commentary. (iii) Empirical evaluation on reproducible benchmarks. The paper reports empirical results on at least one benchmark or dataset whose evaluation setting is documented well, including but not limited to popular benchmarks such as Defects4J, SWE-bench, and other open-sourced repository-level bug or vulnerability datasets, or carefully described industrial projects. The paper should provide quantitative repair metrics such as the number of correctly fixed bugs, pass@𝑘, or patch correctness rate. (iv) Publication quality and time frame. Archival works were published between 2022 and April 2026 in one "
+        },
+        {
+          "doc_id": "2604.27096",
+          "page": 16,
+          "title": "Think it, Run it: Autonomous ML pipeline generation via self-healing multi-agent AI",
+          "section": "4.4.1 RQ1: End-to-end autonomous pipeline generation",
+          "text": "ntelligent alternative selection enables graceful degradation rather than catastrophic failure, improving system robustness for production deployment. 4.4 Results We present results organized by research question (as in Table 2), focusing on the system's core capability: autonomous ML pipeline generation from NL goals. Statistical significance is assessed using paired t-tests (α=0.05) across 150 task executions, comparing system configurations and measuring improvement over baselines. Table 2. Evaluation protocol summary mapping research questions to experimental protocols and metrics RQ RQ1: End-to-End Automation RQ2: Code-Grounded Discovery RQ3: Hybrid Scoring RQ4: Execution History RQ5: S"
+        },
+        {
+          "doc_id": "2604.27096",
+          "page": 14,
+          "title": "Think it, Run it: Autonomous ML pipeline generation via self-healing multi-agent AI",
+          "section": "4.2 Benchmark and experimental setup",
+          "text": "simulates realistic usage, where a domain expert provides a dataset and a high-level objective, and the system is required to autonomously produce valid results. We evaluate both operational success (pipeline completion) and output quality (correctness of results). 4.1 Evaluation metrics Three primary metrics are used: 1. Pipeline success rate measures the proportion of dataset–goal pairs for which the system generates and executes a complete pipeline producing valid outputs without manual intervention. This is the primary utility metric. 2. Time-to-results measures wall-clock time from goal submission to final output, reported as median and 90th percentile, capturing both system latency and"
+        },
+        {
+          "doc_id": "2608.01955",
+          "page": 2,
+          "title": "Agentic Self-Healing for Data and AI Pipelines: An Affordable Vendor-Agnostic Architecture using Open-Source Software",
+          "section": "",
+          "text": "ws how to assemble these commodity parts into a trustworthy self-healing loop with appropriate human oversight. This paper makes two contributions: 1. A structured comparison of eight off-the-shelf platforms for AI-assisted pipeline monitoring, root-cause analysis (RCA), and automated remediation—Databricks Genie ZeroOps, Acceldata ADM, Dynatrace Davis AI with Workflows, Datadog Bits AI with Workflow Automation and Data Observability, Monte Carlo, IBM Databand, PagerDuty SRE Agent with Runbook Automation, and ServiceNow Predictive AIOps with Autonomous Workforce and AI Control Tower—evaluated on scope, autonomy, vendor coupling, and cost (Section 3). 2. An affordable, vendor-agnostic referen"
+        },
+        {
+          "doc_id": "2610.06971",
+          "page": 40,
+          "title": "AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems",
+          "section": "8. Conclusion",
+          "text": "such as query rewriting, indexing, and caching, and safe experimentation protocols (for testing optimizations without impacting production workloads). This would usher in autonomous data engineering from a reactive maintenance model to proactive performance management. 8. Conclusion This paper presented AegisFlow, a novel multi-agent framework for autonomous data pipeline remediation that fundamentally changes how organisations maintain data infrastructure [2,8,14]. AegisFlow provides 98.1% mean time to repair improvement, 92% patch success rate for a variety of failure scenarios with continuous monitoring based on semantic telemetry, automated LLM based diagnosis and multimodal visual inspe"
+        },
+        {
+          "doc_id": "2604.27096",
+          "page": 16,
+          "title": "Think it, Run it: Autonomous ML pipeline generation via self-healing multi-agent AI",
+          "section": "4.4.1 RQ1: End-to-end autonomous pipeline generation",
+          "text": "selection accuracy Success rate improvement; ablation analysis Learning curve slope; success rate improvement over time Recovery rate; added latency; net success rate impact 4.4.1 RQ1: End-to-end autonomous pipeline generation Table 3 presents aggregate performance across 150 ML tasks. The full system achieves 84.7% pipeline success rate, meaning that for 127 of 150 dataset-goal pairs, the system autonomously discovered appropriate microservices, constructed valid pipelines, executed them successfully and produced ML results, without user intervention in component selection, parameter configuration or error handling. Table 3. End-to-end pipeline generation performance across 150 tasks Config"
+        },
+        {
+          "doc_id": "2603.29399",
+          "page": 2,
+          "title": "ELT-Bench-Verified: Benchmark Quality Issues Underestimate AI Agent Capabilities",
+          "section": "REVISITING ELT-BENCH",
+          "text": "ng SRDT from 22.66% to 32.51% with the same agent and model, and release it as a community resource for reliable evaluation of AI agents on ELT tasks. REVISITING ELT-BENCH ELT-Bench [10] is the first benchmark for evaluating AI agents on end-to-end ELT pipeline construction. It comprises 100 tasks spanning diverse databases, each requiring the agent to build a complete pipeline from a provided starter codebase containing connection configurations, target data model specifications, source table schemas, and data tool documentation. Figure 3 illustrates the two-stage agent workflow. Performance is measured by two metrics: SRDEL (Success Rate for Data Extraction & Loading), the fraction of task"
+        },
+        {
+          "doc_id": "1702.00820",
+          "page": 8,
+          "title": "HoloClean: Holistic Data Repairs with Probabilistic Inference",
+          "section": "EXPERIMENTS",
+          "text": "s Experimental Setup We describe the datasets, metrics, and experimental settings used to validate HoloClean against competing data repairing methods. Datasets. We use four real data sets: one commonly used hospital data set for evaluating data repairing, one with flight scheduling data, the food inspection dataset from Chicago’s data catalog (Section 1), and a dataset with information on medical professionals from Medicare.gov. For all datasets we seek to repair cells that participate in violations of integrity constraints. Table 2 shows statistics for these datasets. As shown, the datasets span different sizes and exhibit various amounts of errors: Hospital. This is a typical benchmark dat"
+        },
+        {
+          "doc_id": "2610.06971",
+          "page": 9,
+          "title": "AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems",
+          "section": "4. AegisFlow Architecture",
+          "text": "remediation, R3 Performance sets the target latency to < 5 minutes for 90 percent of the remediations executed because longer delays negate the benefits of automation and create data gaps comparable to manual intervention. [5] R4 Generality mandates the ability of the system to address both a variety of failure modes and multiple types of sources such as web scraping, APIs, databases, message queues and file systems [1,3,12]. A specialised system that handles only one failure type provides limited value compared to manual intervention. R5 Non-Intrusiveness (Repair process must not affect the flow of production data; Remediation system should not create any extra outages or data quality issue"
+        },
+        {
+          "doc_id": "2603.29399",
+          "page": 2,
+          "title": "ELT-Bench-Verified: Benchmark Quality Issues Underestimate AI Agent Capabilities",
+          "section": "REVISITING ELT-BENCH",
+          "text": "ery mismatch by attribution, with all findings reviewed by domain experts and validated through an inter-annotator agreement study (Fleiss’ 𝜅 = 0.85). Our Corrector pipeline then translates these findings into targeted benchmark refinements to construct ELT-Bench-Verified. By re-evaluating the exact same agent and model on this verified benchmark, the transformation success rate rises from 22.66% to 32.51%—a 43.5% relative improvement attributable entirely to benchmark correction. In summary, our core contributions are: Input source 1 Extract Input source 2 Input source 3 Transform Load Staging Tables Data model Destination Figure 2: Overview of a typical ELT pipeline. Data is first extracte"
+        }
+      ],
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "M02",
+      "category": "verification",
+      "expect_refusal": false,
+      "query": "sandbox fault injection self-healing Shadow Sandbox Shadow Stream",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2610.06971",
+      "queries": [
+        "sandbox fault injection self-healing loop testing data pipeline ETL LLM agent",
+        "sandbox fault injection self-healing data pipeline verification",
+        "fault injection chaos engineering self-healing ETL benchmark"
+      ],
+      "plan_source": "cache",
+      "expected_clusters": [
+        "verification",
+        "benchmarks"
+      ],
+      "cluster_coverage@5": 0.5,
+      "cluster_coverage@10": 0.5,
+      "diversity@10": 0.3,
+      "refused": false,
+      "citation_validity": 0.889,
+      "citations": [
+        "arXiv:2610.06971 p.9",
+        "arXiv:2610.06971 p.10",
+        "arXiv:2610.06971 p.35",
+        "arXiv:2604.27096 p.16",
+        "arXiv:2501.06706 p.6",
+        "arXiv:2607.16161 p.3",
+        "arXiv:2607.16161 p.4",
+        "arXiv:2608.01955 p.3"
+      ],
+      "answer": "Работы, использующие sandbox и инъекции отказов для проверки контура self-healing:\n\n- AegisFlow использует Shadow Sandbox для проверки патчей на 10 недавних снапшотах данных в изолированных Docker-контейнерах; в архитектуре также присутствует Shadow Stream, куда подаются события отказов, что подразумевает их воспроизведение/тестирование в изоляции [arXiv:2610.06971 p.9]. Дополнительно указано, что",
+      "answer_full": "Работы, использующие sandbox и инъекции отказов для проверки контура self-healing:\n\n- AegisFlow использует Shadow Sandbox для проверки патчей на 10 недавних снапшотах данных в изолированных Docker-контейнерах; в архитектуре также присутствует Shadow Stream, куда подаются события отказов, что подразумевает их воспроизведение/тестирование в изоляции [arXiv:2610.06971 p.9]. Дополнительно указано, что только патчи с успешностью ≥90% по всем тест-кейсам в sandbox продвигаются на развёртывание [arXiv:2610.06971 p.10]. Sandbox оправдал себя: в одном случае предотвратил потерю исторических данных из-за логической ошибки, при этом добавляя к MTTR 0.7 минуты (22% времени ремонта) [arXiv:2610.06971 p.35].\n\n- В работе «Think it, Run it: Autonomous ML pipeline generation via self-healing multi-agent AI» для проверки восстановления в 20% запусков конвейера инжектируются реалистичные отказы (несоответствие типов, отсутствующие параметры, численная нестабильность, исчерпание ресурсов) и тестируются механизмы самовосстановления [arXiv:2604.27096 p.16]. Прямое упоминание sandbox в этом фрагменте отсутствует, но описана контролируемая инъекция отказов для проверки self-healing.\n\n- AIOpsLab интегрирует инструмент Chaos-Mesh для инъекции симптоматических отказов в микросервисные приложения с целью оценки агентов [arXiv:2501.06706 p.6]. О sandbox в данном фрагменте не говорится.\n\n- «Adaptive Fault Injection Planning for Multi-Layer Self-Healing AI Infrastructure» описывает методологию планирования и инъекции отказов на нескольких уровнях инфраструктуры для тестирования самовосстановления, упоминая coverage-guided кампании и кросс-платформенный перенос сценариев [arXiv:2607.16161 p.3] [arXiv:2607.16161 p.4]. О sandbox в этих фрагментах не сообщается.\n\n- «Agentic Self-Healing for Data and AI Pipelines…» описывает эталонную архитектуру и восьмиэтапный контур self-healing, но в приведённых фрагментах не упоминает sandbox или инъекции отказов [arXiv:2608.01955 p.3].\n\nИтого, прямое сочетание sandbox и инъекций отказов для проверки контура self-healing наиболее полно представлено в AegisFlow [arXiv:2610.06971 p.9] [arXiv:2610.06971 p.10] [arXiv:2610.06971 p.35]; инъекции отказов без явного sandbox — в «Think it, Run it…» [arXiv:2604.27096 p.16] и AIOpsLab [arXiv:2501.06706 p.6]; методология планирования отказов без упоминания sandbox — в «Adaptive Fault Injection Planning…» [arXiv:2607.16161 p.3] [arXiv:2607.16161 p.4].",
+      "absence_retried": false,
+      "context_docs": 8,
+      "context": [
+        {
+          "doc_id": "2510.09721",
+          "page": 9,
+          "title": "A Comprehensive Survey on Benchmarks and Solutions in Software Engineering of LLM-Empowered Agentic System",
+          "section": "IV. S OLUTIONS",
+          "text": "agent depends on the Docker engine and testing frameworks; its workflow is a loop of sending commands and parsing output to refine a Dockerfile [71]. The MarsCode Agent utilizes code knowledge graphs and the Language Server Protocol to navigate and analyze code like a developer using an IDE [60]. Li et al. propose mediator agents in IDEs to enhance human-developer interaction with LLMs [88]. Many agents are augmented with specialized analysis tools. Zhang et al.’s AutoCodeRover integrates Spectrum-Based Fault Localization (SBFL) to analyze test outcomes and assign suspicion scores, directing the bug search [70]. Wang et al.’s LLMDFA uses the LLM as a “tool-builder,” generating scripts"
+        },
+        {
+          "doc_id": "2610.06971",
+          "page": 9,
+          "title": "AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems",
+          "section": "4. AegisFlow Architecture",
+          "text": "distribution). Failure events are fed into the Shadow Stream and the Repair Agent conducts the LLM diagnostic process [16,17] for root cause analysis. The Repair Agent includes visual inspection via LMMs to comprehend page structure and the location of elements that have been moved in the web pages for web scraping failures [15,18]. The agent creates a candidate patch, which may be a modified python code, altered configuration parameters or new extraction selectors. This patch is then checked in the Shadow Sandbox, an environment that simulates the production infrastructure to be a Digital Twin [13]. The Shadow Sandbox performs the patch on 10 most recent snapshots of the data that have been"
+        },
+        {
+          "doc_id": "2504.04808",
+          "page": 12,
+          "title": "ELT-Bench: An End-to-End Benchmark for Evaluating AI Agents on ELT Pipelines",
+          "section": "CONCLUSION",
+          "text": "extensively studied over decades [51], while the rise of cloud data warehousing has driven the increasing adoption of ELT pipelines [16, 36, 48, 52]. Early research mainly focus on conceptual modeling for ETL processes [35, 55, 57]. More recent efforts have aimed at automating various stages of ETL and ELT pipelines to minimize engineering effort, including Semantic Web-based approaches for attribute mapping [53], template-driven automatic data loading [6], and machine learning-based data integration [37]. In this work, we introduce ELT-Bench, a benchmark designed to facilitate the development of AI agents capable of automating ELT pipeline construction, thus reducing manual effort."
+        },
+        {
+          "doc_id": "2608.01955",
+          "page": 2,
+          "title": "Agentic Self-Healing for Data and AI Pipelines: An Affordable Vendor-Agnostic Architecture using Open-Source Software",
+          "section": "",
+          "text": "ws how to assemble these commodity parts into a trustworthy self-healing loop with appropriate human oversight. This paper makes two contributions: 1. A structured comparison of eight off-the-shelf platforms for AI-assisted pipeline monitoring, root-cause analysis (RCA), and automated remediation—Databricks Genie ZeroOps, Acceldata ADM, Dynatrace Davis AI with Workflows, Datadog Bits AI with Workflow Automation and Data Observability, Monte Carlo, IBM Databand, PagerDuty SRE Agent with Runbook Automation, and ServiceNow Predictive AIOps with Autonomous Workforce and AI Control Tower—evaluated on scope, autonomy, vendor coupling, and cost (Section 3). 2. An affordable, vendor-agnostic referen"
+        },
+        {
+          "doc_id": "2504.04808",
+          "page": 12,
+          "title": "ELT-Bench: An End-to-End Benchmark for Evaluating AI Agents on ELT Pipelines",
+          "section": "CONCLUSION",
+          "text": "from 15% to 0% for GPT-4o. Claude-3.5-Sonnet and GPT-4o rely not only on memorized knowledge but also on their reasoning abilities to complete tasks. RELATED WORK CONCLUSION We introduce ELT-Bench, a comprehensive end-to-end benchmark specifically designed for real-world ELT pipeline tasks in the data engineering domain. ELT-Bench aims to replicate realistic scenarios by providing environments for diverse data sources and integrating widely adopted data tools. The benchmark presents a substantial challenge, as the top-performing agent, Spider-Agent Claude-3.7Sonnet, correctly generates data models in only 3.9% of cases. This performance gap highlights significant opportunities for future res"
+        },
+        {
+          "doc_id": "2607.16161",
+          "page": 3,
+          "title": "Adaptive Fault Injection Planning for Multi-Layer Self-Healing AI Infrastructure",
+          "section": "ADA-ST",
+          "text": "valuating application resilience to transient hardware faults. SASSIFI operates at the single-device level and does not model cross-layer propagation. Our methodology extends the adaptive concept to multi-layer scenario selection at infrastructure scale (rack-scale, four layers), and can incorporate single-device tools as injection primitives within broader multi-layer scenarios. Chaos engineering [14], [15] injects faults in production to validate resilience. Alvaro et al. [17] propose Lineage-Driven Fault Injection (LDFI), which uses data lineage to identify minimal fault combinations that can affect outputs, providing a principled alternative to random injection. Gunawi et al. [18] propos"
+        },
+        {
+          "doc_id": "2607.16161",
+          "page": 4,
+          "title": "Adaptive Fault Injection Planning for Multi-Layer Self-Healing AI Infrastructure",
+          "section": "III. M ETHODOLOGY",
+          "text": "and failures and their propagation relationships. Our fourlayer fault-propagation graph builds on this taxonomy, instantiating fault–error–failure chains across infrastructure layers. The autonomic computing vision [20] defines the MAPEK control loop (Monitor, Analyze, Plan, Execute) for selfhealing systems. Our four-layer model is a manifestation of this architecture for AI infrastructure: L1 hardware generates events (Monitor), L2 firmware and L3 management plane analyze and diagnose (Analyze, Plan), and L4 orchestration remediates (Execute). Ghosh et al. [21] survey self-healing architectures across domains. These works design and analyze self-healing systems, but none proposes a methodol"
+        },
+        {
+          "doc_id": "2607.16161",
+          "page": 4,
+          "title": "Adaptive Fault Injection Planning for Multi-Layer Self-Healing AI Infrastructure",
+          "section": "III. M ETHODOLOGY",
+          "text": "istic fault diagnosis within a single system, our graph models fault propagation across infrastructure layers for test planning rather than diagnosis. The IEC 61025 fault-tree analysis standard [34] and IEC 60812 FMEA standard [35] provide complementary frameworks. Our fault taxonomy is consistent with FMEA fault-effect chains, extended to capture cross-layer propagation in AI infrastructure. The scoring-function weights follow the MCDA weighting philosophy of IEC 60812 risk priority numbers, where frequency, consequence, and detectability are weighted comparably. To our knowledge, no prior work combines (1) a multi-layer fault propagation graph for AI infrastructure, (2) coveragedriven adap"
+        },
+        {
+          "doc_id": "2608.01955",
+          "page": 3,
+          "title": "Agentic Self-Healing for Data and AI Pipelines: An Affordable Vendor-Agnostic Architecture using Open-Source Software",
+          "section": "",
+          "text": ": the observed symptom is usually several hops downstream of the root cause, which is why lineage metadata is central to any effective diagnosis [14]. 2.2 The self-healing loop We use self-healing to mean a closed operational loop with eight stages: detect (a monitor or test raises a signal), triage (deduplicate, classify, and prioritize), diagnose (identify the root cause), plan (select a candidate remediation), approve (a policy gate decides whether a human must confirm), remediate (execute the action), verify (confirm the system has recovered), and learn (record the episode so future incidents resolve faster). Classical site reliability engineering executes this loop with humans at every "
+        },
+        {
+          "doc_id": "2309.07067",
+          "page": 6,
+          "title": "Data Pipeline Quality: Influencing Factors, Root Causes of Data-related Issues, and Processing Problem Areas for Developers",
+          "section": "2.1.3. Data pipeline types",
+          "text": "a trigger (e.g., manual execution, size of available data) occurs. In contrast, a pipeline continuously ingesting data is operating in streaming mode. In this mode, data are consumed in real-time as they become available. There are also scenarios where both ingestion modes are used in parallel (e.g., lambda architecture). Data processing method. Another way to classify pipelines is based on the application and order of data processing tasks. Commonly used concepts in this regard are Extract Transform Load (ETL) and Extract Load Transform (ELT). Originally, ETL was used to describe the data transfer from diverse data sources into data warehouses. Data pipelines applying the ETL concept (i.e.,"
+        },
+        {
+          "doc_id": "2604.27096",
+          "page": 16,
+          "title": "Think it, Run it: Autonomous ML pipeline generation via self-healing multi-agent AI",
+          "section": "4.4.1 RQ1: End-to-end autonomous pipeline generation",
+          "text": "no benefit. The gap between personalized and global patterns quantifies the value of user-specific adaptation. 4.3.4 Self-healing effectiveness We inject realistic failure conditions into 20% of pipeline executions to test recovery mechanisms: type mismatches (component expects array, receives DataFrame), missing required parameters (component needs target column name, not provided), numerical instability (overflow, NaN propagation) and resource exhaustion (out of memory, timeout). We compare two recovery strategies: retry-only (repeat failed stage up to 3 times with exponential backoff, then abort) and LLM-based self-healing (use GPT-4 to interpret error message, reason about root cause and"
+        },
+        {
+          "doc_id": "2610.06971",
+          "page": 10,
+          "title": "AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems",
+          "section": "4. AegisFlow Architecture",
+          "text": "once compared with the outputs from code that fails the test. Only patches with a success rate of at least 90% over all test-cases are taken forward for deployment [2]. The Hot-Swap Deployer can update the configuration, either atomically by committing changes to version control or updating the Kubernetes ConfigMap or by invoking the API, depending on the type of pipeline orchestration platform [13,14]. Once deployed, the system monitors the first 100 executions with the new configuration to look for any regressions not detected by the sandbox testing. Automatic rollback reverts to the previous configuration in 30 seconds when a regression happens – this reduces the blast radius of failed pa"
+        },
+        {
+          "doc_id": "2501.06706",
+          "page": 6,
+          "title": "AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds",
+          "section": "E VALUATION",
+          "text": "AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds Frontend Search User Recommend Geo Error: Not authorized on geo-db to execute command Mongodb-geo Revoke the admin’s privilege during execution Rate Figure 4. Revoke authentication fault example. Injection happens at Mongodb-geo service, while Geo service will be abnormal and generate error logs. causes of issues (since they do not have one). AIO PS L AB integrates the fault injection tool, Chaos-Mesh (ChaosMesh Authors, 2022), to inject symptomatic faults into microservice applications. 2.4.3 Functional Faults Though there are many fault injection tools for testing the resilience of cloud systems (Marinescu "
+        },
+        {
+          "doc_id": "2610.06971",
+          "page": 35,
+          "title": "AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems",
+          "section": "7. Discussion",
+          "text": "forms. Visual Verification is able to identify UI regressions that don't fail during functional testing, as well as functional app testing for mobile. This indicates a growing significance of multimodal AI in software engineering tools, particularly with enhanced visual reasoning capabilities. Lesson 3: Shadow Sandbox Overhead is Worthwhile: On a per call basis the sandbox increases MTTR by 0.7 minutes, or 22% of the total repair time [13]. At first, we thought about doing validation but we wanted to optimize for speed because we felt that if we could get our fixes deployed quickly we didn't need to worry about correctness – but we didn't entirely feel that was right. But in one case, a patc"
+        }
+      ],
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "M03",
+      "category": "contracts",
+      "expect_refusal": false,
+      "query": "data contracts schema drift automatic repair playbook",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2610.06971",
+      "queries": [
+        "data contracts schema drift automated repair rollback ETL data pipeline",
+        "data contracts schema drift automated repair techniques",
+        "schema drift detection data contract violation repair"
+      ],
+      "plan_source": "cache",
+      "expected_clusters": [
+        "contracts"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.5,
+      "refused": false,
+      "citation_validity": 0.917,
+      "citations": [
+        "arXiv:2507.21056 p.4",
+        "arXiv:2507.21056 p.2",
+        "arXiv:2507.21056 p.6",
+        "arXiv:2507.21056 p.7",
+        "arXiv:2507.21056 p.5",
+        "arXiv:2506.10770 p.2",
+        "arXiv:2506.10770 p.3",
+        "arXiv:2608.01955 p.13",
+        "arXiv:2610.06971 p.11",
+        "arXiv:2610.06971 p.17",
+        "arXiv:2610.06971 p.16"
+      ],
+      "answer": "Контракты данных — это формальные соглашения о схеме и правилах, которые используются для валидации входящих данных до попадания в downstream-процессы; при несовпадении с контрактом генерируются оповещения до возникновения поломок [arXiv:2507.21056 p.4]. Их автоматическая генерация и поддержка реализуются через LLM-движок, который формирует JSON-схемы из метаданных, а также через цикл обратной свя",
+      "answer_full": "Контракты данных — это формальные соглашения о схеме и правилах, которые используются для валидации входящих данных до попадания в downstream-процессы; при несовпадении с контрактом генерируются оповещения до возникновения поломок [arXiv:2507.21056 p.4]. Их автоматическая генерация и поддержка реализуются через LLM-движок, который формирует JSON-схемы из метаданных, а также через цикл обратной связи с человеческими правками для дообучения [arXiv:2507.21056 p.2] [arXiv:2507.21056 p.6] [arXiv:2507.21056 p.7]. Компоненты архитектуры включают извлечение метаданных, LLM для генерации, валидатор, реестр/каталог версий и потребителей, ссылающихся на контракт [arXiv:2507.21056 p.5].\n\nДрейф схемы рассматривается как частный случай «ненатурального» дрейфа/нарушения целостности, обнаруживаемого валидацией по контракту или правилам [arXiv:2506.10770 p.2] [arXiv:2506.10770 p.3]. В агентных системах он детектируется на этапе приёма: например, при переименовании поля проверка схемы проваливается, инцидент классифицируется как изменение схемы, а диагностика сравнивает текущую схему с последней успешной и использует историю похожих инцидентов [arXiv:2608.01955 p.13]. Планировщик выбирает плейбук (например, column_rename_patch), генерирует PR с обновлением маппинга и уведомление о нарушении контракта владельцу источника [arXiv:2608.01955 p.13].\n\nДля автоматического «ремонта» дрейфа схемы и данных архитектуры опираются на многоагентные циклы: наблюдение → триаж → диагностика → план → утверждение. В AegisFlow Watchdog асинхронно собирает телеметрию, при сбое Repair Agent выполняет диагностику (явные исключения + семантический дрейф), включая статистические тесты (KS), корреляции и поиск похожих событий, а затем генерирует патч [arXiv:2610.06971 p.11] [arXiv:2610.06971 p.17]. Запрос на ремонт несёт идентификатор пайплайна, таймстамп, тип исключения/семантического дрейфа, контекст и снапшот источника, что позволяет провести диагностику без воспроизведения сбоя [arXiv:2610.06971 p.17]. Монитор-декоратор оборачивает функции пайплайна: при успехе выполняет семантические проверки дрейфа и обновляет историю; при ошибке активирует ремонт и пробрасывает исключение [arXiv:2610.06971 p.16]. Для численного дрейфа применяется KS-тест с порогом p<0.01 и требованием ≥30 точек [arXiv:2610.06971 p.17]. Валидация схемы и контракты интегрируются как проверки на входе, а эскалации с полным контекстом направляются на утверждение [arXiv:2608.01955 p.13].",
+      "absence_retried": false,
+      "context_docs": 8,
+      "context": [
+        {
+          "doc_id": "2512.23737",
+          "page": 4,
+          "title": "Governing Cloud Data Pipelines with Agentic AI",
+          "section": "VI. I MPLEMENTATION C ONSIDERATIONS",
+          "text": "Open Government Data: Selected tabular datasets from U.S. and EU open data portals are used to represent externally managed data sources with inconsistent schema conventions and metadata quality. These datasets are ingested using batch pipelines that include validation, transformation, and materialization stages, reflecting common enterprise ETL patterns. Streaming Datasets. For streaming pipelines, we use eventstyle datasets with variable ingress rates: • NYC Taxi Trip Records: Public trip event data is used to simulate continuous event ingestion with temporal skew and bursty arrival patterns. • Synthetic Event Streams: To evaluate high-ingress scenarios, we generate synthetic events based "
+        },
+        {
+          "doc_id": "2510.04023",
+          "page": 23,
+          "title": "LLM-Based Data Science Agents: A Survey of Capabilities, Challenges, and Future Directions",
+          "section": "AGENTIC CAPABILITIES ACROSS THE DATA SCIENCE LIFECYCLE",
+          "text": "toring and recovery. Drift detection is often reactive rather than proactive, and rollback or retraining pipelines require extensive manual oversight. Even when orchestration tools are in place, automated workflows rarely integrate governance requirements such as policy-as-code, audit logging, and human oversight checkpoints [137]. Embedding these safeguards directly into agent workflows will be essential for achieving hands-free, production-grade deployment. Future research should focus on building agents that can continuously monitor performance, trigger context-aware remediation, and balance reliability with compliance and transparency in enterprise settings. Table 2. Stage-level synthesi"
+        },
+        {
+          "doc_id": "2610.06971",
+          "page": 17,
+          "title": "AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems",
+          "section": "5. Implementation",
+          "text": "test result based on scipy.stats.ks_2samp two distributions. If the p -value is less than 0.01, which is less than 1 percent chance that the distributions are the same, the drift is detected [4]. The trigger_repair method notifies a message queue of repair requests which are processed asynchronously [8,14]. The request should carry the pipeline identifier, some kind of timestamp to enable ordering and deduplication, description of the exception type (to distinguish between explicit exception and semantic drift), and some kind of context with exception details or semantic drift statistics, as well as the snapshot of the source to make up for missing information in the source snapshot. Knowing"
+        },
+        {
+          "doc_id": "2608.01955",
+          "page": 13,
+          "title": "Agentic Self-Healing for Data and AI Pipelines: An Affordable Vendor-Agnostic Architecture using Open-Source Software",
+          "section": "5. Approve",
+          "text": "d receives escalations with full investigative context when verification fails. Three worked examples illustrate the loop across the pipeline domains. To keep them technology-flexible we use general terms—an orchestrator task, a schema validation check—naming specific tools only where the detail matters. Schema drift (data engineering). An upstream team renames customer_id to cust_id in a source export. A lightweight schema validation check fails at ingestion (detect); the triage agent classifies the incident as a schema change and, from lineage, flags fourteen downstream models and two dashboards as at risk (triage). The diagnosis agent compares the failing schema against the last successfu"
+        },
+        {
+          "doc_id": "2507.21056",
+          "page": 4,
+          "title": "AI-Driven Generation of Data Contracts in Modern Data Engineering Systems",
+          "section": "5. Inference and Post-processing: At inference",
+          "text": "The downstream consumers (e.g. analytics jobs, machine learning pipelines, BI dashboards) refer to the contract to validate incoming data. For instance, if a producer changes its schema, the data will be checked against the contract; if mismatched, alerts are raised before any downstream breakage. In effect, the AI model automates the feedback loop of contract creation and validation. The architecture also incorporates monitoring: user feedback and data lineage logs (step 6) can be looped back to refine the model over time. Thus, our design embeds generative AI into the data engineering control plane, enhancing automation and reducing manual governance burden. Figure 2: System architecture i"
+        },
+        {
+          "doc_id": "2507.21056",
+          "page": 2,
+          "title": "AI-Driven Generation of Data Contracts in Modern Data Engineering Systems",
+          "section": "",
+          "text": "contracts [10,17]. We discuss how techniques such as few shots prompting and fine-tuning can be applied to enforce schema correctness [15,16]. (2) We design a system architecture that integrates an LLM-based contract engine into a data platform, with data flow diagrams and AI model workflow charts (Fig. 1–3). (3) We implement case studies on Databricks and Snowflake, illustrating practical integration with existing data pipelines [6,7]. (4) We conduct experiments using fine-tuned LLMs (using LoRA/PEFT) to generate JSON schemas from simulated pipeline metadata, and we report quantitative results [11,12]. (5) We identify challenges (e.g. governance, trust, and maintenance of AI-generated contr"
+        },
+        {
+          "doc_id": "2507.21056",
+          "page": 6,
+          "title": "AI-Driven Generation of Data Contracts in Modern Data Engineering Systems",
+          "section": "5. Inference and Post-processing: At inference",
+          "text": "When the underlying LLM improves (e.g. GPT-5 or larger LLaMA models), the contract engine can be re-trained. PEFT methods facilitate regular updates. We envision a semi-automated contract feedback loop: whenever a human edits a contract, that example can retrain the model online, gradually aligning it to organizational conventions. Conclusion We presented an approach for automatically generating data contracts using fine-tuned large language models. By integrating an AI-based Contract Engine into modern data pipelines, we empower organizations to rapidly produce and maintain schema agreements. Our contributions include the design of a complete system architecture (with figures) and the demon"
+        },
+        {
+          "doc_id": "2610.06971",
+          "page": 11,
+          "title": "AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems",
+          "section": "4. AegisFlow Architecture",
+          "text": "not impact the pipeline execution thread and is able to collect telemetry asynchronously within less than 50ms overhead during pipeline execution [8]. Repair Agent When the Repair Agent gets a failure signal from the Watchdog, Root Cause Analysis and Patch Generation is conducted in a multi-phase process [2,9,16] where Phase 1 – Diagnosis involves analysis of explicit error (exception type & message), location of failure in the code, last successfully executed snapshot, and diffing the source with the response of the failed & successful requests. For semantic drift cases, the agent conducts statistical hypothesis testing to measure the magnitude of the drift, correlation analysis to pinpoint"
+        },
+        {
+          "doc_id": "2506.23749",
+          "page": 9,
+          "title": "A Survey of LLM-based Automated Program Repair: Taxonomies, Design Paradigms, and Applications",
+          "section": "ACM TOSEM",
+          "text": "automated filtering with backward citation snowballing and manual full-text screening, as detailed next. 3.3 Eligibility Criteria Inclusion criteria. A record is retained if it satisfies all of the following: (i) Repair task. The primary technical contribution targets automated repair or modification of software artifacts (for example, source code, scripts, configuration files, or smart contracts) in response to bugs, test failures, or security vulnerabilities, and includes at least one concrete repair task rather than only detection, localization, or code understanding. (ii) Central use of LLMs. The study employs a large language model at inference time as a central component of the repair "
+        },
+        {
+          "doc_id": "2512.23737",
+          "page": 4,
+          "title": "Governing Cloud Data Pipelines with Agentic AI",
+          "section": "VI. I MPLEMENTATION C ONSIDERATIONS",
+          "text": "on: Schema drift is introduced by programmatically modifying input schemas over time, including backward-compatible and backward-incompatible changes. These changes are applied consistently across both batch and streaming datasets to evaluate detection and mitigation behavior. Rationale: While these datasets do not contain sensitive enterprise data, they capture key operational characteristics relevant to data engineering, including scale, schema complexity, ingestion variability, and downstream dependency sensitivity. This allows us to evaluate Agentic Cloud Data Engineering platform’s control behavior under realistic conditions without relying on proprietary workloads. D. Baselines We comp"
+        },
+        {
+          "doc_id": "2506.10770",
+          "page": 3,
+          "title": "From Tea Leaves to System Maps: A Survey and Framework on Context-aware Machine Learning Monitoring",
+          "section": "III. R ELATED W ORK",
+          "text": "nitoring that aims to detect meaningful changes in the model’s input data attributable to specific “events” or “instances” underlying a model failure. Key activities include: Drift detection has traditionally been the core focus of ML monitoring, aiming to identify ”natural” environmental changes that cause persistent model performance degradation. Rooted in data mining research [5, 6, 23, 32, 36], these methods detect changes in external factors such as user behavior, market dynamics, or broader contextual influences, manifesting as feature drift, prediction drift, or concept drift. While feature and prediction drift might be benign, concept drift (P (Y | X) changing) usually leads to perfo"
+        },
+        {
+          "doc_id": "2309.07067",
+          "page": 6,
+          "title": "Data Pipeline Quality: Influencing Factors, Root Causes of Data-related Issues, and Processing Problem Areas for Developers",
+          "section": "2.1.3. Data pipeline types",
+          "text": "a trigger (e.g., manual execution, size of available data) occurs. In contrast, a pipeline continuously ingesting data is operating in streaming mode. In this mode, data are consumed in real-time as they become available. There are also scenarios where both ingestion modes are used in parallel (e.g., lambda architecture). Data processing method. Another way to classify pipelines is based on the application and order of data processing tasks. Commonly used concepts in this regard are Extract Transform Load (ETL) and Extract Load Transform (ELT). Originally, ETL was used to describe the data transfer from diverse data sources into data warehouses. Data pipelines applying the ETL concept (i.e.,"
+        },
+        {
+          "doc_id": "2610.06971",
+          "page": 16,
+          "title": "AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems",
+          "section": "5. Implementation",
+          "text": "ersistent storage). The monitor method is main decorator which is used to wrap the target functions with try-except so that exceptions are caught [7]. In the success case the wrapper runs the pipeline function, and does semantic validity checks via drift detection, puts new data points into the history metric store, and returns outputs unmodified to the caller. The wrapper in the failure path records the exception details, activates the repair process and re-throws the exception for normal error handling path [8]. The method detect_drift performs statistical detection of drift based on Kolmogorov-Smirnov test [4,7]. The implementation then checks to see if the result satisfies at the level o"
+        },
+        {
+          "doc_id": "2506.10770",
+          "page": 2,
+          "title": "From Tea Leaves to System Maps: A Survey and Framework on Context-aware Machine Learning Monitoring",
+          "section": "II. BACKGROUND",
+          "text": "]. This distinguishes it from evaluation and testing, which typically occur at discrete points, pre-deployment, under controlled scenarios [2, 31]. A. Common Challenges in ML Monitoring Monitoring ML systems in production presents several challenges. Data drift is a leading cause of performance degradation. Drift may manifest itself as feature drift (P (Xold ) ̸= P (Xnew )), prediction drift (P (Ŷold ) ̸= P (Ŷnew )), or concept drift (P (Y | Xold ) ̸= P (Y | Xnew )) [23, 32]. Natural drift arises from external influences such as user or market behavior, while unnatural drift stems from data integrity issues, such as schema mismatches or pipeline errors [2, 12, 33]."
+        }
+      ],
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "M04",
+      "category": "risk",
+      "expect_refusal": false,
+      "query": "blast radius false repair regression rate cost of agent error",
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "first_rank": null,
+      "top_doc": "2603.29399",
+      "queries": [
+        "blast radius false repair agent error cost LLM agent data pipeline analysis",
+        "blast radius false repair agent error cost",
+        "false positive repair benchmarks autonomous systems"
+      ],
+      "plan_source": "cache",
+      "expected_clusters": [
+        "autonomy",
+        "verification",
+        "economics"
+      ],
+      "cluster_coverage@5": 0.6667,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.8,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2608.01955 p.9",
+        "arXiv:2607.16161 p.5",
+        "arXiv:2501.06706 p.8",
+        "arXiv:2607.02882 p.9",
+        "arXiv:2607.02882 p.10"
+      ],
+      "answer": "- blast radius обсуждается в контексте оценки влияния на нижестоящие активы и потребителей, а также планирования сценариев отказов: [arXiv:2608.01955 p.9], [arXiv:2607.16161 p.5], [arXiv:2501.06706 p.8].\n- ложный ремонт (ложные исправления/ложные срабатывания) обсуждается как риск применения неверных исправлений и как ложные срабатывания/пропуски при оценке кандидатов на ремонт: [arXiv:2607.02882 ",
+      "answer_full": "- blast radius обсуждается в контексте оценки влияния на нижестоящие активы и потребителей, а также планирования сценариев отказов: [arXiv:2608.01955 p.9], [arXiv:2607.16161 p.5], [arXiv:2501.06706 p.8].\n- ложный ремонт (ложные исправления/ложные срабатывания) обсуждается как риск применения неверных исправлений и как ложные срабатывания/пропуски при оценке кандидатов на ремонт: [arXiv:2607.02882 p.9], [arXiv:2607.02882 p.10].\n- цена ошибки агента обсуждается как «стоимость ремонта» (repair cost) и вычислительные/токеновые затраты на исправление: [arXiv:2607.02882 p.10], [arXiv:2607.02882 p.9].",
+      "absence_retried": false,
+      "context_docs": 9,
+      "context": [
+        {
+          "doc_id": "2610.06971",
+          "page": 11,
+          "title": "AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems",
+          "section": "4. AegisFlow Architecture",
+          "text": "not impact the pipeline execution thread and is able to collect telemetry asynchronously within less than 50ms overhead during pipeline execution [8]. Repair Agent When the Repair Agent gets a failure signal from the Watchdog, Root Cause Analysis and Patch Generation is conducted in a multi-phase process [2,9,16] where Phase 1 – Diagnosis involves analysis of explicit error (exception type & message), location of failure in the code, last successfully executed snapshot, and diffing the source with the response of the failed & successful requests. For semantic drift cases, the agent conducts statistical hypothesis testing to measure the magnitude of the drift, correlation analysis to pinpoint"
+        },
+        {
+          "doc_id": "2607.02882",
+          "page": 10,
+          "title": "Diagnosis-Driven Automatic Repair for Agentic Workflow via Symbolic Inference",
+          "section": "VIII. R ELATED W ORK",
+          "text": "is the cornerstone of diagnosing and distributed across all major workflow components, indicating improving LLM-based agent systems. Deshpande et al. [45] that failures can arise from diverse parts of agentic workflows introduced a dataset and error taxonomy for evaluating agent rather than being concentrated in a single node category. This traces, showing that current LLMs failed significantly at result highlights the necessity of diagnosis and repair techniques automated debugging. Current research on failure attribution in that can reason over heterogeneous workflow components and LLM-based agent systems can be broadly categorized into four support diverse repair operations. types: patter"
+        },
+        {
+          "doc_id": "2608.01955",
+          "page": 9,
+          "title": "Agentic Self-Healing for Data and AI Pipelines: An Affordable Vendor-Agnostic Architecture using Open-Source Software",
+          "section": "",
+          "text": "matchers, and risk classifications that recognize known failure signatures and route them directly to a proven remediation without any LLM call (P3). Only incidents the rules cannot resolve—ambiguous evidence, novel symptoms, cross-system failures—are escalated to four cooperating LLM agents, each an LLM invocation with taskspecific tools and prompts following the reason-and-act pattern [9]. The four agents have deliberately separate responsibilities: • The triage agent decides whether related alerts belong to a single incident, classifies the failure against the taxonomy of Section 2.1, estimates blast radius from lineage (which downstream assets and consumers are affected), and assigns sev"
+        },
+        {
+          "doc_id": "2610.06971",
+          "page": 37,
+          "title": "AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems",
+          "section": "7. Discussion",
+          "text": "og agents, Repair Agent workers, Shadow Sandbox controller, Hot-Swap Deployer, monitoring dashboards, and vector database) are installed in the chart. Persistent volumes include historical statistical data in Parquet format, incident database using the new ChromaDB, and a backup of the configuration data for rollback functionality. Initial configuration involves setting up LLM provider credentials, confidence thresholds (default: 90%), and monitoring points for Prometheus and Grafana [7,8] that require human approval before being executed. It can take 1–2 hours per pipeline in Phase 3 – Pipeline Integration to configure it for the first time [3,14]. 2-3 non-critical pipelines should be chose"
+        },
+        {
+          "doc_id": "2603.29399",
+          "page": 5,
+          "title": "ELT-Bench-Verified: Benchmark Quality Issues Underestimate AI Agent Capabilities",
+          "section": "SRDEL (%)",
+          "text": "LLM agent per task that autonomously reverse-engineers the correct SQL for each unmatched column, verifying each derivation against the ground truth; Phase 3 involves manual categorization of all 660 reports into an error taxonomy. The Corrector then applies category-specific corrections— evaluation script refinements and removal of columns with unreliable ground truth—to produce ELT-Bench-Verified. 96% 96% ×2.6 37% Claude Sonnet 3.5 Claude Sonnet 4.5 ×1.4 SRDT (%) SRDEL (%) Claude Sonnet 4.5 +Verified 3.2.1 Correction Logic. The categorization from Phase 3 classifies each column along two dimensions: attribution (benchmarkattributable vs. agent-attributable) and mitigability. Benchmarkattri"
+        },
+        {
+          "doc_id": "2610.06971",
+          "page": 17,
+          "title": "AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems",
+          "section": "5. Implementation",
+          "text": "test result based on scipy.stats.ks_2samp two distributions. If the p -value is less than 0.01, which is less than 1 percent chance that the distributions are the same, the drift is detected [4]. The trigger_repair method notifies a message queue of repair requests which are processed asynchronously [8,14]. The request should carry the pipeline identifier, some kind of timestamp to enable ordering and deduplication, description of the exception type (to distinguish between explicit exception and semantic drift), and some kind of context with exception details or semantic drift statistics, as well as the snapshot of the source to make up for missing information in the source snapshot. Knowing"
+        },
+        {
+          "doc_id": "2512.23737",
+          "page": 4,
+          "title": "Governing Cloud Data Pipelines with Agentic AI",
+          "section": "VI. I MPLEMENTATION C ONSIDERATIONS",
+          "text": "tween failure detection and successful pipeline resumption. • Operational Cost: Aggregate compute and storage cost incurred during pipeline execution. • Data Freshness: Time between data arrival and availability to downstream consumers. • Manual Intervention Frequency: Number of humaninitiated actions required to restore or stabilize pipelines. G. Results Across repeated experimental runs, Agentic Cloud Data Engineering platform consistently outperforms static orchestration across all measured dimensions. Recovery Time: Agentic Cloud Data Engineering platform reduces mean pipeline recovery time by approximately 45% compared to the baseline as shown in Fig. 2. This improvement is primarily at"
+        },
+        {
+          "doc_id": "2405.15793",
+          "page": 27,
+          "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+          "section": "END_CURSOR_MARK:",
+          "text": "Resolved by Turn (GPT 4, Full) Resolved by Turn (Claude 3 Opus, Full) Count Count Turn Turn Figure 14: Distribution of the number of turns for interactive trajectories corresponding to solved task instances on SWE-bench. The left histogram shows this distribution for SWE-agent w/ GPT 4 on the full SWE-bench test set (286 trajectories). The right histogram is the performance of SWE-agent w/ Claude 3 Opus on the Lite split of the SWE-bench test set (35 trajectories). Submitted Prediction Total Steps by Resolution Resolved True False Frequency Frequency Submitted Prediction Cost by Resolution Resolved True False Total Steps 0.5 1.0 1.5 2.0 2.5 Cost (USD) 3.0 3.5 4.0 Figure 15: The distribution "
+        },
+        {
+          "doc_id": "2607.16161",
+          "page": 5,
+          "title": "Adaptive Fault Injection Planning for Multi-Layer Self-Healing AI Infrastructure",
+          "section": "TABLE III",
+          "text": "l tickets containing tags for va . This produces an initial graph with empirically weighted edges and identifies which edges have production evidence. Tag co-occurrence may reflect simultaneous independent failures rather than causal propagation. A supplementary analysis using a 72-hour temporal window (counting co-occurrences only when both tags appear in the same ticket lifecycle) removes approximately 8% of co-occurrences and reduces three edge probabilities by 5–12%, but does not alter graph topology. Phase 2: Campaign Planning. We generate candidate scenarios by combining fault classes with injection points: 6 classes ×|V | vertices = 6|V | base scenarios. We score each candidate using "
+        },
+        {
+          "doc_id": "2607.16161",
+          "page": 5,
+          "title": "Adaptive Fault Injection Planning for Multi-Layer Self-Healing AI Infrastructure",
+          "section": "TABLE III",
+          "text": "ause production evidence is the strongest available signal for fault likelihood, particularly in early iterations when coverage information is sparse. The balanced weighting (0.4/0.3/0.3) ensures that no single criterion dominates, following the MCDA philosophy of IEC 60812 [35] risk priority numbers. For a scenario Sk with injection point vinj , we define Blast(Sk ) (blast radius) as: Blast(Sk ) = |{v ∈ V : v is reachable from vinj in G}| (5) |V | This metric prioritizes scenarios with broader downstream impact. The coverage-gap term prioritizes scenarios that touch unexplored edges, even those with low historical frequency, enabling discovery of emergent failure modes with no production pr"
+        },
+        {
+          "doc_id": "2607.02882",
+          "page": 10,
+          "title": "Diagnosis-Driven Automatic Repair for Agentic Workflow via Symbolic Inference",
+          "section": "VIII. R ELATED W ORK",
+          "text": "pectrum-based by measuring the average token consumption throughout the failure attribution technique that ranks the suspiciousness of repair process. Among the repair methods, Scope incurs the agents based on their occurrence patterns in successful versus lowest cost at around 14K tokens per repair, while SWE- failed executions. For the second category, Who&When [19] agent has the highest cost at approximately 38K tokens. In is a representative approach that employs prompting strategies comparison, FlowFixer requires 17K tokens on average, indicat- such as all-at-once and step-by-step reasoning to identify the ing a competitive computational overhead. The relatively low responsible agent an"
+        },
+        {
+          "doc_id": "2607.02882",
+          "page": 9,
+          "title": "Diagnosis-Driven Automatic Repair for Agentic Workflow via Symbolic Inference",
+          "section": "VII. D ISCUSSION",
+          "text": "er out low-quality repair candidates with very few false alarms, thereby avoiding unnecessary execution costs caused by obviously incorrect workflows. The assessment further achieves a Recall of 84.6%, suggesting that the majority of invalid workflows can be detected before execution. Nevertheless, a small portion of failures remain undetected. These cases typically involve model capability limitation or external tool invocation that cannot be fully revealed through static assessment alone and only manifest during actual workflow execution. These results indicate that FlowFixer can effectively eliminate most invalid repair candidates prior to dynamic validation while retaining correct workfl"
+        },
+        {
+          "doc_id": "2303.11366",
+          "page": 8,
+          "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+          "section": "MBPP (RS)",
+          "text": "enerates a flaky test suite, it is possible that all tests pass on an incorrect solution and lead to a false positive label on a code completion [11]. On the other hand, if the model produces an incorrectly written test suite, it is possible for some of the tests to fail on a correct solution, leading to a self-reflection generation that is conditioned on a false negative code completion. Given the implementation of Reflexion, false negatives are preferred over false positives as the agent may be able to use self-reflection to identify the incorrect test(s) and prompt itself to keep the original code completion intact. On the other hand, if an invalid test suite returns a false positive comp"
+        },
+        {
+          "doc_id": "2501.06706",
+          "page": 8,
+          "title": "AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds",
+          "section": "F LASH",
+          "text": "AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds 0.8 Table 3. Overall performance of different agents. We show the lines of code (LoC) to register the agent in AIO PS L AB, average running time in seconds, average number of steps taken, average tokens used, and accuracy across all problems. GPT-4- W-S HELL GPT-3.5- W-S HELL R E ACT F LASH LoC Time (s) # Steps Tokens Acc. 28.61 12.44 43.79 99.64 6.44 14.70 11.50 8.48 6,394.5 2,557.95 16,941.46 6,484.25 49.15% 15.25% 55.93% 59.32% 0.6 Accuracy Agent GPT4-w-Shell GPT3.5-w-Shell ReAct Flash 0.7 0.5 0.4 0.3 0.2 0.1 injected into 10 services by simply configuring the injection target. We select the “user-service”"
+        }
+      ],
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "M05",
+      "category": "autonomy",
+      "expect_refusal": false,
+      "query": "autonomy policy human approval risk tier escalation remediation agents",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2608.01955",
+      "queries": [
+        "autonomy policies human-in-the-loop LLM agent recovery strategies design",
+        "agent repair autonomy policies human intervention thresholds",
+        "human in the loop agent repair approval workflow"
+      ],
+      "plan_source": "cache",
+      "expected_clusters": [
+        "autonomy"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.8,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2608.01955 p.14",
+        "arXiv:2602.04261 p.2",
+        "arXiv:2602.04261 p.5",
+        "arXiv:2512.23737 p.2",
+        "arXiv:2506.23749 p.28",
+        "arXiv:2506.23749 p.35"
+      ],
+      "answer": "Предлагаются следующие политики автономности и участия человека для агентов восстановления:\n\n- Контролируемая автономность: агенты сжимают расследование и механику исполнения, но необратимые, высокорисковые или бизнес-чувствительные решения остаются под контролем человека; пример — одобрение выпуска модели и финальное продвижение после сравнения champion/challenger [arXiv:2608.01955 p.14].\n- Уровн",
+      "answer_full": "Предлагаются следующие политики автономности и участия человека для агентов восстановления:\n\n- Контролируемая автономность: агенты сжимают расследование и механику исполнения, но необратимые, высокорисковые или бизнес-чувствительные решения остаются под контролем человека; пример — одобрение выпуска модели и финальное продвижение после сравнения champion/challenger [arXiv:2608.01955 p.14].\n- Уровни автономности L0–L3 с явным разделением ролей: от ручного управления (L0) через ассистентов/копилотов (L1) и условную автономию (L2) к условной автономии L3 с подтверждением в петле, логированием и откатом [arXiv:2602.04261 p.2] [arXiv:2602.04261 p.5].\n- Декларативные политики и управление: версионируемые, аудируемые правила (бюджеты, доступ, комплаенс, цели восстановления), принудительно применяемые до действий, обеспечивая ограниченную автономию [arXiv:2512.23737 p.2].\n- Human-in-the-loop pipelines: чередование вывода LLM и человеческого вклада (подсказки, метки, дизайн-рационале, одобрение), что ускоряет сходимость и повышает качество исправлений [arXiv:2506.23749 p.28].\n- Разделение ролей и безопасные остановки: явное разделение ролей/субцелей сужает пространство поиска; необходимы правила остановки, кэширование контекста и лёгкие проверки безопасности для надёжности [arXiv:2506.23749 p.35].\n- Партнёрство «человек–ИИ» в IDE и при миграции: разработчик инициирует и выбирает исправления из предложений агента; критична человеческая проверка для контекстозависимых задач [arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.01955 p.14; arXiv:2508.0195",
+      "absence_retried": false,
+      "context_docs": 7,
+      "context": [
+        {
+          "doc_id": "2608.01955",
+          "page": 14,
+          "title": "Agentic Self-Healing for Data and AI Pipelines: An Affordable Vendor-Agnostic Architecture using Open-Source Software",
+          "section": "5. Approve",
+          "text": "campaign shifted the distribution of two behavioral features, and notes—from the incident store—that retraining resolved a similar episode previously. The planner proposes the trigger_retraining playbook, but the policy requires human approval for model releases: the on-call ML engineer reviews the drift evidence, approves retraining into a staging slot, and the verification agent compares champion/challenger metrics before the human makes the final promotion decision. The loop here is deliberately only half-automated: the contribution is that the engineer received a completed investigation and a one-click decision rather than a bare alert [13]. Across all three examples the pattern is consi"
+        },
+        {
+          "doc_id": "2508.02744",
+          "page": 2,
+          "title": "Large Language Model-based Data Science Agent: A Survey",
+          "section": "",
+          "text": "be integrated into their decisions? (RQ4) Even with access to the necessary knowledge, agents still make mistakes, raising the question of what reflection and self-correction mechanisms are required to detect and repair errors during operation. (RQ5) Finally, data science workflows are inherently iterative, prompting the question of how these agent-level capabilities can support end-to-end, loop-based processes rather than isolated single-step tasks. To address these research questions, we examine LLM-based data science agents from two complementary perspectives: agent design and data science application. From the agent design perspective, we summarize key architectural paradigms—including s"
+        },
+        {
+          "doc_id": "2602.04261",
+          "page": 2,
+          "title": "Data Agents: Levels, State of the Art, and Open Problems",
+          "section": "HKUST (GZ)",
+          "text": "ition of data agents, emphasizing why existing “data assistant” systems are insufficient and why autonomy and responsibility need to be made explicit; (ii) define data agents more formally and contrast them with general-purpose LLM agents along dimensions such as environment, data scale and structure, error propagation, and governance requirements, using a comparison table to highlight these differences; (iii) summarize key challenges (terminology ambiguity, lifecycle fragmentation, autonomy vs. governance, technical bottlenecks) and motivate the need for a level-based taxonomy of data agents. Part II: L0–L2 Data Agents Across the Data Lifecycle (40 minutes). Next, we focus on the lower auto"
+        },
+        {
+          "doc_id": "2602.04261",
+          "page": 5,
+          "title": "Data Agents: Levels, State of the Art, and Open Problems",
+          "section": "DB-GPT",
+          "text": "ration; LEDD [3] and DBDescGen [37] for data discovery. Environment Figure 3: L3 Data Agents (Conditional Autonomy). tool abstraction and composition; and (iv) their strategies for incorporating feedback and handling errors. Table 2 compares representative Proto-L3 data agents from both academia and industrial products along dimensions such as tool flexibility, data complexity, data lifecycle coverage, and specific management, preparation, and analysis tasks they support. 2.4.3 Industrial Data-Agent Products. Industrial platforms (e.g., cloud data warehouses and lakehouses) have started to offer commercial “data agent” products [20, 62]. We analyze: (i) how these products map to the L0–L3 le"
+        },
+        {
+          "doc_id": "2512.23737",
+          "page": 2,
+          "title": "Governing Cloud Data Pipelines with Agentic AI",
+          "section": "IV. S YSTEM A RCHITECTURE",
+          "text": "nistic and auditable, leveraging existing cloudnative engines. Telemetry and metadata generated by this plane serve as inputs to the Control Plane. B. Policy and Governance Plane The Policy and Governance Plane defines declarative rules governing cost budgets, access control, compliance constraints, and recovery objectives. Policies are versioned, auditable, and enforced prior to any control action execution, ensuring bounded autonomy."
+        },
+        {
+          "doc_id": "2506.23749",
+          "page": 35,
+          "title": "A Survey of LLM-based Automated Program Repair: Taxonomies, Design Paradigms, and Applications",
+          "section": "7.2 Human-in-the-Loop Pipelines",
+          "text": "A Survey of LLM-based Software Repair: Taxonomies, Design Paradigms, and Applications Self-controlled agents show three recurring lessons in the surveyed public-benchmark studies. First, explicit role separation or self-generated sub-goals narrows the search space without sacrificing autonomy. Second, stable feedback signals, such as full test suites or critical debates, prevent blind exploration. Third, careful cost management remains crucial because token budgets, tool latency, and coordination overhead can offset gains in accuracy. Continued progress on adaptive stopping rules, incremental context caching, and lightweight self-reflection is essential before these fully autonomous agents c"
+        },
+        {
+          "doc_id": "2506.23749",
+          "page": 28,
+          "title": "A Survey of LLM-based Automated Program Repair: Taxonomies, Design Paradigms, and Applications",
+          "section": "7.2 Human-in-the-Loop Pipelines",
+          "text": "oftware repair [33]. Human-in-the-loop pipelines embed frozen LLMs into a structured workflow that alternates between LLM inference and human insight. Recent work spans interactive tutoring for novice programmers [133], planner-and-coder collaborations on industrial issues [107], and reviewer-driven patch refinement [149]. For each human-in-the-loop approach, progress occurs when the LLM revises its patch after receiving new human feedback, such as tutor hints, input labels, design rationales, or reviewer advice. CREF partners a programming tutor with a frozen GPT-4 in an interactive repair dialogue [133]. Each cycle shows the model the buggy function, failing tests, and the tutor’s natural-"
+        },
+        {
+          "doc_id": "2510.09721",
+          "page": 9,
+          "title": "A Comprehensive Survey on Benchmarks and Solutions in Software Engineering of LLM-Empowered Agentic System",
+          "section": "IV. S OLUTIONS",
+          "text": "agent using feedback from a formal verifier to correct errors [66]. Its “Treefinement” mechanism treats refinement as a tree search, allowing it to explore different correction paths. Human-in-the-loop refinement leverages developer expertise. Takerngsiri et al. propose the HULA framework, where an AI generates outputs for a Human Agent to review and correct [73]. Omidvar Tehrani et al. evaluated a human-AI partnership for code migration, showing human oversight is critical for tasks requiring contextual understanding [74]. Reiss et al. developed ROSE, an IDE-based framework where the developer initiates repair from a debugger, then selects the fix from the agent’s suggestions [75]. Some age"
+        },
+        {
+          "doc_id": "2512.23737",
+          "page": 4,
+          "title": "Governing Cloud Data Pipelines with Agentic AI",
+          "section": "VI. I MPLEMENTATION C ONSIDERATIONS",
+          "text": "tween failure detection and successful pipeline resumption. • Operational Cost: Aggregate compute and storage cost incurred during pipeline execution. • Data Freshness: Time between data arrival and availability to downstream consumers. • Manual Intervention Frequency: Number of humaninitiated actions required to restore or stabilize pipelines. G. Results Across repeated experimental runs, Agentic Cloud Data Engineering platform consistently outperforms static orchestration across all measured dimensions. Recovery Time: Agentic Cloud Data Engineering platform reduces mean pipeline recovery time by approximately 45% compared to the baseline as shown in Fig. 2. This improvement is primarily at"
+        },
+        {
+          "doc_id": "2607.02882",
+          "page": 1,
+          "title": "Diagnosis-Driven Automatic Repair for Agentic Workflow via Symbolic Inference",
+          "section": "I. INTRODUCTION",
+          "text": "aintainability, and deployment readiness of real-world agentic workflows. Program repair has long been a central concern in software engineering [14]. Traditional automated program repair techniques typically leverage issue descriptions, execution traces, and test results to localize defective code regions, generate candidate patches, and validate them against test suites [15]–[17]. However, due to the low-code nature of agentic workflows, such code-centric repair techniques cannot be directly applied to them; furthermore, failures in these workflows may stem from prompts, node configurations, internode dependencies, or tool interfaces, rather than from isolated source code issues [18], [19]"
+        },
+        {
+          "doc_id": "2512.23737",
+          "page": 2,
+          "title": "Governing Cloud Data Pipelines with Agentic AI",
+          "section": "IV. S YSTEM A RCHITECTURE",
+          "text": "Operational decisions such as selecting recovery strategies, handling partial failures, or adjusting resource allocation are largely externalized to human operators [15]. As pipeline complexity grows, this reactive operational model results in increased recovery time and operational overhead. B. Infrastructure Automation and Autoscaling Cloud platforms offer autoscaling mechanisms that adjust compute resources based on infrastructure-level metrics such as CPU utilization or memory pressure. While effective for stateless services, these mechanisms lack awareness of data pipeline semantics, including data freshness requirements, downstream dependencies, and governance constraints [16], [17]. S"
+        },
+        {
+          "doc_id": "2506.23749",
+          "page": 31,
+          "title": "A Survey of LLM-based Automated Program Repair: Taxonomies, Design Paradigms, and Applications",
+          "section": "7.2 Human-in-the-Loop Pipelines",
+          "text": "detach generation from evaluation by adding a critic LLM whose judgments gate which candidates or search branches are pursued next [41, 74, 132, 154]. Self-controlled systems hand one or more LLMs full authority over planning, delegation, and termination, enabling them to tackle function-level or multi-file bugs at the cost of heavier coordination [6, 85, 106, 109]. The remainder of this section examines these three Agentic subtypes in depth. 8.1 Tool-Augmented Agents Tool-augmented agents place a frozen LLM at the center of a fixed perceive-think-act loop and expose a curated toolbox to that loop. Many systems in this family instantiate a ReAct-style interaction pattern [139], in which reas"
+        },
+        {
+          "doc_id": "2602.04261",
+          "page": 1,
+          "title": "Data Agents: Levels, State of the Art, and Open Problems",
+          "section": "HKUST (GZ)",
+          "text": "Yuyu Luo† Guoliang Li Ju Fan Nan Tang HKUST (GZ) Guangzhou, China yuyuluo@hkust-gz.edu.cn Tsinghua University Beijing, China liguoliang@tsinghua.edu.cn Renmin University of China Beijing, China fanj@ruc.edu.cn HKUST (GZ) Guangzhou, China nantang@hkust-gz.edu.cn Application Agentic Data Systems Config Tuning Query Opt. System Diagnosis Data Cleaning Data Integ. …… Data Discovery Structured Data Analysis Data Preparation Data Management Unstructured Data Analysis TableQA … NL2VIS NL2SQL Report Generation Data Analysis Data Agent Human in charge Level 0 Dominator Solo Level 1 Data Agent in charge Level 2 Level 3 Level 4 Level 5 Dominator Dominator Supervisor Onlooker N/A Integrating Orchestrati"
+        },
+        {
+          "doc_id": "2607.02882",
+          "page": 1,
+          "title": "Diagnosis-Driven Automatic Repair for Agentic Workflow via Symbolic Inference",
+          "section": "I. INTRODUCTION",
+          "text": "runtime autonomous systems capable of planning, tool use, and multisupervision [25]. Most existing techniques formulate agent step task execution [1]. Modern development platforms such as improvement as an optimization problem, using trajectories, Dify [2], Coze [3], and n8n [4] have further popularized agentic feedback, or final task-level metrics to search for improved workflows, a node-based construction paradigm in which system variants. Although such optimizations may result in heterogeneous components are connected through explicit better overall performance, they are often weakly linked to control and data dependencies to form executable pipelines. the root causes of concrete failures"
+        }
+      ],
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    },
+    {
+      "id": "M06",
+      "category": "metrics",
+      "expect_refusal": false,
+      "query": "MTTR recovery metrics success rate regression rate engineer time savings",
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0,
+      "first_rank": 1,
+      "top_doc": "2610.06971",
+      "queries": [
+        "measuring MTTR recovery metrics data pipeline ETL rollback failure",
+        "pipeline MTTR calculation methods and industry benchmarks",
+        "data pipeline repair metrics beyond MTTR definitions"
+      ],
+      "plan_source": "cache",
+      "expected_clusters": [
+        "metrics",
+        "verification"
+      ],
+      "cluster_coverage@5": 1.0,
+      "cluster_coverage@10": 1.0,
+      "diversity@10": 0.6,
+      "refused": false,
+      "citation_validity": 1.0,
+      "citations": [
+        "arXiv:2512.23737 p.4",
+        "arXiv:2610.06971 p.21",
+        "arXiv:2609.33023 p.6"
+      ],
+      "answer": "Метрики восстановления пайплайнов включают:\n\n1. **Pipeline Recovery Time (MTTR)** — время между обнаружением сбоя и успешным восстановлением пайплайна [arXiv:2512.23737 p.4].\n2. **Success Rate** — процент успешно внедрённых исправлений [arXiv:2610.06971 p.21].\n3. **Regression Rate** — процент сбоев, вызванных внедрением исправлений [arXiv:2610.06971 p.21].\n4. **Engineer Time Savings** — сокращение",
+      "answer_full": "Метрики восстановления пайплайнов включают:\n\n1. **Pipeline Recovery Time (MTTR)** — время между обнаружением сбоя и успешным восстановлением пайплайна [arXiv:2512.23737 p.4].\n2. **Success Rate** — процент успешно внедрённых исправлений [arXiv:2610.06971 p.21].\n3. **Regression Rate** — процент сбоев, вызванных внедрением исправлений [arXiv:2610.06971 p.21].\n4. **Engineer Time Savings** — сокращение времени, затрачиваемого инженером на устранение сбоев [arXiv:2610.06971 p.21].\n5. **Service Degradation** — кумулятивный показатель ухудшения качества обслуживания пользователей вследствие ошибок или задержки запросов [arXiv:2609.33023 p.6].\n6. **Time to detect, locate, and repair (MTTD, MTTL, MTTR)** — временные показатели обнаружения, локализации и устранения неисправностей соответственно [arXiv:2609.33023 p.6].\n\nИзмерение этих показателей позволяет оценить эффективность механизмов восстановления и самоизлечения в пайплайнах.",
+      "absence_retried": false,
+      "context_docs": 8,
+      "context": [
+        {
+          "doc_id": "2512.23737",
+          "page": 4,
+          "title": "Governing Cloud Data Pipelines with Agentic AI",
+          "section": "VI. I MPLEMENTATION C ONSIDERATIONS",
+          "text": "with failure handling limited to predefined retries and human-initiated remediation. Autoscaling is disabled to isolate the impact of agentic control. This baseline reflects a conservative and widely adopted operational model in regulated enterprise environments. E. Failure Injection Scenarios To evaluate robustness, we introduce controlled failure scenarios: • Schema Drift: Backward-incompatible schema changes are introduced mid-execution to test detection and mitigation. • Upstream Delays: Input data arrival is delayed or partially missing, simulating upstream service instability. • Resource Contention: Competing workloads are colocated to induce resource pressure and performance degradati"
+        },
+        {
+          "doc_id": "2610.06971",
+          "page": 7,
+          "title": "AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems",
+          "section": "3. Problem Formulation",
+          "text": "pipeline runs without an error message) [4,7]. MTTR for a failure shall be the difference between: MTTR = tau_fix - tau_detect where tau_detect = time detected a failure using monitoring systems and where tau_fix = time when a validated fix is rolled out to production. The typical manual remediation process consists of various stages: detection (15-30 minutes lag on dashboards), diagnosis (30-60 minutes log analysis, environment recreation), fix development (40-80 minutes time of wait for fix), and deployment (code review, 30-50 minutes to validate/stage/bring into production) [5,7]. Failure Taxonomy By analyzing production incidents gathered from various organizations systematically, we fou"
+        },
+        {
+          "doc_id": "2604.27096",
+          "page": 16,
+          "title": "Think it, Run it: Autonomous ML pipeline generation via self-healing multi-agent AI",
+          "section": "4.4.1 RQ1: End-to-end autonomous pipeline generation",
+          "text": "ntelligent alternative selection enables graceful degradation rather than catastrophic failure, improving system robustness for production deployment. 4.4 Results We present results organized by research question (as in Table 2), focusing on the system's core capability: autonomous ML pipeline generation from NL goals. Statistical significance is assessed using paired t-tests (α=0.05) across 150 task executions, comparing system configurations and measuring improvement over baselines. Table 2. Evaluation protocol summary mapping research questions to experimental protocols and metrics RQ RQ1: End-to-End Automation RQ2: Code-Grounded Discovery RQ3: Hybrid Scoring RQ4: Execution History RQ5: S"
+        },
+        {
+          "doc_id": "2604.27096",
+          "page": 16,
+          "title": "Think it, Run it: Autonomous ML pipeline generation via self-healing multi-agent AI",
+          "section": "4.4.1 RQ1: End-to-end autonomous pipeline generation",
+          "text": "no benefit. The gap between personalized and global patterns quantifies the value of user-specific adaptation. 4.3.4 Self-healing effectiveness We inject realistic failure conditions into 20% of pipeline executions to test recovery mechanisms: type mismatches (component expects array, receives DataFrame), missing required parameters (component needs target column name, not provided), numerical instability (overflow, NaN propagation) and resource exhaustion (out of memory, timeout). We compare two recovery strategies: retry-only (repeat failed stage up to 3 times with exponential backoff, then abort) and LLM-based self-healing (use GPT-4 to interpret error message, reason about root cause and"
+        },
+        {
+          "doc_id": "2610.06971",
+          "page": 21,
+          "title": "AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems",
+          "section": "6. Experimental Evaluation",
+          "text": ", compared to just automated diagnosis. To accurately reflect the complete picture: MTTR: Time from patch discovery to patch deployment to production; Success Rate: % of patches deployed by Watchdog that actually fix the issue (as measured by continuous 24 hour monitoring) without causing regressions (as measured by \"Post-hoc\" analysis method); Regression Rate: % of patches created by Watchdog that incur new failures (as measured by continuous 24 hour monitoring); Engineer Time Savings: % reduction in number of hours on call. FIGURE 4. Cumulative detections and repairs over the 64-minute live session. Solid lines show cumulative detections; dashed lines show repairs. DatabaseFlow heartbeat p"
+        },
+        {
+          "doc_id": "2610.06971",
+          "page": 21,
+          "title": "AegisFlow: A Multi-Agent Agentic AI Framework for Autonomous Remediation and Self-Healing in Fragile Data Ecosystems",
+          "section": "6. Experimental Evaluation",
+          "text": "AegisFlow with the current industry practices (baselines) [2,5,7] Baseline 1 – Manual Engineering: This is the current approach in which on call engineer is paged via PagerDuty, investigates in the Kibana logs & via the debugging tools, engineering builds the fixes, tests them locally in a development environment, and lastly deploys the fixes by creating a pull request (PR) on the GitHub code and code review and CI/CD pipelines. We wanted to get some MTTR we could use. Therefore, we decided to use production MTTR measurement data from production events (i.e. git commit time) in PagerDuty service to get an actual MTTR. Baseline 2 – SemiAutomated (Sharma & Chen's EAP): There needs to be human "
+        },
+        {
+          "doc_id": "2309.07067",
+          "page": 6,
+          "title": "Data Pipeline Quality: Influencing Factors, Root Causes of Data-related Issues, and Processing Problem Areas for Developers",
+          "section": "2.1.3. Data pipeline types",
+          "text": "a trigger (e.g., manual execution, size of available data) occurs. In contrast, a pipeline continuously ingesting data is operating in streaming mode. In this mode, data are consumed in real-time as they become available. There are also scenarios where both ingestion modes are used in parallel (e.g., lambda architecture). Data processing method. Another way to classify pipelines is based on the application and order of data processing tasks. Commonly used concepts in this regard are Extract Transform Load (ETL) and Extract Load Transform (ELT). Originally, ETL was used to describe the data transfer from diverse data sources into data warehouses. Data pipelines applying the ETL concept (i.e.,"
+        },
+        {
+          "doc_id": "2609.33023",
+          "page": 6,
+          "title": "SRE-Marathon: A Continuous, Change-Driven Benchmark for Autonomous Site Reliability Agents",
+          "section": "E XPERIMENTAL SETUP",
+          "text": "onal cost. (e) Service degradation. Service degradation measures the cumulative amount of user-facing traffic affected by errors or excessive latency. At time t, let e(t) be the failed-request fraction, ℓ(t) the fraction of requests slower than 2.5 s, and q(t) R the request rate at the application’s entry-point service. We define service degradation D = min{1, e(t) + ℓ(t)} q(t) dt, where the first term estimates the fraction of degraded requests and q(t) weights it by traffic volume. We report the degradation level, Degrad. Level = Dagent /Dno-action , as a percentage, against a no-action run with the same application configuration and fault-schedule seed. (f) Time to detect, locate, and rep"
+        },
+        {
+          "doc_id": "2604.27096",
+          "page": 17,
+          "title": "Think it, Run it: Autonomous ML pipeline generation via self-healing multi-agent AI",
+          "section": "4.4.2 RQ2: Code-grounded component discovery",
+          "text": "performance (80.0%) due to higher sensitivity to data representation. The remaining failures (15.3%) are primarily due to ambiguous NL goals, gaps in microservice catalog coverage, runtime incompatibilities not detectable through static analysis. The results indicate that limitations arise from problem specification and component availability rather than pipeline construction itself. Table 4. Success rates stratified by ML task type Task Category Classification Count Regression Clustering Dimensionality Reduction EDA Full System 89.5% (34/38) 85.3% (29/34) 82.1% (23/28) 80.0% (16/20) 83.3% (25/30) Doc-Based 71.1% (27/38) 67.6% (23/34) 67.9% (19/28) 65.0% (13/20) 66.7% (20/30) Example Failed "
+        },
+        {
+          "doc_id": "2510.04023",
+          "page": 25,
+          "title": "LLM-Based Data Science Agents: A Survey of Capabilities, Challenges, and Future Directions",
+          "section": "EVALUATION AND BENCHMARKING",
+          "text": "116]. Specialized forms include SRDEL and SRDT for ELT pipelines, capturing success in extraction/loading and transformation phases respectively [73]. Completion Rate (CR) provides a normalized 0–1 score over multi-step tasks by scoring each step as missing, non-compliant, or fully compliant [69, 206]. Other indicators include Valid Submission (%), which measures syntactic and execution-level correctness of submission files, and Reasonable Submission (%), which applies a quality threshold such as leaderboard ranking [16, 85]. For holistic evaluation, some benchmarks use Overall Score, combining table match, chart match, and ML performance into a unified metric [69]. Proc. ACM Meas. Anal. Com"
+        },
+        {
+          "doc_id": "2512.23737",
+          "page": 2,
+          "title": "Governing Cloud Data Pipelines with Agentic AI",
+          "section": "IV. S YSTEM A RCHITECTURE",
+          "text": "Operational decisions such as selecting recovery strategies, handling partial failures, or adjusting resource allocation are largely externalized to human operators [15]. As pipeline complexity grows, this reactive operational model results in increased recovery time and operational overhead. B. Infrastructure Automation and Autoscaling Cloud platforms offer autoscaling mechanisms that adjust compute resources based on infrastructure-level metrics such as CPU utilization or memory pressure. While effective for stateless services, these mechanisms lack awareness of data pipeline semantics, including data freshness requirements, downstream dependencies, and governance constraints [16], [17]. S"
+        },
+        {
+          "doc_id": "2603.29399",
+          "page": 2,
+          "title": "ELT-Bench-Verified: Benchmark Quality Issues Underestimate AI Agent Capabilities",
+          "section": "REVISITING ELT-BENCH",
+          "text": "ery mismatch by attribution, with all findings reviewed by domain experts and validated through an inter-annotator agreement study (Fleiss’ 𝜅 = 0.85). Our Corrector pipeline then translates these findings into targeted benchmark refinements to construct ELT-Bench-Verified. By re-evaluating the exact same agent and model on this verified benchmark, the transformation success rate rises from 22.66% to 32.51%—a 43.5% relative improvement attributable entirely to benchmark correction. In summary, our core contributions are: Input source 1 Extract Input source 2 Input source 3 Transform Load Staging Tables Data model Destination Figure 2: Overview of a typical ELT pipeline. Data is first extracte"
+        },
+        {
+          "doc_id": "2610.00648",
+          "page": 2,
+          "title": "Incident-Arena: Getting agents to the last nine of reliability",
+          "section": "R ELATED W ORK",
+          "text": "et al., 2026) and DevOpsGym (Tang et al., 2026) all use unique and custom integrations. This makes agent analysis difficult and comparison difficult. We introduce Incident-Arena , a human-authored benchmark, analyzing agent’s ability to diagnose, repair and successfully operationalization broken production systems. We present 20 human-authored tasks built from live Kuberenetes systems, inspired or pulled from real production repositories. Faults are built across configuration, runtime state or image layers, while agent access is varied access from full code visibility through to scoped kubectl commands. Agents are placed in a foothold pod, with read-only access to metrics, logs and other key"
+        },
+        {
+          "doc_id": "2512.23737",
+          "page": 3,
+          "title": "Governing Cloud Data Pipelines with Agentic AI",
+          "section": "VI. I MPLEMENTATION C ONSIDERATIONS",
+          "text": "VII. E XPERIMENTAL E VALUATION C. Agentic Control Plane The Agentic Control Plane hosts specialized agents: Monitoring Agent: Detects anomalies in latency, data freshness, and failure rates. • Optimization Agent: Proposes resource and scheduling adjustments within cost constraints. • Schema Agent: Identifies schema drift and recommends reconciliation strategies. • Recovery Agent: Selects recovery actions such as replay, rollback, or partial recomputation. Agents share state through a common metadata and observability layer. V. AGENT W ORKFLOWS AND C ONTROL L OGIC Agents operate in an observe, reason, propose, evaluate loop. The Monitoring Agent flags anomalies and policy violations. The Opti"
+        }
+      ],
+      "answer_cluster_coverage": 1.0,
+      "absence_false_positive": 0.0
+    }
+  ]
+}
