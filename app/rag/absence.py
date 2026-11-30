@@ -87,10 +87,13 @@ def is_pure_absence(answer: str) -> bool:
     text = answer.strip()
     if not text:
         return False
+    citation_pos = text.find("[arXiv:")
+    if NO_ANSWER_MARKER in text:
+        marker_pos = text.find(NO_ANSWER_MARKER)
+        return citation_pos == -1 or citation_pos > marker_pos
     lowered = text.lower()
     positions = [lowered.find(marker) for marker in ABSENCE_MARKERS if marker in lowered]
     if not positions:
         return False
     marker_pos = min(positions)
-    citation_pos = text.find("[arXiv:")
     return marker_pos < 200 and (citation_pos == -1 or citation_pos > marker_pos)

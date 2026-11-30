@@ -33,9 +33,10 @@ class FakeLLM:
 class FakeIndex:
     dense = object()
 
-    def __init__(self, context_hit: Hit, probe_hits: list[Hit]) -> None:
+    def __init__(self, context_hit: Hit, probe_hits: list[Hit], gate_score: float = 0.9) -> None:
         self.context_hit = context_hit
         self.probe_hits = probe_hits
+        self.gate_score = gate_score
         self.search_calls = 0
 
     def search_many(self, queries, vectors=None, **kwargs):
@@ -45,6 +46,8 @@ class FakeIndex:
         return list(self.probe_hits)
 
     def dense_search(self, vector, top_k=24):
+        if top_k == 1:
+            return [make_hit(self.context_hit.doc_id, self.context_hit.page, score=self.gate_score)]
         return list(self.probe_hits)
 
     def chunk_titles(self):
@@ -81,10 +84,15 @@ def make_settings(**overrides) -> Settings:
     return Settings(_env_file=None, **values)
 
 
-def make_service(context_hit: Hit, probe_hits: list[Hit], contents: list[str]):
+def make_service(
+    context_hit: Hit,
+    probe_hits: list[Hit],
+    contents: list[str],
+    gate_score: float = 0.9,
+):
     return RAGService(
         settings=make_settings(),
-        index=FakeIndex(context_hit, probe_hits),
+        index=FakeIndex(context_hit, probe_hits, gate_score=gate_score),
         llm=FakeLLM(contents),
         embedder=FakeEmbedder(),
         s3=None,
@@ -137,6 +145,28 @@ async def test_absence_with_spurious_citation_is_still_refused() -> None:
         make_hit("2608.01955", 9),
         [],
         ["В предоставленных фрагментах нет информации о цене [arXiv:2608.01955 p.9]."],
+    )
+    answer = await service.ask("verification of pipeline repair")
+    assert answer.refused is True
+    assert answer.answer == REFUSAL_TEXT
+
+
+
+async def test_no_answer_marker_is_refused() -> None:
+    service = make_service(make_hit("2608.01955", 9), [], ["НЕТ_ОТВЕТА"])
+    answer = await service.ask("verification of pipeline repair")
+    assert answer.refused is True
+    assert answer.answer == REFUSAL_TEXT
+
+
+async def test_low_dense_score_is_refused_before_generation() -> None:
+    service = RAGService(
+        settings=make_settings(absence_probe_min_dense_score=0.52),
+        index=FakeIndex(make_hit("2608.01955", 9), [], gate_score=0.1),
+        llm=FakeLLM(["should not be called"]),
+        embedder=FakeEmbedder(),
+        s3=None,
+        usage=None,
     )
     answer = await service.ask("verification of pipeline repair")
     assert answer.refused is True

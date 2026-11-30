@@ -29,6 +29,7 @@ class SearchResult:
     took_ms: int
     queries: list[str] = field(default_factory=list)
     plan_source: str = "single"
+    query_vector: list[float] | None = None
 
 
 @dataclass(slots=True)
@@ -46,6 +47,7 @@ class Answer:
     citation_invalid: int
     queries: list[str] = field(default_factory=list)
     plan_source: str = "single"
+    query_vector: list[float] | None = None
     absence_retried: bool = False
     context_docs: int = 0
 
@@ -135,7 +137,21 @@ class RAGService:
             took_ms=int((time.perf_counter() - started) * 1000),
             queries=plan.queries,
             plan_source=plan.source,
+            query_vector=vectors[0] if vectors else None,
         )
+
+    def _passes_grounding_gate(self, result: SearchResult) -> bool:
+        """Reject questions whose best dense match is below the relevance threshold."""
+        if (
+            not self.settings.absence_check_enabled
+            or self.index.dense is None
+            or not result.query_vector
+        ):
+            return True
+        best = self.index.dense_search(result.query_vector, top_k=1)
+        if not best:
+            return False
+        return best[0].score >= self.settings.absence_probe_min_dense_score
 
     async def _generate(self, question: str, context_hits: list[Hit]):
         messages = build_answer_messages(
@@ -201,8 +217,10 @@ class RAGService:
         absence_retried = False
         context_hits: list[Hit] = []
 
-        if not hits or (
-            self.settings.min_rrf_score > 0 and hits[0].score < self.settings.min_rrf_score
+        if (
+            not hits
+            or (self.settings.min_rrf_score > 0 and hits[0].score < self.settings.min_rrf_score)
+            or not self._passes_grounding_gate(result)
         ):
             refused = True
             answer_text = REFUSAL_TEXT
