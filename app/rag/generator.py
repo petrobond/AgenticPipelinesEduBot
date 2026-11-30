@@ -126,6 +126,7 @@ class RAGService:
             weights=self.settings.multi_query_weights_list,
             doc_id=doc_id,
             max_per_doc=self.settings.max_chunks_per_doc,
+            primary_prefix=self.settings.multi_query_primary_prefix,
         )
         return SearchResult(
             hits=hits,

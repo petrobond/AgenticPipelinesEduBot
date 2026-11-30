@@ -58,6 +58,9 @@ class Settings(BaseSettings):
     multi_query_min_chars: int = Field(default=120, ge=0, alias="MULTI_QUERY_MIN_CHARS")
     multi_query_weights: str = Field(default="1.0,0.3,0.3", alias="MULTI_QUERY_WEIGHTS")
     multi_query_cache_path: str = Field(default="", alias="MULTI_QUERY_CACHE_PATH")
+    multi_query_primary_prefix: int = Field(
+        default=5, ge=0, le=10, alias="MULTI_QUERY_PRIMARY_PREFIX"
+    )
 
     # Absence claims must be verified by a targeted probe before being trusted
     absence_check_enabled: bool = Field(default=True, alias="ABSENCE_CHECK_ENABLED")

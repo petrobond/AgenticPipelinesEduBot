@@ -52,3 +52,16 @@ def test_single_query_matches_hybrid() -> None:
     legacy = index.hybrid("pipeline repair", top_k=3)
     modern = index.search_many(["pipeline repair"], top_k=3, max_per_doc=0)
     assert [hit.chunk_id for hit in legacy] == [hit.chunk_id for hit in modern]
+
+
+def test_primary_prefix_protects_top_result() -> None:
+    index = make_index()
+    legacy_top = index.hybrid("pipeline repair", top_k=1)[0].chunk_id
+    hits = index.search_many(
+        ["pipeline repair", "vision transformer"],
+        top_k=3,
+        max_per_doc=3,
+        primary_prefix=1,
+    )
+    assert hits[0].chunk_id == legacy_top
+    assert any(hit.doc_id == "2401.00003" for hit in hits)

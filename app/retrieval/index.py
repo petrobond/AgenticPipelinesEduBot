@@ -172,23 +172,25 @@ class SearchIndex:
         weights: list[float] | None = None,
         doc_id: str | None = None,
         max_per_doc: int = 3,
+        primary_prefix: int = 0,
     ) -> list[Hit]:
-        """BM25+dense for every query, weighted RRF across all rankings, diversification."""
+        """BM25+dense per query, weighted RRF, protected primary top, diversification."""
         cleaned = [query.strip() for query in queries if query and query.strip()]
         if not cleaned:
             return []
         rankings: list[list[str]] = []
         ranking_weights: list[float] = []
+        per_query: list[list[list[str]]] = []
         used_dense = False
         used_bm25 = False
         for index, query in enumerate(cleaned):
             weight = weights[index] if weights and index < len(weights) else 1.0
+            local: list[list[str]] = []
             bm25_ids = self._filter_ids(
                 [hit.chunk_id for hit in self.bm25.search(query, top_k=bm25_top_k)], doc_id
             )
             if bm25_ids:
-                rankings.append(bm25_ids)
-                ranking_weights.append(weight)
+                local.append(bm25_ids)
                 used_bm25 = True
             vector = vectors[index] if vectors and index < len(vectors) else None
             if self.dense is not None and vector:
@@ -197,9 +199,12 @@ class SearchIndex:
                     doc_id,
                 )
                 if dense_ids:
-                    rankings.append(dense_ids)
-                    ranking_weights.append(weight)
+                    local.append(dense_ids)
                     used_dense = True
+            per_query.append(local)
+            for ranking in local:
+                rankings.append(ranking)
+                ranking_weights.append(weight)
         if not rankings:
             return []
         fused = rrf(
@@ -208,7 +213,12 @@ class SearchIndex:
             top_n=max(top_k * 3, 30),
             weights=ranking_weights,
         )
-        selected = self._diversify(fused, top_k, max_per_doc)
+        ordered = fused
+        if len(cleaned) > 1 and primary_prefix > 0 and per_query and per_query[0]:
+            primary_fused = rrf(per_query[0], k=rrf_k, top_n=primary_prefix)
+            prefix_ids = {chunk_id for chunk_id, _ in primary_fused}
+            ordered = primary_fused + [pair for pair in fused if pair[0] not in prefix_ids]
+        selected = self._diversify(ordered, top_k, max_per_doc)
         if used_dense and used_bm25:
             source = "hybrid"
         elif used_dense:
