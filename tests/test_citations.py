@@ -60,3 +60,12 @@ def test_grouped_citations_are_expanded() -> None:
     assert len(valid) == 2
     assert not invalid
     assert "[arXiv:2401.12345 p.3]" in cleaned and "[arXiv:2608.01955 p.7]" in cleaned
+
+
+def test_multi_page_citation_is_expanded() -> None:
+    hits = [make_hit("2606.27154", 1), make_hit("2606.27154", 9)]
+    cleaned, valid, invalid = validate_answer("[arXiv:2606.27154 p.1, p.9]", hits)
+    assert len(valid) == 2
+    assert not invalid
+    assert "[arXiv:2606.27154 p.1]" in cleaned
+    assert "[arXiv:2606.27154 p.9]" in cleaned

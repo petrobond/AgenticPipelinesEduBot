@@ -5,6 +5,10 @@ import re
 from app.models import Citation, Hit
 
 CITATION_RE = re.compile(r"\[arXiv:(\d{4}\.\d{4,5})\s+p\.(\d+)\]")
+MULTI_PAGE_RE = re.compile(
+    r"\[\s*arXiv\s*:?\s*(\d{4}\.\d{4,5})\s*((?:[,;]?\s*p\.?\s*\d+)+)\s*\]",
+    re.IGNORECASE,
+)
 GROUPED_RE = re.compile(
     r"\[\s*((?:arXiv:\s*\d{4}\.\d{4,5}\s*p\.?\s*\d+\s*[,;]?\s*)+)\]", re.IGNORECASE
 )
@@ -16,13 +20,19 @@ CITATION_VARIANTS_RE = re.compile(
 
 def normalize_citations(text: str) -> str:
     """Expand grouped citations and rewrite variants to `[arXiv:ID p.N]`."""
+    def expand_pages(match: re.Match[str]) -> str:
+        doc_id = match.group(1)
+        pages = re.findall(r"p\.?\s*(\d+)", match.group(2), re.IGNORECASE)
+        return " ".join(f"[arXiv:{doc_id} p.{int(page)}]" for page in pages)
+
     def expand(match: re.Match[str]) -> str:
         items = re.findall(
             r"arXiv:\s*(\d{4}\.\d{4,5})\s*p\.?\s*(\d+)", match.group(1), re.IGNORECASE
         )
         return " ".join(f"[arXiv:{doc_id} p.{int(page)}]" for doc_id, page in items)
 
-    expanded = GROUPED_RE.sub(expand, text)
+    expanded = MULTI_PAGE_RE.sub(expand_pages, text)
+    expanded = GROUPED_RE.sub(expand, expanded)
     return CITATION_VARIANTS_RE.sub(
         lambda match: f"[arXiv:{match.group(1)} p.{int(match.group(2))}]", expanded
     )
