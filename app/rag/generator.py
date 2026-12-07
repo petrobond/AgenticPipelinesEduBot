@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import time
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from app.config import Settings
 from app.embeddings.base import Embedder
@@ -11,6 +12,7 @@ from app.logging import get_logger
 from app.models import Citation, Hit
 from app.rag.absence import build_probe_query, claims_absence, is_pure_absence, sanitize_absence
 from app.rag.citations import unique_citations, validate_answer
+from app.rag.papers import KeyPaperCatalog, build_paper_catalog
 from app.rag.planner import QueryPlanner
 from app.rag.prompts import REFUSAL_TEXT, build_answer_messages, build_context
 from app.rag.translate import QueryTranslator
@@ -82,6 +84,7 @@ class RAGService:
         usage: UsageLog | None = None,
         translator: QueryTranslator | None = None,
         planner: QueryPlanner | None = None,
+        key_catalog: KeyPaperCatalog | None = None,
     ) -> None:
         self.settings = settings
         self.index = index
@@ -91,6 +94,9 @@ class RAGService:
         self.usage = usage
         self.translator = translator or QueryTranslator(llm, settings.translation_cache_file)
         self.planner = planner or QueryPlanner(llm, settings)
+        if key_catalog is None and settings.key_papers_enabled:
+            key_catalog = KeyPaperCatalog.load(Path(settings.key_papers_path))
+        self.key_catalog = key_catalog or KeyPaperCatalog()
 
     async def _embed_queries(self, queries: list[str]) -> list[list[float]] | None:
         if self.embedder is None:
@@ -332,6 +338,19 @@ class RAGService:
             "title": title,
             "url": self.s3.url_for(doc_id, page) if self.s3 else "",
             "s3_enabled": bool(self.s3 and self.s3.enabled),
+        }
+
+    def papers(self, key_only: bool = False) -> dict:
+        entries = build_paper_catalog(
+            self.index.documents(),
+            self.key_catalog,
+            self.s3,
+            key_only=key_only,
+        )
+        return {
+            "corpus_version": self.index.stats().corpus_version,
+            "total": len(entries),
+            "papers": [entry.to_dict() for entry in entries],
         }
 
     def stats(self) -> dict:

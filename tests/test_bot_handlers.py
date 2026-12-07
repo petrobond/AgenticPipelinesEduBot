@@ -12,6 +12,7 @@ class FakeMessage:
         self.chat = SimpleNamespace(id=user_id)
         self.bot = SimpleNamespace(send_chat_action=self._action)
         self.answers: list[str] = []
+        self.documents: list[dict] = []
 
     async def _action(self, *args, **kwargs) -> None:
         return None
@@ -20,12 +21,13 @@ class FakeMessage:
         self.answers.append(text)
 
     async def answer_document(self, *args, **kwargs) -> None:
-        return None
+        self.documents.append({"args": args, "kwargs": kwargs})
 
 
 class FakeClient:
     def __init__(self) -> None:
         self.questions: list[str] = []
+        self.papers_calls: list[bool] = []
 
     async def ask(self, question: str, user_id: int, top_k=None) -> dict:
         self.questions.append(question)
@@ -38,6 +40,34 @@ class FakeClient:
             "latency_ms": 5,
             "usage": {},
         }
+
+    async def papers(self, key_only: bool = False) -> dict:
+        self.papers_calls.append(key_only)
+        papers = [
+            {
+                "doc_id": "1702.00820",
+                "title": "HoloClean",
+                "chunks": 62,
+                "pages": 11,
+                "url": "https://example.com/1702.00820.pdf",
+                "key": False,
+                "role": "",
+                "why": "",
+            },
+            {
+                "doc_id": "2610.02363",
+                "title": "ArrivalBench",
+                "chunks": 96,
+                "pages": 18,
+                "url": "https://example.com/2610.02363.pdf",
+                "key": True,
+                "role": "core",
+                "why": "replay oracle",
+            },
+        ]
+        if key_only:
+            papers = [paper for paper in papers if paper["key"]]
+        return {"corpus_version": "test-r1", "total": len(papers), "papers": papers}
 
 
 def allow_all(monkeypatch) -> None:
@@ -81,3 +111,67 @@ async def test_too_long_question_is_rejected(monkeypatch) -> None:
     await commands.on_text(message)
     assert fake.questions == []
     assert "Слишком длинный вопрос" in message.answers[0]
+
+
+async def test_papers_command_sends_full_list(monkeypatch) -> None:
+    allow_all(monkeypatch)
+    fake = FakeClient()
+    monkeypatch.setattr(commands, "client", fake)
+    message = FakeMessage("/papers")
+    await commands.cmd_papers(message, SimpleNamespace(args=""))
+    assert fake.papers_calls == [False]
+    assert message.answers
+    assert "1702.00820" in message.answers[0]
+    assert "★" in message.answers[0]
+    assert "/papers key" in message.answers[-1]
+
+
+async def test_papers_key_command_uses_key_only(monkeypatch) -> None:
+    allow_all(monkeypatch)
+    fake = FakeClient()
+    monkeypatch.setattr(commands, "client", fake)
+    message = FakeMessage("/papers key")
+    await commands.cmd_papers(message, SimpleNamespace(args="key"))
+    assert fake.papers_calls == [True]
+    assert "2610.02363" in message.answers[0]
+    assert "https://arxiv.org/pdf/2610.02363" in message.answers[0]
+    assert "1702.00820" not in message.answers[0]
+
+
+async def test_papers_full_sends_document(monkeypatch) -> None:
+    allow_all(monkeypatch)
+    fake = FakeClient()
+    monkeypatch.setattr(commands, "client", fake)
+    message = FakeMessage("/papers full")
+    await commands.cmd_papers(message, SimpleNamespace(args="full"))
+    assert fake.papers_calls == [False]
+    assert len(message.documents) == 1
+    uploaded = message.documents[0]["args"][0]
+    assert uploaded.filename.startswith("litrag-sources-")
+    assert message.documents[0]["kwargs"]["caption"].startswith("Полный список")
+
+
+async def test_papers_api_error_is_reported(monkeypatch) -> None:
+    allow_all(monkeypatch)
+
+    class FailingClient(FakeClient):
+        async def papers(self, key_only: bool = False) -> dict:
+            raise commands.APIError(500, "boom")
+
+    monkeypatch.setattr(commands, "client", FailingClient())
+    message = FakeMessage("/papers")
+    await commands.cmd_papers(message, SimpleNamespace(args=""))
+    assert "Ошибка API (500)" in message.answers[0]
+
+
+async def test_papers_key_empty_catalog(monkeypatch) -> None:
+    allow_all(monkeypatch)
+
+    class EmptyClient(FakeClient):
+        async def papers(self, key_only: bool = False) -> dict:
+            return {"corpus_version": "test-r1", "total": 0, "papers": []}
+
+    monkeypatch.setattr(commands, "client", EmptyClient())
+    message = FakeMessage("/papers key")
+    await commands.cmd_papers(message, SimpleNamespace(args="key"))
+    assert "Ключевые источники не настроены" in message.answers[0]

@@ -58,6 +58,10 @@ class Settings(BaseSettings):
     term_graph_path: str = Field(default="", alias="TERM_GRAPH_PATH")
     term_graph_enabled: bool = Field(default=False, alias="TERM_GRAPH_ENABLED")
 
+    # Curated key papers catalog (full corpus list and /papers key)
+    key_papers_path: str = Field(default="corpus/key_papers.yaml", alias="KEY_PAPERS_PATH")
+    key_papers_enabled: bool = Field(default=True, alias="KEY_PAPERS_ENABLED")
+
     # Multi-query retrieval for broad questions
     multi_query_enabled: bool = Field(default=True, alias="MULTI_QUERY_ENABLED")
     multi_query_max: int = Field(default=3, ge=2, le=4, alias="MULTI_QUERY_MAX")
@@ -172,6 +176,10 @@ class Settings(BaseSettings):
         if self.translation_cache_path:
             return Path(self.translation_cache_path)
         return self.index_path / "translation_cache.json"
+
+    @property
+    def key_papers_file(self) -> Path:
+        return Path(self.key_papers_path)
 
     @property
     def multi_query_weights_list(self) -> list[float]:

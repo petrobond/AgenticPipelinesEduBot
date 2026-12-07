@@ -14,6 +14,7 @@ from app.logging import configure_logging
 from app.models import Hit
 from app.rag.bootstrap import build_service
 from app.rag.citations import extract_citations, is_valid
+from app.rag.papers import KeyPaperCatalog, build_paper_catalog
 from app.retrieval.index import SearchIndex
 from app.storage.s3 import S3Store
 
@@ -136,6 +137,35 @@ def cmd_paper(args: argparse.Namespace, settings: Settings) -> int:
     return 0
 
 
+def cmd_papers(args: argparse.Namespace, settings: Settings) -> int:
+    index = SearchIndex.load(settings.index_path)
+    key_catalog = (
+        KeyPaperCatalog.load(Path(settings.key_papers_path))
+        if settings.key_papers_enabled
+        else KeyPaperCatalog()
+    )
+    entries = build_paper_catalog(
+        index.documents(), key_catalog, S3Store(settings), key_only=args.key_only
+    )
+    payload = {
+        "corpus_version": index.stats().corpus_version,
+        "total": len(entries),
+        "papers": [entry.to_dict() for entry in entries],
+    }
+    if args.json:
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return 0
+    for entry in entries:
+        star = "★ " if entry.key else ""
+        print(
+            f"{star}arXiv:{entry.doc_id} — {entry.title} "
+            f"({entry.pages} с., {entry.chunks} фр.)"
+        )
+        if entry.url:
+            print(f"    {entry.url}")
+    return 0
+
+
 def cmd_stats(args: argparse.Namespace, settings: Settings) -> int:
     print(json.dumps(build_service(settings).stats(), ensure_ascii=False, indent=2))
     return 0
@@ -204,6 +234,10 @@ def main() -> int:
     paper.add_argument("doc_id")
     paper.add_argument("--page", type=int, default=0)
 
+    papers = sub.add_parser("papers", help="corpus catalog")
+    papers.add_argument("--key-only", action="store_true")
+    papers.add_argument("--json", action="store_true")
+
     sub.add_parser("stats", help="index and usage stats")
 
     evaluate = sub.add_parser("eval", help="run the gold set")
@@ -228,6 +262,7 @@ def main() -> int:
         "search": cmd_search,
         "ask": cmd_ask,
         "paper": cmd_paper,
+        "papers": cmd_papers,
         "stats": cmd_stats,
         "eval": cmd_eval,
         "check-citations": cmd_check_citations,

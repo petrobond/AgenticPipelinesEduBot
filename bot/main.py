@@ -27,6 +27,7 @@ async def main() -> None:
         [
             BotCommand(command="ask", description="вопрос по статьям"),
             BotCommand(command="search", description="поиск фрагментов"),
+            BotCommand(command="papers", description="список источников"),
             BotCommand(command="paper", description="ссылка на PDF"),
             BotCommand(command="sources", description="источники ответа"),
             BotCommand(command="export", description="экспорт в markdown"),

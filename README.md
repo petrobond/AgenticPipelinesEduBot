@@ -20,6 +20,7 @@ diagnosis and recovery of data pipelines). Публикуется только �
 - строгая проверка цитат: несуществующие пары `(ID, страница)` вырезаются из ответа;
 - отказ, если в корпусе нет ответа (порог RRF и пустая выдача);
 - PDF по запросу: presigned S3 URL открывается в браузере (inline) сразу на странице `#page=N`;
+- каталог всех источников: `/papers` (55 статей), `/papers key` (5 ключевых с обоснованием), `/papers full` (markdown с PDF-ссылками); ключевые — `corpus/key_papers.yaml`;
 - whitelist в Telegram, лимиты запросов, внутренний токен между ботом и API;
 - индекс пересобирается одной командой; версия корпуса фиксируется в `meta.json`.
 
@@ -68,6 +69,7 @@ cp deploy/.env.example deploy/.env && chmod 600 deploy/.env   # вписать �
 | `search "query" [--no-translate] [--json]` | только поиск |
 | `ask "вопрос" [--json]` | полный ответ с цитатами |
 | `paper ID [--page N]` | presigned ссылка на PDF |
+| `papers [--key-only] [--json]` | каталог 55 статей: ID, название, страницы, чанки, PDF |
 | `stats` | размер индекса и статистика запросов |
 | `eval [--ask] [--planner] [--report PATH]` | gold set: recall@5/10, MRR, citation validity, coverage |
 | `python -m eval.judge --report ...` | DeepSeek-судья широких ответов (coverage/completeness/faithfulness) |
@@ -75,14 +77,16 @@ cp deploy/.env.example deploy/.env && chmod 600 deploy/.env   # вписать �
 
 ## API
 
-`GET /health`, `POST /api/search`, `POST /api/ask`, `GET /api/paper/{id}`, `GET /api/stats`.
+`GET /health`, `POST /api/search`, `POST /api/ask`, `GET /api/paper/{id}`, `GET /api/papers`, `GET /api/stats`.
 Все `/api/*` требуют заголовок `X-Internal-Token` (если задан `INTERNAL_API_TOKEN`).
+`GET /api/papers?key_only=true` возвращает только ключевые статьи.
 Схемы — в `/docs` (OpenAPI).
 
 ## Telegram-бот
 
 Любой текст без команды обрабатывается как `/ask` — достаточно написать вопрос.
-Команды: `/ask`, `/search`, `/paper`, `/sources`, `/export`, `/stats`, `/help`;
+Команды: `/ask`, `/search`, `/papers`, `/paper`, `/sources`, `/export`, `/stats`, `/help`;
+`/papers key` — ключевые статьи, `/papers full` — файл со всеми PDF-ссылками;
 администратору — `/rebuild` и `/logs`. Бот отвечает только ID из `TELEGRAM_USER_IDS`.
 
 ## Качество поиска

@@ -12,6 +12,7 @@ from app.api.schemas import (
     CitationModel,
     HitModel,
     PaperResponse,
+    PapersResponse,
     SearchRequest,
     SearchResponse,
     SourceModel,
@@ -113,6 +114,11 @@ def paper(doc_id: str, service: ServiceDep, page: int = 0) -> PaperResponse:
     if not 0 <= page <= 9999:
         raise HTTPException(status_code=400, detail="page out of range")
     return PaperResponse(**service.paper(doc_id, page))
+
+
+@api.get("/papers", response_model=PapersResponse)
+def papers(service: ServiceDep, key_only: bool = False) -> PapersResponse:
+    return PapersResponse(**service.papers(key_only=key_only))
 
 
 @api.get("/stats")

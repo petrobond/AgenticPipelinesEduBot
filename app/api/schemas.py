@@ -52,6 +52,23 @@ class SourceModel(BaseModel):
     url: str
 
 
+class PaperModel(BaseModel):
+    doc_id: str
+    title: str
+    chunks: int
+    pages: int
+    url: str
+    key: bool = False
+    role: str = ""
+    why: str = ""
+
+
+class PapersResponse(BaseModel):
+    corpus_version: str
+    total: int
+    papers: list[PaperModel]
+
+
 class UsageModel(BaseModel):
     model: str
     tokens_in: int

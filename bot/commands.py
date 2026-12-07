@@ -15,7 +15,14 @@ from aiogram.types import BufferedInputFile, Message
 from app.config import get_settings
 from app.guard.rate_limit import SlidingWindowLimiter
 from bot.client import APIClient, APIError
-from bot.formatting import esc, format_answer, format_hits, split_message
+from bot.formatting import (
+    esc,
+    format_answer,
+    format_hits,
+    format_papers,
+    format_papers_markdown,
+    split_message,
+)
 
 settings = get_settings()
 router = Router()
@@ -35,6 +42,9 @@ HELP_TEXT = (
     "/ask вопрос — ответ строго по статьям, с цитатами [arXiv:ID p.N]\n"
     "/search запрос — только поиск фрагментов\n\n"
     "<b>Источники</b>\n"
+    "/papers — список всех статей корпуса\n"
+    "/papers key — ключевые статьи с обоснованием\n"
+    "/papers full — полный список с PDF-ссылками (файл)\n"
     "/paper ID [страница] — ссылка на PDF (откроется на нужной странице)\n"
     "/sources — источники последнего ответа\n"
     "/export — markdown с вопросом, ответом и ссылками\n\n"
@@ -162,6 +172,37 @@ async def cmd_paper(message: Message, command: CommandObject) -> None:
     title = esc(str(data.get("title", "")))
     url = esc(str(data["url"]))
     await message.answer(f'<b>arXiv:{esc(parts[0])}</b> {title}\n<a href="{url}">Открыть PDF</a>')
+
+
+@router.message(Command("papers"))
+async def cmd_papers(message: Message, command: CommandObject) -> None:
+    if not await _guard(message):
+        return
+    mode = (command.args or "").strip().lower()
+    key_only = mode == "key"
+    try:
+        data = await client.papers(key_only=key_only)
+    except APIError as exc:
+        await message.answer(f"Ошибка API ({exc.status}): {esc(exc.detail[:200])}")
+        return
+    except httpx.HTTPError:
+        await message.answer("API недоступен. Проверьте, что контейнер app запущен.")
+        return
+    if mode == "full":
+        stamp = datetime.now(UTC).strftime("%Y%m%d-%H%M%S")
+        content = format_papers_markdown(data).encode("utf-8")
+        await message.answer_document(
+            BufferedInputFile(content, filename=f"litrag-sources-{stamp}.md"),
+            caption=f"Полный список источников ({data.get('total', 0)})",
+        )
+        return
+    if key_only and not data.get("papers"):
+        await message.answer("Ключевые источники не настроены (corpus/key_papers.yaml).")
+        return
+    if not data.get("papers"):
+        await message.answer("Источники не найдены.")
+        return
+    await _send_long(message, format_papers(data, links=key_only, arxiv_links=key_only))
 
 
 @router.message(Command("sources"))

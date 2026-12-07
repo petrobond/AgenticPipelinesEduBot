@@ -58,6 +58,14 @@ class APIClient:
             "GET", f"/api/paper/{doc_id}", params={"page": page}, headers=self._headers()
         )
 
+    async def papers(self, key_only: bool = False) -> dict:
+        return await self._request(
+            "GET",
+            "/api/papers",
+            params={"key_only": key_only},
+            headers=self._headers(),
+        )
+
     async def stats(self) -> dict:
         return await self._request("GET", "/api/stats", headers=self._headers())
 

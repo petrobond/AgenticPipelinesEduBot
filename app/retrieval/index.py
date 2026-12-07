@@ -35,6 +35,22 @@ class IndexStats:
         }
 
 
+@dataclass(slots=True)
+class DocumentInfo:
+    doc_id: str
+    title: str
+    chunks: int
+    pages: int
+
+    def to_dict(self) -> dict:
+        return {
+            "doc_id": self.doc_id,
+            "title": self.title,
+            "chunks": self.chunks,
+            "pages": self.pages,
+        }
+
+
 class SearchIndex:
     """BM25 + optional dense index with reciprocal rank fusion."""
 
@@ -76,6 +92,27 @@ class SearchIndex:
     
     def chunk_titles(self) -> dict[str, str]:
         return {chunk.doc_id: chunk.title for chunk in self.chunks}
+
+    def documents(self) -> list[DocumentInfo]:
+        """Aggregate indexed chunks by paper, sorted by doc_id."""
+        stats: dict[str, dict] = {}
+        for chunk in self.chunks:
+            item = stats.setdefault(
+                chunk.doc_id, {"title": chunk.title, "chunks": 0, "pages": 0}
+            )
+            item["chunks"] += 1
+            item["pages"] = max(item["pages"], chunk.page)
+            if not item["title"] and chunk.title:
+                item["title"] = chunk.title
+        return [
+            DocumentInfo(
+                doc_id=doc_id,
+                title=str(item["title"]).strip() or f"arXiv:{doc_id}",
+                chunks=int(item["chunks"]),
+                pages=int(item["pages"]),
+            )
+            for doc_id, item in sorted(stats.items())
+        ]
 
     def stats(self) -> IndexStats:
         return IndexStats(

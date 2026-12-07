@@ -94,3 +94,23 @@ def test_doc_filter(tmp_path: Path) -> None:
     hits = index.hybrid("pipeline repair", top_k=5, doc_id="2401.00002")
     assert hits
     assert all(hit.doc_id == "2401.00002" for hit in hits)
+
+
+def test_documents_aggregates_chunks(tmp_path: Path) -> None:
+    chunks = [
+        make_chunk("2401.00002", 2, "second paper"),
+        make_chunk("2401.00001", 1, "first page"),
+        make_chunk("2401.00001", 3, "third page"),
+    ]
+    chunks[0].title = "Paper B"
+    chunks[1].title = ""
+    chunks[2].title = "Paper A"
+    write_index(tmp_path, chunks)
+    docs = SearchIndex.load(tmp_path).documents()
+    assert [doc.doc_id for doc in docs] == ["2401.00001", "2401.00002"]
+    assert docs[0].title == "Paper A"
+    assert docs[0].chunks == 2
+    assert docs[0].pages == 3
+    assert docs[1].title == "Paper B"
+    assert docs[1].chunks == 1
+    assert docs[1].pages == 2

@@ -1,0 +1,32 @@
+version: 1
+description: >
+  Курируемый список ключевых статей корпуса. Используется API /api/papers,
+  ботом (/papers key) и генератором внутреннего/резервного снимка списка.
+papers:
+  - doc_id: "2610.02363"
+    role: core
+    why: >
+      Replay-invariance oracle: final_state(pipeline, schedule) = batch_recompute(complete log);
+      разделяет silent FAIL и crash ERROR; snapshot-проверка сертифицирует 86–100% пайплайнов
+      при 7–79% тихих ошибок.
+  - doc_id: "2608.01955"
+    role: core
+    why: >
+      Референсная архитектура полного цикла detect → diagnose → plan → approve → remediate →
+      verify → learn: risk tiers, approval workflow, guarded execution, verification + soak
+      period, аудит и оценка стоимости.
+  - doc_id: "2610.06971"
+    role: core
+    why: >
+      Verification gates (Shadow Sandbox ≥90%), canary 10%, auto-rollback, kill switch и урок
+      про доверие: 70% порог → 12% регрессий, 90% → 2%; MTTR снижается на 98.1%.
+  - doc_id: "2512.23737"
+    role: supporting
+    why: >
+      Policy-as-code и bounded autonomy: декларативные политики применяются до действия;
+      MTTR −45%, cost −25%, manual interventions −70%.
+  - doc_id: "2609.33023"
+    role: supporting
+    why: >
+      Policy enforcement для mutating tools: tier'ы Read/Report/Act/Guarded, action budget,
+      mutation cap, budget ladder, intervention risk; оценка по recorded evidence, а не model judge.

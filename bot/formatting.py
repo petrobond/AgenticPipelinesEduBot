@@ -73,3 +73,68 @@ def format_hits(data: dict) -> str:
             f"{esc(str(hit.get('snippet', '')))}"
         )
     return "\n".join(lines)
+
+
+def format_papers(data: dict, links: bool = False, arxiv_links: bool = False) -> str:
+    papers = data.get("papers") or []
+    version = esc(str(data.get("corpus_version", "")))
+    total = data.get("total", len(papers))
+    header = f"<b>Источники</b> ({total}" + (f", корпус {version}" if version else "") + ")"
+    if not papers:
+        return f"{header}\n\nНичего не найдено."
+    lines = [header]
+    for paper in papers:
+        doc_id = esc(str(paper.get("doc_id", "")))
+        label = f"arXiv:{doc_id}"
+        url = (
+            f"https://arxiv.org/pdf/{paper.get('doc_id', '')}"
+            if arxiv_links
+            else str(paper.get("url") or "")
+        )
+        if links and url:
+            label = f'<a href="{esc(url)}">{label}</a>'
+        star = "★ " if paper.get("key") else ""
+        title = esc(str(paper.get("title", "")))[:140]
+        suffix: list[str] = []
+        pages = int(paper.get("pages") or 0)
+        chunks = int(paper.get("chunks") or 0)
+        if pages:
+            suffix.append(f"{pages} с.")
+        if chunks:
+            suffix.append(f"{chunks} фр.")
+        tail = f" ({', '.join(suffix)})" if suffix else ""
+        lines.append(f"{star}{label} — {title}{tail}")
+        if links and paper.get("why"):
+            lines.append(f"  <i>{esc(str(paper['why']))}</i>")
+    if not links:
+        lines.append("")
+        lines.append("PDF: /paper ID · ключевые: /papers key · полный список: /papers full")
+    return "\n".join(lines)
+
+
+def _markdown_paper(paper: dict) -> str:
+    star = "★ " if paper.get("key") else ""
+    doc_id = str(paper.get("doc_id", ""))
+    url = str(paper.get("url") or "")
+    label = f"[arXiv:{doc_id}]({url})" if url else f"arXiv:{doc_id}"
+    line = f"- {star}{label} — {paper.get('title', '')}"
+    why = str(paper.get("why") or "")
+    if why:
+        line += f"\n  - {why}"
+    return line
+
+
+def format_papers_markdown(data: dict) -> str:
+    papers = data.get("papers") or []
+    version = str(data.get("corpus_version", ""))
+    lines = [f"# litrag: источники ({data.get('total', len(papers))})", ""]
+    if version:
+        lines += [f"Корпус: {version}", ""]
+    key_papers = [paper for paper in papers if paper.get("key")]
+    if key_papers:
+        lines += ["## Ключевые", ""]
+        lines += [_markdown_paper(paper) for paper in key_papers]
+        lines.append("")
+    lines += ["## Все статьи", ""]
+    lines += [_markdown_paper(paper) for paper in papers]
+    return "\n".join(lines).rstrip() + "\n"
