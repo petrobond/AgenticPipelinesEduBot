@@ -5,7 +5,7 @@ import asyncio
 from aiogram import Bot, Dispatcher
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
-from aiogram.types import BotCommand
+from aiogram.types import BotCommand, LinkPreviewOptions
 
 from app.config import get_settings
 from app.logging import configure_logging
@@ -19,7 +19,10 @@ async def main() -> None:
         raise SystemExit("TELEGRAM_BOT_TOKEN is not set")
     bot = Bot(
         settings.telegram_bot_token,
-        default=DefaultBotProperties(parse_mode=ParseMode.HTML),
+        default=DefaultBotProperties(
+            parse_mode=ParseMode.HTML,
+            link_preview=LinkPreviewOptions(is_disabled=True),
+        ),
     )
     dispatcher = Dispatcher()
     dispatcher.include_router(router)
