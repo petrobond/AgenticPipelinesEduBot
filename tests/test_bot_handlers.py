@@ -123,6 +123,7 @@ async def test_papers_command_sends_full_list(monkeypatch) -> None:
     assert message.answers
     assert "1702.00820" in message.answers[0]
     assert "★" in message.answers[0]
+    assert "https://arxiv.org/pdf/1702.00820" in message.answers[0]
     assert "/papers key" in message.answers[-1]
 
 

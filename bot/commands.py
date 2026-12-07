@@ -202,7 +202,10 @@ async def cmd_papers(message: Message, command: CommandObject) -> None:
     if not data.get("papers"):
         await message.answer("Источники не найдены.")
         return
-    await _send_long(message, format_papers(data, links=key_only, arxiv_links=key_only))
+    text = format_papers(data, links=True, arxiv_links=True)
+    if not key_only:
+        text += "\n\nPDF: /paper ID · ключевые: /papers key · полный список: /papers full"
+    await _send_long(message, text)
 
 
 @router.message(Command("sources"))
