@@ -15,18 +15,10 @@ papers:
       Референсная архитектура полного цикла detect → diagnose → plan → approve → remediate →
       verify → learn: risk tiers, approval workflow, guarded execution, verification + soak
       period, аудит и оценка стоимости.
-  - doc_id: "2610.06971"
+  - doc_id: "2603.29399"
     role: core
     why: >
-      Verification gates (Shadow Sandbox ≥90%), canary 10%, auto-rollback, kill switch и урок
-      про доверие: 70% порог → 12% регрессий, 90% → 2%; MTTR снижается на 98.1%.
-  - doc_id: "2512.23737"
-    role: supporting
-    why: >
-      Policy-as-code и bounded autonomy: декларативные политики применяются до действия;
-      MTTR −45%, cost −25%, manual interventions −70%.
-  - doc_id: "2609.33023"
-    role: supporting
-    why: >
-      Policy enforcement для mutating tools: tier'ы Read/Report/Act/Guarded, action budget,
-      mutation cap, budget ladder, intervention risk; оценка по recorded evidence, а не model judge.
+      ELT-Bench-Verified: показывает, что дефекты самого бенчмарка (жёсткие eval-скрипты,
+      неоднозначные спецификации, неверный ground truth) занижают оценку агентов;
+      Auditor–Corrector + human validation (Fleiss κ=0.85) — методический урок: проверять
+      инструмент измерения и независимость oracle, а не только агента.

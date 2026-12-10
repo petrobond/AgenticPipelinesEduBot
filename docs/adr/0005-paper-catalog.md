@@ -20,11 +20,11 @@
    `SearchIndex.documents()` + `KeyPaperCatalog` + `S3Store` и отдаёт
    `{doc_id, title, chunks, pages, url, key, role, why}`. Это единый источник
    истины, presigned-ссылки и тестируемость; бот остаётся тонким.
-2. **Ключевые статьи — в `corpus/key_papers.yaml`.** 5 статей (3 core + 2
-   supporting) с `role` и `why`. Файл загружается как `TermCatalog`: при
-   отсутствии/битом YAML каталог пуст, приложение работает.
-3. **Три режима бота.** `/papers` — компактный список всех 55 статей без длинных
-   ссылок (аналог `/gosts`); `/papers key` — 5 ключевых с кликабельными PDF и
+2. **Ключевые статьи — в `corpus/key_papers.yaml`.** 3 статьи (ArrivalBench,
+   Agentic Self-Healing, ELT-Bench-Verified) с `role` и `why`. Файл загружается
+   как `TermCatalog`: при отсутствии/битом YAML каталог пуст, приложение работает.
+3. **Три режима бота.** `/papers` — список всех 55 статей с короткими arXiv-ссылками
+   (аналог `/gosts`); `/papers key` — 3 ключевых с кликабельными PDF и
    обоснованием; `/papers full` — `.md`-файл со всеми ссылками. PDF по-прежнему
    открывается через `/paper ID [страница]`.
 4. **CLI и снимок.** `litrag_cli.py papers` и `scripts/export_papers.py`

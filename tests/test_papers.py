@@ -147,3 +147,12 @@ def test_build_paper_catalog_presign_failure_is_safe() -> None:
     documents = [DocumentInfo("2610.02363", "ArrivalBench", 96, 18)]
     entries = build_paper_catalog(documents, KeyPaperCatalog(), BrokenS3())
     assert entries[0].url == ""
+
+
+def test_repository_key_catalog_has_expected_papers() -> None:
+    catalog = KeyPaperCatalog.load(Path("corpus/key_papers.yaml"))
+    assert [paper.doc_id for paper in catalog] == [
+        "2610.02363",
+        "2608.01955",
+        "2603.29399",
+    ]
