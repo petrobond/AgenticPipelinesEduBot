@@ -9,6 +9,7 @@ from pathlib import Path
 
 import httpx
 from aiogram import F, Router
+from aiogram.exceptions import TelegramNetworkError, TelegramRetryAfter
 from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.types import BufferedInputFile, Message
 
@@ -77,9 +78,26 @@ async def _typing(message: Message) -> None:
         await message.bot.send_chat_action(message.chat.id, "typing")
 
 
+async def _answer_with_retry(message: Message, text: str, **kwargs) -> None:
+    """Retry transient Telegram network errors instead of losing the reply."""
+    attempts = 3
+    for attempt in range(attempts):
+        try:
+            await message.answer(text, **kwargs)
+            return
+        except TelegramRetryAfter as exc:
+            if attempt == attempts - 1:
+                raise
+            await asyncio.sleep(min(float(exc.retry_after), 10.0))
+        except TelegramNetworkError:
+            if attempt == attempts - 1:
+                raise
+            await asyncio.sleep(1.5 * (attempt + 1))
+
+
 async def _send_long(message: Message, text: str) -> None:
     for part in split_message(text):
-        await message.answer(part)
+        await _answer_with_retry(message, part)
 
 
 @router.message(CommandStart())
@@ -171,7 +189,9 @@ async def cmd_paper(message: Message, command: CommandObject) -> None:
         return
     title = esc(str(data.get("title", "")))
     url = esc(str(data["url"]))
-    await message.answer(f'<b>arXiv:{esc(parts[0])}</b> {title}\n<a href="{url}">Открыть PDF</a>')
+    await _answer_with_retry(
+        message, f'<b>arXiv:{esc(parts[0])}</b> {title}\n<a href="{url}">Открыть PDF</a>'
+    )
 
 
 @router.message(Command("papers"))
@@ -276,7 +296,7 @@ async def cmd_stats(message: Message) -> None:
         f"латентность p50/p95: {usage.get('latency_p50_ms', 0)}/{usage.get('latency_p95_ms', 0)} мс\n"
         f"токены: {usage.get('tokens_in', 0)}/{usage.get('tokens_out', 0)}"
     )
-    await message.answer(text)
+    await _answer_with_retry(message, text)
 
 
 @router.message(Command("rebuild"))

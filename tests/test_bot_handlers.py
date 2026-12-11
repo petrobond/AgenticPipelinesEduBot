@@ -2,6 +2,9 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
+from aiogram.exceptions import TelegramNetworkError
+from aiogram.methods import SendMessage
+
 from bot import commands
 
 
@@ -176,3 +179,26 @@ async def test_papers_key_empty_catalog(monkeypatch) -> None:
     message = FakeMessage("/papers key")
     await commands.cmd_papers(message, SimpleNamespace(args="key"))
     assert "Ключевые источники не настроены" in message.answers[0]
+
+
+async def test_send_long_retries_network_error(monkeypatch) -> None:
+    message = FakeMessage("x")
+    calls = {"count": 0}
+
+    async def flaky_answer(text: str, **kwargs) -> None:
+        calls["count"] += 1
+        if calls["count"] == 1:
+            raise TelegramNetworkError(
+                method=SendMessage(chat_id=1, text="x"),
+                message="Connection reset by peer",
+            )
+        message.answers.append(text)
+
+    async def no_sleep(*args, **kwargs) -> None:
+        return None
+
+    monkeypatch.setattr(commands.asyncio, "sleep", no_sleep)
+    monkeypatch.setattr(message, "answer", flaky_answer)
+    await commands._send_long(message, "hello")
+    assert calls["count"] == 2
+    assert message.answers == ["hello"]
