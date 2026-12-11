@@ -1,0 +1,38 @@
+name: diagnose
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install SSH key
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "${{ secrets.VPS_HOST }}" >> ~/.ssh/known_hosts
+      - name: Diagnose VPS
+        run: |
+          ssh -i ~/.ssh/id_ed25519 \
+            "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" \
+            'cd /opt/agentic-pipelines-edu
+             echo "=== PS ==="
+             sudo -n docker compose -p litrag --env-file deploy/.env -f deploy/docker-compose.yml ps
+             echo "=== BOT LOG ==="
+             sudo -n docker logs --tail 200 litrag-bot-1 2>&1
+             echo "=== APP LOG ==="
+             sudo -n docker logs --tail 80 litrag-app-1 2>&1
+             echo "=== ENV ==="
+             sudo -n grep -E "^TELEGRAM_(USER|ADMIN)_IDS=" deploy/.env
+             echo "=== HEALTH ==="
+             curl -sS http://localhost:8001/health || true
+             echo
+             echo "=== PAPERS KEY ==="
+             TOKEN=$(sudo -n grep -E "^INTERNAL_API_TOKEN=" deploy/.env | cut -d= -f2-)
+             curl -sS -H "X-Internal-Token: ${TOKEN}" "http://localhost:8001/api/papers?key_only=true" | head -c 2000 || true
+             echo'
